@@ -93,7 +93,7 @@ function extract() {
 
 (async () => {
   const browser = await chromium.launch();
-  const jobs = [['index.html', 'svg/00-portada.svg', 2048]];
+  const jobs = [['portada.html', 'svg/00-portada.svg', 2048]];
   for (const dir of ['anotado', 'completo']) {
     for (const f of fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).sort()) {
       jobs.push([`${dir}/${f}`, `svg/${dir}/${f.replace('.html', '.svg')}`, dir === 'anotado' ? 2048 : 1600]);

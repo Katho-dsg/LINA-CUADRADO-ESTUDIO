@@ -9,7 +9,8 @@ Blanco y negro, sin diseño visual. Sirven para aprobar con la clienta la estruc
 | `svg/00-portada.svg` | Portada: arquitectura de marca, mapa del sitio, leyenda, lista de páginas y pautas de diseño |
 | `svg/anotado/` | Cada página con sus secciones numeradas y una nota al lado (qué es y qué información lleva) |
 | `svg/completo/` | La misma página con las secciones pegadas, sin notas: así se vería al navegarla |
-| `index.html`, `anotado/`, `completo/` | Las mismas páginas en HTML (se abren en el navegador) |
+| `index.html` | Índice para ver las páginas en el navegador (también en celular) |
+| `portada.html`, `anotado/`, `completo/` | Las mismas páginas en HTML |
 
 Páginas: 01 Home · 02 La Casa · 03 Experiencias · 04 Experiencia individual (Maternidad) · 05 Flujo de reserva · 06 Atelier · 07 Página de curso/mentoría · 08 Maison · 09 Producto Maison · 10 Concierge · 11 Journal · 12 Mi universo.
 

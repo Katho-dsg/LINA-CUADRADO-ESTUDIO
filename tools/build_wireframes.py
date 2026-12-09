@@ -75,6 +75,15 @@ a{color:inherit}
 .ftr h6{font-size:12px;font-weight:700;letter-spacing:.12em;color:#000;margin-bottom:4px}
 .ftr .c{display:flex;flex-direction:column;gap:10px;font-size:13px;color:#4d4d4d}
 .cover{width:2048px;padding:96px;background:#fff;display:flex;flex-direction:column;gap:56px}
+@media (max-width:899px){
+.page{width:1600px!important}
+.sec{flex-direction:column;gap:20px}
+.note{width:1440px;padding:56px;gap:24px}
+.note .nb{font-size:44px;padding:10px 18px}.note .nt{font-size:52px}
+.note .nd{font-size:60px}.note .nl{font-size:40px}.note li{font-size:56px;padding-left:36px}
+.note li:before{width:14px;height:14px;top:28px}
+.ph .code{font-size:44px}.ph h1{font-size:120px}.ph p{font-size:60px}.ph .nav{font-size:56px;gap:48px}
+}
 """
 
 
@@ -260,11 +269,21 @@ def with_badge(m, num):
     )
 
 
+SEARCH = ("Wireframes en blanco y negro de un sitio web para una casa creativa de fotografía: "
+          "secciones numeradas con notas explicativas y vistas completas de cada página. "
+          "Se navega por las páginas desde un índice; parecido a un prototipo o mapa de sitio.")
+
+# Ajusta la página al ancho de la pantalla (celular). En pantallas angostas,
+# la versión anotada apila la nota debajo de cada sección.
+FIT = """<script>{const W=%d;function fit(){const w=Math.min(window.innerWidth,screen.width||window.innerWidth);const base=w<900?1600:W;document.documentElement.style.zoom=w<base?(w/base):1}fit();addEventListener('resize',fit)}</script>"""
+
+
 def doc(title_, body, width):
     return (
-        "<!DOCTYPE html>\n<html lang=\"es\"><head><meta charset=\"utf-8\">"
-        f"<meta name=\"viewport\" content=\"width={width}\"><title>{e(title_)}</title>"
-        f"<style>{CSS}</style></head><body>{body}</body></html>\n"
+        "<!DOCTYPE html>\n<html lang=\"es\" style=\"color-scheme:light\"><head><meta charset=\"utf-8\">"
+        f"<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimum-scale=1\"><title>{e(title_)}</title>"
+        f"<meta name=\"claude:search\" content=\"{SEARCH}\">"
+        f"<style>{CSS}</style></head><body>{body}{FIT % width}</body></html>\n"
     )
 
 
@@ -293,14 +312,14 @@ def render(p):
         f'<div class="sec">{with_badge(m, n)}{note_html(n, t, d, it)}</div>' for n, t, d, it, m in p["secs"]
     )
     body = (
-        f'<div class="page">{hdr}<div class="nav"><a href="../index.html">← Portada</a>'
+        f'<div class="page">{hdr}<div class="nav"><a href="../index.html">← Índice</a>'
         f'<a href="../completo/{fname}">Ver vista completa →</a></div></div>{secs}</div>'
     )
     (ROOT / "anotado" / fname).write_text(doc(f"{p['code']} {p['name']} — anotado", body, 2048), encoding="utf-8")
     # completo
     stack = "".join(m for _, _, _, _, m in p["secs"])
     body = (
-        f'<div class="page completa">{hdr}<div class="nav"><a href="../index.html">← Portada</a>'
+        f'<div class="page completa">{hdr}<div class="nav"><a href="../index.html">← Índice</a>'
         f'<a href="../anotado/{fname}">Ver versión anotada →</a></div></div><div class="desk">{stack}</div></div>'
     )
     (ROOT / "completo" / fname).write_text(doc(f"{p['code']} {p['name']} — vista completa", body, 1600), encoding="utf-8")
@@ -731,7 +750,57 @@ def build_index(files):
 {txt("Evitar: plantillas de fotografía convencionales, estética de Canva, colores estridentes, elementos gigantes, exceso de texto, mosaicos interminables, animaciones invasivas y fotos generadas con IA.", 15, 400, "#444")}
 {txt("Referentes: Brunello Cucinelli y Loro Piana (lujo silencioso, composición editorial), Armatura (categorías, testimonios, blog) y Rise by Creatives (catálogo de formación).", 15, 400, "#444")}</div>
 </div>'''
-    (ROOT / "index.html").write_text(doc("Lina Cuadrado · Casa Creativa — Wireframes V2", body, 2048), encoding="utf-8")
+    (ROOT / "portada.html").write_text(doc("Lina Cuadrado · Portada de wireframes", body, 2048), encoding="utf-8")
+    build_viewer(files)
+
+
+VIEWER_CSS = """
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f4f4f2;color:#111;font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(24px,5vw,64px) max(5vw,18px)}
+.k{font-size:13px;color:#666;margin:0 0 10px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:17px;color:#333;max-width:62ch;margin:0 0 28px}
+.div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 36px}
+.div div{background:#fff;border:1px solid #111;padding:14px}
+.div b{display:block;font-size:20px}.div span{font-size:13px;color:#555}
+h2{font-size:22px;margin:0 0 14px}
+.list{display:grid;gap:10px;margin:0 0 36px;padding:0;list-style:none}
+.list li{background:#fff;border:1px solid #d6d6d6;padding:16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start}
+.n{grid-row:span 3;background:#111;color:#fff;font-weight:700;font-size:14px;height:32px;display:flex;align-items:center;justify-content:center}
+.t{font-weight:600;font-size:17px}.m{font-size:13px;color:#666}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #111;color:#111;text-decoration:none;font-size:14px;font-weight:600}
+.acts a.p{background:#111;color:#fff}
+.acts a:focus-visible{outline:3px solid #111;outline-offset:2px}
+.tip{font-size:14px;color:#444;background:#fff;border-left:3px solid #111;padding:12px 14px;margin:0 0 28px}
+.foot{font-size:13px;color:#666}
+.foot a{color:#111}
+@media(max-width:600px){.div{grid-template-columns:minmax(0,1fr)}}
+"""
+
+
+def build_viewer(files):
+    items = "".join(
+        f'<li><span class="n">{p["code"]}</span><span class="t">{e(p["name"])}</span>'
+        f'<span class="m">{e(p["phase"])} · {len(p["secs"])} secciones</span>'
+        f'<span class="acts"><a class="p" href="completo/{f}">Ver página completa</a><a href="anotado/{f}">Ver con notas</a></span></li>'
+        for p, f in zip(PAGES, files))
+    body = f"""<div class="wrap">
+<p class="k">Wireframes V2 · según el brief · blanco y negro</p>
+<h1>Lina Cuadrado<br>Casa Creativa</h1>
+<p class="lead">Estructura propuesta del sitio web para revisar con la clienta: qué páginas tiene, qué secciones lleva cada una y qué información va en cada sección. Sin diseño visual todavía.</p>
+<div class="div"><div><b>Experiences</b><span>Vivir · experiencias fotográficas</span></div><div><b>Atelier</b><span>Crear · formación creativa</span></div><div><b>Maison</b><span>Conservar · boutique</span></div></div>
+<p class="tip">En el celular cada página se ajusta al ancho de la pantalla; pellizca para ampliar. En “Ver con notas” la explicación de cada sección aparece debajo de ella.</p>
+<h2>Páginas</h2>
+<ul class="list">{items}</ul>
+<p class="foot"><a href="portada.html">Ver la portada completa</a> (arquitectura de marca, mapa del sitio, leyenda y pautas de diseño).</p>
+</div>"""
+    html = ("<!DOCTYPE html>\n<html lang=\"es\"><head><meta charset=\"utf-8\">"
+            "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Wireframes Lina Cuadrado</title>"
+            f"<meta name=\"claude:search\" content=\"{SEARCH}\"><style>{VIEWER_CSS}</style></head><body>{body}</body></html>\n")
+    (ROOT / "index.html").write_text(html, encoding="utf-8")
 
 
 def main():
