@@ -10,6 +10,7 @@ Uso:  python3 tools/build_wireframes.py
 """
 from pathlib import Path
 from html import escape
+import re
 
 ROOT = Path(__file__).resolve().parent.parent / "wireframes"
 
@@ -275,15 +276,15 @@ SEARCH = ("Wireframes en blanco y negro de un sitio web para una casa creativa d
 
 # Ajusta la página al ancho de la pantalla (celular). En pantallas angostas,
 # la versión anotada apila la nota debajo de cada sección.
-FIT = """<script>{const W=%d;function fit(){const w=Math.min(window.innerWidth,screen.width||window.innerWidth);const base=w<900?1600:W;document.documentElement.style.zoom=w<base?(w/base):1}fit();addEventListener('resize',fit)}</script>"""
+FIT = """<script>{const W=%d;function fit(){const w=Math.min(window.innerWidth,screen.width||window.innerWidth);const base=w<900?%d:W;document.documentElement.style.zoom=w<base?(w/base):1}fit();addEventListener('resize',fit)}</script>"""
 
 
-def doc(title_, body, width):
+def doc(title_, body, width, mbase=1600, extra_css=""):
     return (
         "<!DOCTYPE html>\n<html lang=\"es\" style=\"color-scheme:light\"><head><meta charset=\"utf-8\">"
         f"<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimum-scale=1\"><title>{e(title_)}</title>"
         f"<meta name=\"claude:search\" content=\"{SEARCH}\">"
-        f"<style>{CSS}</style></head><body>{body}{FIT % width}</body></html>\n"
+        f"<style>{CSS}{extra_css}</style></head><body>{body}{FIT % (width, mbase)}</body></html>\n"
     )
 
 
@@ -803,10 +804,71 @@ def build_viewer(files):
     (ROOT / "index.html").write_text(html, encoding="utf-8")
 
 
+# --------------------------------------------------------------------------
+# Versión limpia: frame de 1920 px, área segura centrada de 1140 px
+# --------------------------------------------------------------------------
+FRAME, SAFE = 1920, 1140
+SIDE = (FRAME - SAFE) // 2  # 390
+CLEAN_CSS = f"""
+body{{background:#fff}}
+.clean{{width:{FRAME}px;display:flex;flex-direction:column;background:#fff}}
+.clean .mock{{width:{FRAME}px!important;padding-left:{SIDE}px!important;padding-right:{SIDE}px!important;border:none}}
+.clean .mock[style$="flex-direction:row;"]{{padding-top:80px!important;padding-bottom:80px!important}}
+.clean .mock:has(.hdr){{border-bottom:1px solid #ccc}}
+.clean .hdr{{padding-left:0;padding-right:0;border-bottom:0}}
+.clean .mock:has(.ftr){{background:#ebebeb}}
+.clean .ftr{{padding-left:0;padding-right:0}}
+.clean .bar{{max-width:100%}}
+"""
+
+
+def clean_header():
+    nav = "".join(f"<span>{e(i)}</span>" for i in NAV_ITEMS)
+    return (
+        '<div class="hdr"><div class="top">'
+        "<div><span>ES · COP</span><span>Buscar</span></div>"
+        '<div class="logo"><b>LINA CUADRADO</b><span>CASA CREATIVA</span></div>'
+        '<div style="justify-content:flex-end"><span>Mi universo</span><span>Carrito (0)</span></div>'
+        f'</div><div class="nav" style="align-items:center;gap:36px">{nav}'
+        f'{btn("Reservar una experiencia", True, "padding:10px 18px;letter-spacing:0;text-transform:none")}</div></div>'
+    )
+
+
+_SPLIT_TX = re.compile(r'<div class="col f1" style="gap:24px;justify-content:center;padding:(\d+)px">')
+
+
+def to_clean(m):
+    m = m.replace(header(), clean_header())
+    m = m.replace('gap=14,\n', '')  # no-op guard
+    m = m.replace('style="width:360px;flex:none"><h6 style="font-size:12px', 'style="width:280px;flex:none"><h6 style="font-size:12px')
+    m = re.sub(r"width:(\d+)px;flex:none", lambda g: f"width:{round(int(g[1]) * .75) if int(g[1]) >= 480 else g[1]}px;flex:none", m)
+
+    def tx(g):
+        before = m[: g.start()]
+        first = not before.rstrip().endswith("</div>")
+        pad = "48px 64px 48px 0" if first else "48px 0 48px 64px"
+        return f'<div class="col f1" style="gap:24px;justify-content:center;padding:{pad}">'
+
+    return _SPLIT_TX.sub(tx, m)
+
+
+def render_clean(p):
+    fname = f"{p['code']}-{p['slug']}.html"
+    stack = "".join(to_clean(m) for _, _, _, _, m in p["secs"])
+    (ROOT / "limpio" / fname).write_text(
+        doc(f"{p['code']} {p['name']} — 1920", f'<div class="clean">{stack}</div>', FRAME, FRAME, CLEAN_CSS),
+        encoding="utf-8",
+    )
+    return fname
+
+
 def main():
     (ROOT / "anotado").mkdir(parents=True, exist_ok=True)
     (ROOT / "completo").mkdir(parents=True, exist_ok=True)
+    (ROOT / "limpio").mkdir(parents=True, exist_ok=True)
     files = [render(p) for p in PAGES]
+    for p in PAGES:
+        render_clean(p)
     build_index(files)
     for p, f in zip(PAGES, files):
         print(f"{p['code']} {p['name']}: {len(p['secs'])} secciones -> {f}")

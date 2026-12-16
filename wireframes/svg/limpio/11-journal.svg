@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="3523" viewBox="0 0 1920 3523">
+<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="8" stdDeviation="16" flood-opacity="0.12"/></filter></defs>
+<rect width="1920" height="3523" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1920.0" height="3523.5" fill="rgb(255, 255, 255)"/>
+<rect x="0.0" y="0.0" width="1920.0" height="138.0" fill="rgb(255, 255, 255)"/>
+<rect x="0.0" y="137.0" width="1920.0" height="1.0" fill="rgb(204, 204, 204)"/>
+<rect x="390.0" y="0.0" width="1140.0" height="137.0" fill="rgb(255, 255, 255)"/>
+<rect x="1219.2" y="83.0" width="173.1" height="36.0" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="0.0" y="138.0" width="1920.0" height="281.3" fill="rgb(255, 255, 255)"/>
+<rect x="609.6" y="335.3" width="74.2" height="36.0" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="691.8" y="335.3" width="122.1" height="36.0" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="822.0" y="335.3" width="99.2" height="36.0" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="929.1" y="335.3" width="94.6" height="36.0" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="1031.7" y="335.3" width="83.1" height="36.0" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="1122.8" y="335.3" width="89.8" height="36.0" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="1220.6" y="335.3" width="89.8" height="36.0" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="0.0" y="419.3" width="1920.0" height="580.0" fill="rgb(255, 255, 255)"/>
+<rect x="390.0" y="419.3" width="585.0" height="500.0" fill="rgb(224, 224, 224)"/>
+<rect x="1031.0" y="696.5" width="440.0" height="10.0" rx="2.0" fill="rgb(209, 209, 209)"/>
+<rect x="1031.0" y="716.5" width="420.0" height="10.0" rx="2.0" fill="rgb(209, 209, 209)"/>
+<rect x="1031.0" y="736.5" width="300.0" height="10.0" rx="2.0" fill="rgb(209, 209, 209)"/>
+<rect x="0.0" y="999.3" width="1920.0" height="1093.2" fill="rgb(255, 255, 255)"/>
+<rect x="390.0" y="1079.3" width="358.7" height="300.0" fill="rgb(224, 224, 224)"/>
+<rect x="780.7" y="1079.3" width="358.7" height="300.0" fill="rgb(224, 224, 224)"/>
+<rect x="1171.3" y="1079.3" width="358.7" height="300.0" fill="rgb(224, 224, 224)"/>
+<rect x="390.0" y="1515.9" width="358.7" height="300.0" fill="rgb(224, 224, 224)"/>
+<rect x="780.7" y="1515.9" width="358.7" height="300.0" fill="rgb(224, 224, 224)"/>
+<rect x="1171.3" y="1515.9" width="358.7" height="300.0" fill="rgb(224, 224, 224)"/>
+<rect x="887.4" y="1968.4" width="145.3" height="44.0" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="0.0" y="2092.4" width="1920.0" height="713.2" fill="rgb(255, 255, 255)"/>
+<rect x="390.0" y="2297.7" width="696.0" height="300.0" fill="rgb(224, 224, 224)"/>
+<rect x="390.0" y="2615.7" width="620.0" height="10.0" rx="2.0" fill="rgb(209, 209, 209)"/>
+<rect x="390.0" y="2635.7" width="600.0" height="10.0" rx="2.0" fill="rgb(209, 209, 209)"/>
+<rect x="390.0" y="2655.7" width="620.0" height="10.0" rx="2.0" fill="rgb(209, 209, 209)"/>
+<rect x="390.0" y="2675.7" width="580.0" height="10.0" rx="2.0" fill="rgb(209, 209, 209)"/>
+<rect x="390.0" y="2695.7" width="600.0" height="10.0" rx="2.0" fill="rgb(209, 209, 209)"/>
+<rect x="390.0" y="2715.7" width="400.0" height="10.0" rx="2.0" fill="rgb(209, 209, 209)"/>
+<rect x="1150.0" y="2172.4" width="380.0" height="553.2" fill="none" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="1179.0" y="2227.4" width="322.0" height="200.0" fill="rgb(224, 224, 224)"/>
+<rect x="1179.0" y="2473.0" width="244.8" height="44.0" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="0.0" y="2805.7" width="1920.0" height="266.4" fill="rgb(235, 235, 235)"/>
+<rect x="680.0" y="2944.1" width="412.5" height="48.0" fill="rgb(255, 255, 255)" stroke="rgb(153, 153, 153)" stroke-width="1"/>
+<rect x="1092.5" y="2944.1" width="147.5" height="48.0" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="0.0" y="3072.1" width="1920.0" height="451.4" fill="rgb(235, 235, 235)"/>
+<rect x="390.0" y="3072.1" width="1140.0" height="451.4" fill="rgb(235, 235, 235)"/>
+<rect x="390.0" y="3209.9" width="212.5" height="48.0" fill="rgb(255, 255, 255)" stroke="rgb(153, 153, 153)" stroke-width="1"/>
+<rect x="602.5" y="3209.9" width="147.5" height="48.0" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-width="1"/>
+<rect x="390.0" y="3417.1" width="1140.0" height="1.0" rx="0.5" fill="rgb(204, 204, 204)"/>
+<text x="390.0" y="47.0" font-family="Inter" font-size="12" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">ES · COP</text>
+<text x="456.7" y="47.0" font-family="Inter" font-size="12" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Buscar</text>
+<text x="817.6" y="44.8" font-family="Inter" font-size="26" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="5.20" xml:space="preserve">LINA CUADRADO</text>
+<text x="881.4" y="62.6" font-family="Inter" font-size="10" font-weight="500" fill="rgb(77, 77, 77)" letter-spacing="6.00" xml:space="preserve">CASA CREATIVA</text>
+<text x="1389.7" y="47.0" font-family="Inter" font-size="12" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Mi universo</text>
+<text x="1471.5" y="47.0" font-family="Inter" font-size="12" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Carrito (0)</text>
+<text x="527.7" y="105.2" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.32" xml:space="preserve">INICIO</text>
+<text x="605.6" y="105.2" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.32" xml:space="preserve">LA CASA</text>
+<text x="698.6" y="105.2" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.32" xml:space="preserve">EXPERIENCIAS</text>
+<text x="830.2" y="105.2" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.32" xml:space="preserve">ATELIER</text>
+<text x="919.5" y="105.2" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.32" xml:space="preserve">MAISON</text>
+<text x="1008.6" y="105.2" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.32" xml:space="preserve">JOURNAL</text>
+<text x="1106.5" y="105.2" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.32" xml:space="preserve">CONCIERGE</text>
+<text x="1238.2" y="105.2" font-family="Inter" font-size="11" font-weight="600" fill="rgb(255, 255, 255)" xml:space="preserve">Reservar una experiencia</text>
+<text x="857.6" y="263.4" font-family="Inter" font-size="56" font-weight="600" fill="rgb(0, 0, 0)" xml:space="preserve">Journal</text>
+<text x="870.7" y="312.0" font-family="Inter" font-size="18" font-weight="400" fill="rgb(68, 68, 68)" xml:space="preserve">La revista de la casa.</text>
+<text x="628.6" y="357.5" font-family="Inter" font-size="11" font-weight="600" fill="rgb(255, 255, 255)" letter-spacing="1.10" xml:space="preserve">TODO</text>
+<text x="710.8" y="357.5" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.10" xml:space="preserve">MATERNIDAD</text>
+<text x="841.0" y="357.5" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.10" xml:space="preserve">INFANCIA</text>
+<text x="948.1" y="357.5" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.10" xml:space="preserve">DESTINO</text>
+<text x="1050.7" y="357.5" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.10" xml:space="preserve">ESTILO</text>
+<text x="1141.8" y="357.5" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.10" xml:space="preserve">ATELIER</text>
+<text x="1239.6" y="357.5" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.10" xml:space="preserve">MAISON</text>
+<text x="615.2" y="673.5" font-family="Inter" font-size="11" font-weight="500" fill="rgb(115, 115, 115)" letter-spacing="1.32" xml:space="preserve">FOTO DEL ARTÍCULO</text>
+<text x="1031.0" y="571.3" font-family="Inter" font-size="11" font-weight="600" fill="rgb(115, 115, 115)" letter-spacing="1.54" xml:space="preserve">MATERNIDAD · 00 MES 2027</text>
+<text x="1031.0" y="626.3" font-family="Inter" font-size="36" font-weight="600" fill="rgb(0, 0, 0)" xml:space="preserve">El mejor momento para</text>
+<text x="1031.0" y="669.5" font-family="Inter" font-size="36" font-weight="600" fill="rgb(0, 0, 0)" xml:space="preserve">fotografiar tu embarazo.</text>
+<text x="1031.0" y="775.7" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.32" xml:space="preserve">LEER ARTÍCULO</text>
+<rect x="1031.0" y="777.7" width="102.7" height="1" fill="rgb(0, 0, 0)"/>
+<text x="551.8" y="1233.5" font-family="Inter" font-size="11" font-weight="500" fill="rgb(115, 115, 115)" letter-spacing="1.32" xml:space="preserve">FOTO</text>
+<text x="390.0" y="1400.5" font-family="Inter" font-size="11" font-weight="600" fill="rgb(115, 115, 115)" letter-spacing="1.54" xml:space="preserve">INFANCIA</text>
+<text x="390.0" y="1430.1" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">Cómo preparar la primera experiencia de</text>
+<text x="390.0" y="1451.7" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">tu bebé.</text>
+<text x="390.0" y="1479.5" font-family="Inter" font-size="12" font-weight="400" fill="rgb(102, 102, 102)" xml:space="preserve">00 mes 2027</text>
+<text x="942.4" y="1233.5" font-family="Inter" font-size="11" font-weight="500" fill="rgb(115, 115, 115)" letter-spacing="1.32" xml:space="preserve">FOTO</text>
+<text x="780.7" y="1400.5" font-family="Inter" font-size="11" font-weight="600" fill="rgb(115, 115, 115)" letter-spacing="1.54" xml:space="preserve">DESTINO</text>
+<text x="780.7" y="1430.1" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">Un fin de semana en familia cerca de Villa</text>
+<text x="780.7" y="1451.7" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">de Leyva.</text>
+<text x="780.7" y="1479.5" font-family="Inter" font-size="12" font-weight="400" fill="rgb(102, 102, 102)" xml:space="preserve">00 mes 2027</text>
+<text x="1333.1" y="1233.5" font-family="Inter" font-size="11" font-weight="500" fill="rgb(115, 115, 115)" letter-spacing="1.32" xml:space="preserve">FOTO</text>
+<text x="1171.3" y="1400.5" font-family="Inter" font-size="11" font-weight="600" fill="rgb(115, 115, 115)" letter-spacing="1.54" xml:space="preserve">ESTILO</text>
+<text x="1171.3" y="1430.1" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">Cómo elegir el vestuario para tus</text>
+<text x="1171.3" y="1451.7" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">fotografías familiares.</text>
+<text x="1171.3" y="1479.5" font-family="Inter" font-size="12" font-weight="400" fill="rgb(102, 102, 102)" xml:space="preserve">00 mes 2027</text>
+<text x="551.8" y="1670.1" font-family="Inter" font-size="11" font-weight="500" fill="rgb(115, 115, 115)" letter-spacing="1.32" xml:space="preserve">FOTO</text>
+<text x="390.0" y="1837.1" font-family="Inter" font-size="11" font-weight="600" fill="rgb(115, 115, 115)" letter-spacing="1.54" xml:space="preserve">ATELIER</text>
+<text x="390.0" y="1866.7" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">Cómo construir una marca fotográfica</text>
+<text x="390.0" y="1888.3" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">con identidad.</text>
+<text x="390.0" y="1916.0" font-family="Inter" font-size="12" font-weight="400" fill="rgb(102, 102, 102)" xml:space="preserve">00 mes 2027</text>
+<text x="942.4" y="1670.1" font-family="Inter" font-size="11" font-weight="500" fill="rgb(115, 115, 115)" letter-spacing="1.32" xml:space="preserve">FOTO</text>
+<text x="780.7" y="1837.1" font-family="Inter" font-size="11" font-weight="600" fill="rgb(115, 115, 115)" letter-spacing="1.54" xml:space="preserve">MAISON</text>
+<text x="780.7" y="1866.7" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">Objetos que convierten una casa en un</text>
+<text x="780.7" y="1888.3" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">hogar.</text>
+<text x="780.7" y="1916.0" font-family="Inter" font-size="12" font-weight="400" fill="rgb(102, 102, 102)" xml:space="preserve">00 mes 2027</text>
+<text x="1333.1" y="1670.1" font-family="Inter" font-size="11" font-weight="500" fill="rgb(115, 115, 115)" letter-spacing="1.32" xml:space="preserve">FOTO</text>
+<text x="1171.3" y="1837.1" font-family="Inter" font-size="11" font-weight="600" fill="rgb(115, 115, 115)" letter-spacing="1.54" xml:space="preserve">MATERNIDAD</text>
+<text x="1171.3" y="1866.7" font-family="Inter" font-size="18" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">Título del artículo.</text>
+<text x="1171.3" y="1894.5" font-family="Inter" font-size="12" font-weight="400" fill="rgb(102, 102, 102)" xml:space="preserve">00 mes 2027</text>
+<text x="916.4" y="1994.6" font-family="Inter" font-size="11" font-weight="600" fill="rgb(0, 0, 0)" letter-spacing="1.32" xml:space="preserve">CARGAR MÁS</text>
+<text x="390.0" y="2183.6" font-family="Inter" font-size="11" font-weight="600" fill="rgb(115, 115, 115)" letter-spacing="1.54" xml:space="preserve">PLANTILLA DE ARTÍCULO</text>
+<text x="390.0" y="2234.6" font-family="Inter" font-size="32" font-weight="600" fill="rgb(0, 0, 0)" xml:space="preserve">Título del artículo</text>
+<text x="390.0" y="2274.6" font-family="Inter" font-size="13" font-weight="400" fill="rgb(102, 102, 102)" xml:space="preserve">Por Lina Cuadrado · 00 mes 2027</text>
+<text x="720.4" y="2451.9" font-family="Inter" font-size="11" font-weight="500" fill="rgb(115, 115, 115)" letter-spacing="1.32" xml:space="preserve">FOTO</text>
+<text x="1179.0" y="2212.6" font-family="Inter" font-size="11" font-weight="600" fill="rgb(115, 115, 115)" letter-spacing="1.54" xml:space="preserve">RELACIONADO</text>
+<text x="1322.4" y="2331.6" font-family="Inter" font-size="11" font-weight="500" fill="rgb(115, 115, 115)" letter-spacing="1.32" xml:space="preserve">FOTO</text>
+<text x="1179.0" y="2456.2" font-family="Inter" font-size="18" font-weight="600" fill="rgb(0, 0, 0)" xml:space="preserve">La espera · Maternidad</text>
+<text x="1208.0" y="2499.2" font-family="Inter" font-size="11" font-weight="600" fill="rgb(255, 255, 255)" letter-spacing="1.32" xml:space="preserve">DESCUBRIR LA EXPERIENCIA</text>
+<text x="741.9" y="2915.9" font-family="Inter" font-size="32" font-weight="600" fill="rgb(0, 0, 0)" xml:space="preserve">Recibe las Cartas de la Casa</text>
+<text x="697.0" y="2972.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(140, 140, 140)" xml:space="preserve">Correo electrónico</text>
+<text x="1121.5" y="2972.3" font-family="Inter" font-size="11" font-weight="600" fill="rgb(255, 255, 255)" letter-spacing="1.32" xml:space="preserve">SUSCRIBIRME</text>
+<text x="390.0" y="3156.1" font-family="Inter" font-size="12" font-weight="700" fill="rgb(0, 0, 0)" letter-spacing="1.44" xml:space="preserve">CARTAS DE LA CASA</text>
+<text x="390.0" y="3190.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(102, 102, 102)" xml:space="preserve">Novedades, lanzamientos y artículos del Journal.</text>
+<text x="407.0" y="3238.7" font-family="Inter" font-size="13" font-weight="400" fill="rgb(140, 140, 140)" xml:space="preserve">Correo electrónico</text>
+<text x="631.5" y="3238.1" font-family="Inter" font-size="11" font-weight="600" fill="rgb(255, 255, 255)" letter-spacing="1.32" xml:space="preserve">SUSCRIBIRME</text>
+<text x="390.0" y="3285.7" font-family="Inter" font-size="13" font-weight="500" fill="rgb(0, 0, 0)" xml:space="preserve">Instagram · Facebook · Pinterest · WhatsApp</text>
+<text x="798.0" y="3156.1" font-family="Inter" font-size="12" font-weight="700" fill="rgb(0, 0, 0)" letter-spacing="1.44" xml:space="preserve">EXPERIENCES</text>
+<text x="798.0" y="3185.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Maternidad</text>
+<text x="798.0" y="3211.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Recién nacidos</text>
+<text x="798.0" y="3237.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Primer año</text>
+<text x="798.0" y="3263.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Seguimiento</text>
+<text x="798.0" y="3289.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Infancia</text>
+<text x="798.0" y="3315.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Familia</text>
+<text x="798.0" y="3341.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Regalar una</text>
+<text x="798.0" y="3357.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">experiencia</text>
+<text x="954.0" y="3156.1" font-family="Inter" font-size="12" font-weight="700" fill="rgb(0, 0, 0)" letter-spacing="1.44" xml:space="preserve">ATELIER</text>
+<text x="954.0" y="3185.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Guías digitales</text>
+<text x="954.0" y="3211.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Mentorías</text>
+<text x="954.0" y="3237.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Asesorías</text>
+<text x="954.0" y="3253.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">creativas</text>
+<text x="954.0" y="3279.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Cursos</text>
+<text x="954.0" y="3305.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Workshops</text>
+<text x="1110.0" y="3156.1" font-family="Inter" font-size="12" font-weight="700" fill="rgb(0, 0, 0)" letter-spacing="1.44" xml:space="preserve">MAISON</text>
+<text x="1110.0" y="3185.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Books &amp; Albums</text>
+<text x="1110.0" y="3211.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Wall Collection</text>
+<text x="1110.0" y="3237.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Home</text>
+<text x="1110.0" y="3253.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Fragrances</text>
+<text x="1110.0" y="3279.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Memory Objects</text>
+<text x="1110.0" y="3305.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">The Art of Giving</text>
+<text x="1266.0" y="3156.1" font-family="Inter" font-size="12" font-weight="700" fill="rgb(0, 0, 0)" letter-spacing="1.44" xml:space="preserve">LA CASA</text>
+<text x="1266.0" y="3185.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Filosofía</text>
+<text x="1266.0" y="3211.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Espacios</text>
+<text x="1266.0" y="3237.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Fundadora</text>
+<text x="1266.0" y="3263.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Equipo</text>
+<text x="1266.0" y="3289.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Journal</text>
+<text x="1422.0" y="3156.1" font-family="Inter" font-size="12" font-weight="700" fill="rgb(0, 0, 0)" letter-spacing="1.44" xml:space="preserve">CONCIERGE</text>
+<text x="1422.0" y="3185.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Preguntas</text>
+<text x="1422.0" y="3201.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">frecuentes</text>
+<text x="1422.0" y="3227.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Asesoría</text>
+<text x="1422.0" y="3253.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Planifica tu visita</text>
+<text x="1422.0" y="3279.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Políticas y</text>
+<text x="1422.0" y="3295.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">condiciones</text>
+<text x="1422.0" y="3321.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">Privacidad y</text>
+<text x="1422.0" y="3337.9" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 77, 77)" xml:space="preserve">datos</text>
+<text x="390.0" y="3487.1" font-family="Inter" font-size="12" font-weight="500" fill="rgb(102, 102, 102)" xml:space="preserve">LINA CUADRADO · CASA CREATIVA — SÁCHICA · BOYACÁ · COLOMBIA</text>
+<text x="1246.8" y="3487.1" font-family="Inter" font-size="12" font-weight="400" fill="rgb(102, 102, 102)" xml:space="preserve">Pagos seguros con Wompi · Tarjetas · PSE · Nequi</text>
+</svg>

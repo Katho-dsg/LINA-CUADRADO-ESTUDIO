@@ -26,3 +26,12 @@ Páginas: 01 Home · 02 La Casa · 03 Experiencias · 04 Experiencia individual 
 python3 tools/build_wireframes.py   # genera los HTML
 node tools/html_to_svg.js           # convierte a SVG (requiere Playwright y la fuente Inter)
 ```
+
+## Versión limpia 1920 (para montar en Figma)
+
+`svg/limpio/` (y `limpio/` en HTML): cada página completa, sin notas ni numeración,
+en un frame de **1920 px** de ancho. Todo el contenido (texto, botones, imágenes)
+está dentro de un **área segura de 1140 px centrada** (390 px de margen a cada lado);
+solo los fondos de sección (hero, footer, bandas) ocupan los 1920 px.
+En Figma: arrastra el SVG, queda a 1920 px; agrega un layout grid de 12 columnas
+centrado de 1140 px para verificar.

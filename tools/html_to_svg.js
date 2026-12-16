@@ -94,9 +94,9 @@ function extract() {
 (async () => {
   const browser = await chromium.launch();
   const jobs = [['portada.html', 'svg/00-portada.svg', 2048]];
-  for (const dir of ['anotado', 'completo']) {
+  for (const dir of ['anotado', 'completo', 'limpio']) {
     for (const f of fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).sort()) {
-      jobs.push([`${dir}/${f}`, `svg/${dir}/${f.replace('.html', '.svg')}`, dir === 'anotado' ? 2048 : 1600]);
+      jobs.push([`${dir}/${f}`, `svg/${dir}/${f.replace('.html', '.svg')}`, dir === 'anotado' ? 2048 : dir === 'limpio' ? 1920 : 1600]);
     }
   }
   for (const [src, dst, width] of jobs) {
@@ -104,7 +104,7 @@ function extract() {
     await page.goto('file://' + path.join(ROOT, src));
     await page.evaluate(() => document.fonts.ready);
     const { W, H, body } = await page.evaluate(extract);
-    const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">\n<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="8" stdDeviation="16" flood-opacity="0.12"/></filter></defs>\n<rect width="${W}" height="${H}" fill="#f2f2f2"/>\n${body}\n</svg>\n`;
+    const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">\n<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="8" stdDeviation="16" flood-opacity="0.12"/></filter></defs>\n<rect width="${W}" height="${H}" fill="${src.startsWith('limpio') ? '#ffffff' : '#f2f2f2'}"/>\n${body}\n</svg>\n`;
     fs.mkdirSync(path.dirname(path.join(ROOT, dst)), { recursive: true });
     fs.writeFileSync(path.join(ROOT, dst), svg);
     console.log(dst, `${W}x${H}`, (svg.length / 1024).toFixed(0) + ' KB');
