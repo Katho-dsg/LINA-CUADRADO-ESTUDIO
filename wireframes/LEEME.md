@@ -35,3 +35,10 @@ está dentro de un **área segura de 1140 px centrada** (390 px de margen a cada
 solo los fondos de sección (hero, footer, bandas) ocupan los 1920 px.
 En Figma: arrastra el SVG, queda a 1920 px; agrega un layout grid de 12 columnas
 centrado de 1140 px para verificar.
+
+## Versión reducida V3 (4 páginas + pop-ups) — la vigente
+
+`svg/v3/` (HTML en `v3/`), frames de 1920 con área segura de 1140:
+1. Inicio · 2. La Casa + Concierge · 3. Experiencias · 4. Atelier & Maison · 5. Hoja de pop-ups
+(detalle de experiencia, reserva en 3 pasos + confirmación, recomendador, vista de producto/curso, carrito).
+Journal y Mi universo quedan para una fase posterior. Regenerar: `python3 tools/build_v3.py && node tools/html_to_svg.js`.
