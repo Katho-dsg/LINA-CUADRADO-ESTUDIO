@@ -13,14 +13,25 @@
 <style>
 body{margin:0;background:#F5F2EA}
 a{color:inherit;text-decoration:none}a:hover{opacity:.75}
-.ey{font-family:Manrope,sans-serif;font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.ey{font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
 .dsp{font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:-.01em;line-height:1;margin:0}
 .dsp em{font-style:italic;font-weight:300}
 .bd{font-family:Manrope,sans-serif;font-size:15px;line-height:1.65;font-weight:400;margin:0}
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 24px;font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;box-sizing:border-box;white-space:nowrap}
 .num{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400}
-.slot{display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;font-family:Manrope,sans-serif;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#5E574C}
+.slot{display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#433E35}
 .pic{display:block;object-fit:cover}
+a:hover{opacity:1}
+@media (hover:hover){a{transition:opacity .2s ease}a:hover{opacity:.72}}
+a:focus-visible,button:focus-visible{outline:2px solid #656B4F;outline-offset:4px}
+::selection{background:#656B4F;color:#F5F2EA}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-underline-offset:.3em}
+.btn{transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s ease}
+.btn:active{transform:scale(.97)}
+@keyframes lc-rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.lc-in{animation:lc-rise 1.1s cubic-bezier(.16,1,.3,1) both}
+.lc-in2{animation:lc-rise 1.1s .18s cubic-bezier(.16,1,.3,1) both}
+@media (prefers-reduced-motion:reduce){.lc-in,.lc-in2{animation:none}}
 </style>
 </helmet>
 <div style="width:390px;background:#F5F2EA;color:#302E29;font-family:Manrope,sans-serif;overflow:hidden">
@@ -33,17 +44,17 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.75}
     <button aria-label="Abrir menú" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;cursor:pointer"><svg aria-hidden="true" width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="#F5F2EA" stroke-width="1.3"><path d="M0 1h24M0 7h24M0 13h16"/></svg></button>
     <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px">
       <span style="font-family:'Bodoni Moda',serif;font-size:19px;letter-spacing:.3em;margin-right:-.3em">LINA CUADRADO</span>
-      <span class="ey" style="font-size:7px;letter-spacing:.56em;margin-right:-.56em">Casa creativa</span>
+      <span class="ey" style="font-size:11px;letter-spacing:.56em;margin-right:-.56em">Casa creativa</span>
     </a>
     <a href="#" aria-label="Carrito, 0 productos" style="width:44px;height:44px;display:flex;align-items:center;justify-content:flex-end"><svg aria-hidden="true" width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#F5F2EA" stroke-width="1.3"><path d="M2 6h16l-1 15H3z"/><path d="M6 6V5a4 4 0 0 1 8 0v1"/></svg></a>
   </header>
   <div style="position:absolute;left:24px;right:24px;bottom:40px;color:#F5F2EA">
-    <h1 class="dsp" style="font-size:44px;line-height:1.02">Hay momentos que merecen <em>vivirse de otra manera.</em></h1>
+    <h1 class="dsp lc-in" style="font-size:44px;line-height:1.02">Hay momentos que merecen <em>vivirse de otra manera.</em></h1>
     <p class="bd" style="margin-top:20px;color:rgba(245,242,234,.9)">Una casa creativa donde la fotografía, los espacios y las emociones se encuentran.</p>
     <a class="btn" href="#" style="margin-top:28px;background:#F5F2EA;color:#302E29">Descubre nuestro universo</a>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;color:rgba(245,242,234,.85)">
-      <span class="ey" style="font-size:8px">Sáchica · Boyacá</span>
-      <span class="ey" style="font-size:8px;display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 34 34" fill="none" stroke="currentColor"><circle cx="17" cy="17" r="16.5"/><path d="M14 11.5v11l9-5.5z" fill="currentColor" stroke="none"/></svg>Video · sin sonido</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;color:#F5F2EA">
+      <span class="ey" style="font-size:11px">Sáchica · Boyacá</span>
+      <span class="ey" style="font-size:11px;display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 34 34" fill="none" stroke="currentColor"><circle cx="17" cy="17" r="16.5"/><path d="M14 11.5v11l9-5.5z" fill="currentColor" stroke="none"/></svg>Video · sin sonido</span>
     </div>
   </div>
 </section>
@@ -66,19 +77,19 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.75}
   <div data-picture-slot class="slot" style="width:390px;height:400px;background:#5C6147;color:#F5F2EA">Foto · familia en el jardín de la casa</div>
   <div style="padding:48px 24px 64px">
     <h2 class="dsp" style="font-size:56px">Descubre tu <em>experiencia</em></h2>
-    <p class="bd" style="margin-top:20px;color:rgba(245,242,234,.85)">Responde tres preguntas en un minuto y te recomendamos la experiencia ideal para tu familia.</p>
+    <p class="bd" style="margin-top:20px;color:#F5F2EA">Responde tres preguntas en un minuto y te recomendamos la experiencia ideal para tu familia.</p>
     <div style="margin-top:36px;border-top:1px solid rgba(245,242,234,.3);padding-top:24px">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
         <span style="font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.15">¿Qué momento deseas conservar?</span>
-        <span class="ey" style="font-size:9px;color:#F5F2EA;flex:none">1 de 3</span>
+        <span class="ey" style="font-size:11px;color:#F5F2EA;flex:none">1 de 3</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px">
-        <button class="btn" style="height:46px;padding:0 10px;font-size:10px;background:#F5F2EA;color:#302E29;border:1px solid #F5F2EA">Embarazo</button>
-        <button class="btn" style="height:46px;padding:0 10px;font-size:10px;background:transparent;color:#F5F2EA;border:1px solid rgba(245,242,234,.55)">Recién nacido</button>
-        <button class="btn" style="height:46px;padding:0 10px;font-size:10px;background:transparent;color:#F5F2EA;border:1px solid rgba(245,242,234,.55)">Primer año</button>
-        <button class="btn" style="height:46px;padding:0 10px;font-size:10px;background:transparent;color:#F5F2EA;border:1px solid rgba(245,242,234,.55)">Crecimiento</button>
-        <button class="btn" style="height:46px;padding:0 10px;font-size:10px;background:transparent;color:#F5F2EA;border:1px solid rgba(245,242,234,.55)">Familia</button>
-        <button class="btn" style="height:46px;padding:0 10px;font-size:10px;background:transparent;color:#F5F2EA;border:1px solid rgba(245,242,234,.55)">Celebración</button>
+        <button class="btn" style="height:46px;padding:0 10px;font-size:11px;background:#F5F2EA;color:#302E29;border:1px solid #F5F2EA">Embarazo</button>
+        <button class="btn" style="height:46px;padding:0 10px;font-size:11px;background:transparent;color:#F5F2EA;border:1px solid rgba(245,242,234,.55)">Recién nacido</button>
+        <button class="btn" style="height:46px;padding:0 10px;font-size:11px;background:transparent;color:#F5F2EA;border:1px solid rgba(245,242,234,.55)">Primer año</button>
+        <button class="btn" style="height:46px;padding:0 10px;font-size:11px;background:transparent;color:#F5F2EA;border:1px solid rgba(245,242,234,.55)">Crecimiento</button>
+        <button class="btn" style="height:46px;padding:0 10px;font-size:11px;background:transparent;color:#F5F2EA;border:1px solid rgba(245,242,234,.55)">Familia</button>
+        <button class="btn" style="height:46px;padding:0 10px;font-size:11px;background:transparent;color:#F5F2EA;border:1px solid rgba(245,242,234,.55)">Celebración</button>
       </div>
       <div style="height:2px;background:rgba(245,242,234,.25);margin-top:30px"><div style="width:33%;height:2px;background:#F5F2EA"></div></div>
       <a class="btn" href="#" style="margin-top:24px;background:#F5F2EA;color:#302E29">Siguiente</a>
@@ -95,21 +106,19 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.75}
   <div style="display:flex;gap:14px;margin-top:40px;padding-left:24px;overflow:hidden">
     <div style="width:250px;flex:none">
       <div data-picture-slot class="slot" style="width:250px;height:330px;background:#D9CDBB">Asesoría de vestuario</div>
-      <div class="ey" style="font-size:10px;margin-top:20px;color:#4E5339">Antes</div>
-      <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;margin:6px 0 0">Antes de llegar</h3>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;margin:20px 0 0">Antes de llegar</h3>
       <p class="bd" style="font-size:14px;color:#5E574C;margin-top:8px">Asesoría personalizada, vestuario y elección de espacios.</p>
     </div>
     <div style="width:250px;flex:none">
       <div data-picture-slot class="slot" style="width:250px;height:330px;background:#C9BBA6">Bienvenida</div>
-      <div class="ey" style="font-size:10px;margin-top:20px;color:#4E5339">Al llegar</div>
-      <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;margin:6px 0 0">Una bienvenida especial</h3>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;margin:20px 0 0">Una bienvenida especial</h3>
       <p class="bd" style="font-size:14px;color:#5E574C;margin-top:8px">Privacidad, aromas, música y pequeños detalles.</p>
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:16px;padding:32px 24px 0">
-    <span class="ey" style="font-size:9px">1 de 4</span>
+    <span class="ey" style="font-size:11px">1 de 4</span>
     <div style="flex:1;height:1px;background:#D9CDBB"><div style="width:25%;height:1px;background:#302E29"></div></div>
-    <span class="ey" style="font-size:9px;color:#5E574C">Desliza</span>
+    <span class="ey" style="font-size:11px;color:#5E574C">Desliza</span>
   </div>
   <div style="padding:36px 24px 0"><a class="btn" href="#" style="background:#302E29;color:#F5F2EA">Encuentra tu experiencia</a></div>
 </section>
@@ -119,34 +128,34 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.75}
   <h2 class="dsp" style="font-size:52px">Descubre nuestras <em>experiencias</em></h2>
   <a href="#" style="display:block;margin-top:40px">
     <img class="pic" src="/_blob/581e01d8441c7c1aab80728169be9ab1" alt="La espera, experiencia de maternidad" style="width:342px;height:428px">
-    <div class="ey" style="font-size:9px;margin-top:18px;color:#4E5339">Maternidad</div>
+    <div class="ey" style="font-size:11px;margin-top:18px;color:#4E5339">Maternidad</div>
     <div style="font-family:'Cormorant Garamond',serif;font-size:34px;margin-top:4px">La espera</div>
     <div class="bd" style="font-size:13px;color:#5E574C;margin-top:2px">Semanas 28 a 34 · desde $ 000.000</div>
   </a>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px;margin-top:40px;align-items:start">
     <a href="#" style="display:block">
       <img class="pic" src="/_blob/a9377c423270eae58fb01dafeb3483ad" alt="Los primeros días, recién nacidos" style="width:100%;aspect-ratio:4/5">
-      <div class="ey" style="font-size:8px;margin-top:14px;color:#4E5339">Recién nacidos</div>
+      <div class="ey" style="font-size:11px;margin-top:14px;color:#4E5339">Recién nacidos</div>
       <div style="font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.1;margin-top:4px">Los primeros días</div>
     </a>
     <a href="#" style="display:block;margin-top:48px">
       <img class="pic" src="/_blob/574cb74b4cf0a60cd11f0149043a9b34" alt="Crecer juntos, seguimiento por etapas" style="width:100%;aspect-ratio:4/5">
-      <div class="ey" style="font-size:8px;margin-top:14px;color:#4E5339">Seguimiento</div>
+      <div class="ey" style="font-size:11px;margin-top:14px;color:#4E5339">Seguimiento</div>
       <div style="font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.1;margin-top:4px">Crecer juntos</div>
     </a>
     <a href="#" style="display:block">
       <img class="pic" src="/_blob/6d81491e50b484c00b92388bc8d1d500" alt="Su primer año" style="width:100%;aspect-ratio:4/5">
-      <div class="ey" style="font-size:8px;margin-top:14px;color:#4E5339">Primer año</div>
+      <div class="ey" style="font-size:11px;margin-top:14px;color:#4E5339">Primer año</div>
       <div style="font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.1;margin-top:4px">Su primer año</div>
     </a>
     <a href="#" style="display:block;margin-top:48px">
       <div data-picture-slot class="slot" style="width:100%;aspect-ratio:4/5;background:#D9CDBB">Familia</div>
-      <div class="ey" style="font-size:8px;margin-top:14px;color:#4E5339">Familia</div>
+      <div class="ey" style="font-size:11px;margin-top:14px;color:#4E5339">Familia</div>
       <div style="font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.1;margin-top:4px">Nuestro tiempo</div>
     </a>
     <a href="#" style="display:block">
       <div data-picture-slot class="slot" style="width:100%;aspect-ratio:4/5;background:#C9BBA6">Bautizo</div>
-      <div class="ey" style="font-size:8px;margin-top:14px;color:#4E5339">Bautizos</div>
+      <div class="ey" style="font-size:11px;margin-top:14px;color:#4E5339">Bautizos</div>
       <div style="font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.1;margin-top:4px">Un día para celebrar</div>
     </a>
   </div>
@@ -162,10 +171,10 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.75}
   <p class="dsp" style="font-size:34px;line-height:1.15;margin-top:16px"><em>Viajamos desde Medellín sin saber qué esperar. Fue el día más tranquilo de todo el embarazo.</em></p>
   <div style="margin-top:24px;display:flex;align-items:center;gap:14px">
     <div style="width:32px;height:1px;background:#302E29"></div>
-    <span class="ey" style="font-size:9px">Familia R. · Medellín</span>
+    <span class="ey" style="font-size:11px">Familia R. · Medellín</span>
   </div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:36px">
-    <span class="ey" style="font-size:9px">1 de 6</span>
+    <span class="ey" style="font-size:11px">1 de 6</span>
     <div style="display:flex;gap:10px">
       <button aria-label="Historia anterior" style="width:48px;height:48px;border:1px solid #302E29;background:transparent;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="10" viewBox="0 0 18 10" fill="none" stroke="#302E29" stroke-width="1.2"><path d="M18 5H1M5 1L1 5l4 4"/></svg></button>
       <button aria-label="Historia siguiente" style="width:48px;height:48px;border:1px solid #302E29;background:#302E29;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="16" height="10" viewBox="0 0 18 10" fill="none" stroke="#F5F2EA" stroke-width="1.2"><path d="M0 5h17M13 1l4 4-4 4"/></svg></button>
@@ -178,7 +187,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.75}
   <h2 class="dsp" style="font-size:46px">Cada familia tiene una <em>historia diferente.</em></h2>
   <p class="bd" style="margin-top:20px;color:#4A443B">Te acompañamos a elegir tu experiencia, planear el viaje y resolver cada duda.</p>
   <a class="btn" href="#" style="margin-top:28px;background:#302E29;color:#F5F2EA">Hablar con Concierge</a>
-  <div class="ey" style="font-size:9px;margin-top:52px;padding-bottom:16px;border-bottom:1px solid #302E29">Preguntas frecuentes</div>
+  <div class="ey" style="font-size:11px;margin-top:52px;padding-bottom:16px;border-bottom:1px solid #302E29">Preguntas frecuentes</div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;border-bottom:1px solid rgba(48,46,41,.25);font-family:'Cormorant Garamond',serif;font-size:21px"><span>¿Con cuánta anticipación debo reservar?</span><span style="font-family:Manrope;font-size:18px;font-weight:300">+</span></div>
   <div style="padding:20px 0;border-bottom:1px solid rgba(48,46,41,.25)">
     <div style="display:flex;justify-content:space-between;align-items:center;font-family:'Cormorant Garamond',serif;font-size:21px"><span>¿Cómo funciona el anticipo?</span><span style="font-family:Manrope;font-size:18px;font-weight:300">−</span></div>
@@ -186,7 +195,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.75}
   </div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;border-bottom:1px solid rgba(48,46,41,.25);font-family:'Cormorant Garamond',serif;font-size:21px"><span>¿Qué incluye la asesoría de vestuario?</span><span style="font-family:Manrope;font-size:18px;font-weight:300">+</span></div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;border-bottom:1px solid rgba(48,46,41,.25);font-family:'Cormorant Garamond',serif;font-size:21px"><span>¿Cómo llego a Sáchica?</span><span style="font-family:Manrope;font-size:18px;font-weight:300">+</span></div>
-  <a class="ey" href="#" style="display:inline-block;margin-top:20px;font-size:10px;border-bottom:1px solid #302E29;padding:12px 0 6px">Ver todas las preguntas</a>
+  <a class="ey" href="#" style="display:inline-block;margin-top:20px;font-size:11px;border-bottom:1px solid #302E29;padding:12px 0 6px">Ver todas las preguntas</a>
 </section>
 
 <!-- 08 TE ESPERAMOS -->
@@ -196,9 +205,9 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.75}
     <h2 class="dsp" style="font-size:46px">Te esperamos <em>en la casa.</em></h2>
     <p class="bd" style="margin-top:18px;color:#5E574C;font-size:14px">A 15 minutos de Villa de Leyva y a tres horas de Bogotá.</p>
     <div style="display:flex;flex-direction:column;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid #D9CDBB">
-      <div style="display:flex;justify-content:space-between"><span class="ey" style="font-size:9px;color:#4E5339">WhatsApp</span><span class="bd" style="font-size:14px">+57 000 000 0000</span></div>
-      <div style="display:flex;justify-content:space-between"><span class="ey" style="font-size:9px;color:#4E5339">Horario</span><span class="bd" style="font-size:14px">Lunes a sábado</span></div>
-      <div style="display:flex;justify-content:space-between"><span class="ey" style="font-size:9px;color:#4E5339">Ubicación</span><span class="bd" style="font-size:14px">Sáchica, Boyacá</span></div>
+      <div style="display:flex;justify-content:space-between"><span class="ey" style="font-size:11px;color:#4E5339">WhatsApp</span><span class="bd" style="font-size:14px">+57 000 000 0000</span></div>
+      <div style="display:flex;justify-content:space-between"><span class="ey" style="font-size:11px;color:#4E5339">Horario</span><span class="bd" style="font-size:14px">Lunes a sábado</span></div>
+      <div style="display:flex;justify-content:space-between"><span class="ey" style="font-size:11px;color:#4E5339">Ubicación</span><span class="bd" style="font-size:14px">Sáchica, Boyacá</span></div>
     </div>
     <a class="btn" href="#" style="margin-top:28px;background:#302E29;color:#F5F2EA">Consultar disponibilidad</a>
     <a class="btn" href="#" style="margin-top:10px;border:1px solid #302E29">Cómo llegar</a>
@@ -215,18 +224,18 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.75}
     <button class="btn" style="background:transparent;color:#F5F2EA;border:0;padding:0">Suscribirme</button>
   </form>
   <div style="margin-top:40px">
-    <div style="display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid rgba(245,242,234,.18)"><span class="ey" style="font-size:10px">Experiences</span><span style="font-weight:300">+</span></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid rgba(245,242,234,.18)"><span class="ey" style="font-size:10px">Atelier</span><span style="font-weight:300">+</span></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid rgba(245,242,234,.18)"><span class="ey" style="font-size:10px">Maison</span><span style="font-weight:300">+</span></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid rgba(245,242,234,.18)"><span class="ey" style="font-size:10px">La Casa</span><span style="font-weight:300">+</span></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid rgba(245,242,234,.18)"><span class="ey" style="font-size:10px">Concierge</span><span style="font-weight:300">+</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid rgba(245,242,234,.18)"><span class="ey" style="font-size:11px">Experiences</span><span style="font-weight:300">+</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid rgba(245,242,234,.18)"><span class="ey" style="font-size:11px">Atelier</span><span style="font-weight:300">+</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid rgba(245,242,234,.18)"><span class="ey" style="font-size:11px">Maison</span><span style="font-weight:300">+</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid rgba(245,242,234,.18)"><span class="ey" style="font-size:11px">La Casa</span><span style="font-weight:300">+</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:56px;border-bottom:1px solid rgba(245,242,234,.18)"><span class="ey" style="font-size:11px">Concierge</span><span style="font-weight:300">+</span></div>
   </div>
   <div style="font-family:'Bodoni Moda',serif;font-size:30px;letter-spacing:.16em;margin-top:52px;text-align:center;margin-right:-.16em">LINA CUADRADO</div>
-  <div style="text-align:center;margin-top:20px;font-size:11px;line-height:1.9;letter-spacing:.06em;color:rgba(245,242,234,.7)">Instagram · Pinterest · WhatsApp<br>Pagos seguros con Wompi · PSE · Nequi<br>Sáchica · Boyacá · Colombia</div>
+  <div style="text-align:center;margin-top:20px;font-size:11px;line-height:1.9;letter-spacing:.02em;color:rgba(245,242,234,.78)">Instagram · Pinterest · WhatsApp<br>Pagos seguros con Wompi · PSE · Nequi<br>Sáchica · Boyacá · Colombia</div>
 </footer>
 
 <!-- Barra fija de reserva (siempre visible en celular) -->
-<div style="position:sticky;bottom:0;display:flex;gap:8px;padding:12px 16px;background:rgba(245,242,234,.96);border-top:1px solid #D9CDBB">
+<div style="position:sticky;bottom:0;display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(245,242,234,.96);border-top:1px solid #D9CDBB">
   <a class="btn" href="#" style="flex:1;background:#302E29;color:#F5F2EA;height:48px">Reservar</a>
   <a class="btn" href="#" aria-label="Escribir por WhatsApp" style="width:48px;height:48px;padding:0;border:1px solid #302E29"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#302E29" stroke-width="1.4"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.3z"/></svg></a>
 </div>
