@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Prototipo del sitio web de una casa creativa de fotografía familiar en Sáchica, Boyacá. Portada con test, La Casa, Experiencias fotográficas con una página para cada una, Atelier con formaciones y Maison con productos y visor para crear un cuadro. Estilo sobrio, fotográfico y con mucho aire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Bodoni+Moda:opsz,wght@6..96,400&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Bodoni+Moda:opsz,wght@6..96,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--marfil:#F5F2EA;--lino:#D9CDBB;--piedra:#A69A85;--oliva:#656B4F;--carbon:#302E29;--gris:#69635A;--linea:rgba(48,46,41,.18);
 --ease:cubic-bezier(.16,1,.3,1);--g:24px;--aire:clamp(96px,10.5vw,184px);--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,system-ui,sans-serif}
@@ -273,8 +273,10 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 #la-casa .port{height:clamp(480px,100svh - 250px,740px);min-height:0}#la-casa .port h1{font-size:clamp(76px,9.4vw,180px)}
 #la-casa .fin{height:clamp(420px,60svh,600px);min-height:0;align-items:center}
 #la-casa .fin>img{object-position:50% 50%}
-#la-casa .fin .sh{background:linear-gradient(90deg,rgba(30,28,24,.62),rgba(30,28,24,0) 34%,rgba(30,28,24,0) 45%,rgba(30,28,24,.72))}
-#la-casa .fri{position:absolute;z-index:1;left:0;right:0;top:15%}#la-casa .fri p{font:600 clamp(30px,2.7vw,50px)/1.06 var(--serif);letter-spacing:-.01em}
+#la-casa .fin .sh{background:linear-gradient(90deg,rgba(30,28,24,.6),rgba(30,28,24,.34) 24%,rgba(30,28,24,0) 42%,rgba(30,28,24,0) 48%,rgba(30,28,24,.72))}
+#la-casa .fri{position:absolute;z-index:1;top:15%;left:max(var(--g),(100vw - 1140px)/2)}
+#la-casa .fri p:first-child{font:600 clamp(36px,2.85vw,54px)/1 var(--serif);letter-spacing:-.015em}
+#la-casa .fri p+p{margin-top:12px;font:300 clamp(16px,1.05vw,20px)/1.4 var(--sans);letter-spacing:.01em}
 #la-casa .fin .tx{padding-bottom:0;text-align:left;padding-left:69%}
 #la-casa .fin h2{font-size:clamp(46px,4.5vw,84px);white-space:nowrap}#la-casa .fin .bs{justify-content:flex-start;margin-top:26px}#la-casa .fin .tx>p{margin:18px 0 0;max-width:400px;font-size:clamp(16px,1.05vw,20px);line-height:1.5;color:var(--marfil);text-wrap:pretty}
 #espacios .hd{justify-content:flex-start;align-items:center;gap:clamp(24px,2vw,38px)}#espacios .hd h2{flex:none}
@@ -846,7 +848,7 @@ output{display:block;min-height:24px;font-size:13px}
     <a class="l" href="#" data-x>Recomendaciones de viaje</a></div>
 </div></section>
 
-<section class="full fin"><img src="img/htiempo.jpg" alt="Familia de espaldas, abrazada en el campo" loading="lazy"><div class="sh"></div><div class="ww fri"><p>Crecen rápido.<br>Este momento<br>no se repite.</p></div><div class="ww tx"><h2>Ven a vivirlo.</h2><p>Regálale a tu familia un día sin afán y llévate un recuerdo para toda la vida.</p><div class="bs"><a class="b f" href="#reserva">Reservar una experiencia</a><a class="b" href="#visita">Planifica tu visita</a></div></div></section>
+<section class="full fin"><img src="img/htiempo.jpg" alt="Familia de espaldas, abrazada en el campo" loading="lazy"><div class="sh"></div><div class="fri"><p>Crecen rápido.</p><p>Este momento no se repite.</p></div><div class="ww tx"><h2>Ven a vivirlo.</h2><p>Regálale a tu familia un día sin afán y llévate un recuerdo para toda la vida.</p><div class="bs"><a class="b f" href="#reserva">Reservar una experiencia</a><a class="b" href="#visita">Planifica tu visita</a></div></div></section>
 </main>
 
 <main id="experiencias-fotograficas" hidden>
