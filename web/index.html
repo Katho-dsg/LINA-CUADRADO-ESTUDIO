@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lina Cuadrado · Casa Creativa</title>
+<meta name="claude:search" content="Prototipo web de la página de inicio de una casa creativa de fotografía familiar en Sáchica, Boyacá. Tiene test para elegir experiencia, galería, preguntas frecuentes y animaciones. Estilo editorial y minimalista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Bodoni+Moda:opsz,wght@6..96,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--marfil:#F5F2EA;--lino:#D9CDBB;--piedra:#A69A85;--oliva:#656B4F;--oliva2:#4E5339;--carbon:#302E29;--ease:cubic-bezier(.16,1,.3,1);--press:cubic-bezier(.23,1,.32,1);--g:clamp(20px,5vw,80px);--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{background:var(--marfil);color:var(--carbon);font:400 16px/1.7 var(--sans);text-underline-offset:.3em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--oliva);outline-offset:4px}
+::selection{background:var(--oliva);color:var(--marfil)}
+.wrap{max-width:1140px;margin:0 auto}
+.pad{padding:clamp(80px,11vw,160px) var(--g)}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:300;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(48px,6.6vw,96px)}
+h3{font-size:30px;font-weight:400;line-height:1.1}
+em{font-style:italic}
+.cap{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.muted{color:#55504A}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 30px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-align:center;border:1px solid transparent;transition:transform .16s var(--press),background-color .25s ease,color .25s ease}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--carbon);color:var(--marfil)}
+.btn-light{background:var(--marfil);color:var(--carbon)}
+.link{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:12px 0 6px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--ease)}
+.arrow{transition:transform .35s var(--ease)}
+@media (hover:hover){
+ .btn-dark:hover{background:var(--oliva2)} .btn-light:hover{background:var(--lino)}
+ .btn:hover .arrow{transform:translateX(6px)}
+ .link:hover{background-size:40% 1px}
+ nav a:hover,footer a:hover{opacity:.65}
+}
+.slot{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:20px;color:#433E35;background:linear-gradient(160deg,#E2D8C7,#C9BBA6)}
+.slot.dark{background:linear-gradient(160deg,#B6AA95,#948872);color:#1F1D19}
+.slot span{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.frame{overflow:hidden}
+.frame>img,.frame>.slot{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:40;color:var(--marfil);padding:calc(18px + env(safe-area-inset-top)) var(--g) 14px;transition:background-color .35s ease,color .35s ease,padding .35s var(--ease)}
+.top.solid,.top.open{background:var(--marfil);color:var(--carbon);box-shadow:0 1px 0 rgba(48,46,41,.1)}
+.top.solid{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:8px}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:1140px;margin:0 auto;gap:12px}
+.brand{text-align:center;font-family:'Bodoni Moda',serif;font-size:clamp(17px,2.2vw,30px);letter-spacing:.22em;margin-right:-.22em;line-height:1.1;white-space:nowrap}
+.brand small{display:block;font:600 11px/1.6 var(--sans);letter-spacing:.45em;text-transform:uppercase}
+.side{display:flex;gap:24px;font-size:14px}.side.r{justify-content:flex-end}
+nav{display:flex;justify-content:center;align-items:center;gap:34px;max-width:1140px;margin:14px auto 0;font-size:15px;font-weight:500}
+nav .btn{min-height:44px;padding:0 22px;letter-spacing:.02em;text-transform:none;font-size:14px}
+.top.solid nav .btn{background:var(--carbon);color:var(--marfil)}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:10px;width:24px;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+.burger i:first-child{top:17px}.burger i:last-child{top:26px}
+.top.open .burger i:first-child{transform:translateY(4.5px) rotate(45deg)}
+.top.open .burger i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--marfil);overflow:hidden;background:var(--carbon)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;animation:drift 18s var(--ease) both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,28,24,.55),rgba(30,28,24,0) 32%,rgba(30,28,24,0) 45%,rgba(30,28,24,.78))}
+.hero .in{position:relative;z-index:1;width:100%;padding:160px var(--g) 40px}
+.hero h1{font-size:clamp(44px,6.6vw,96px)}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l>span{display:block;animation:up 1.2s var(--ease) both}
+.hero h1 .l+.l>span{animation-delay:.14s}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:28px;flex-wrap:wrap;animation:fade 1.2s .45s var(--ease) both}
+.hero .row p{max-width:420px;font-size:17px}
+.hero .foot{margin-top:40px;opacity:.9}
+@keyframes drift{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.on{opacity:1;transform:none}
+.js .wipe{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease);transition-delay:var(--d,0s)}
+.js .wipe>*{transform:scale(1.18)}
+.js .wipe.on{clip-path:inset(0)}
+.js .wipe.on>*{transform:none}
+
+/* pausa */
+.pausa{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,7vw,110px);align-items:center;padding:clamp(80px,11vw,160px) var(--g) clamp(80px,11vw,160px) 0}
+.collage{position:relative;padding:0 0 110px}
+.collage .big{aspect-ratio:6/5}
+.collage .small{position:absolute;right:-40px;bottom:0;width:36%;aspect-ratio:3/4;border:10px solid var(--marfil)}
+.pausa p{margin-top:24px;max-width:440px}
+
+/* test */
+.test{background:var(--oliva);color:var(--marfil);display:grid;grid-template-columns:1fr 1fr}
+.test .txt{padding:clamp(72px,9vw,130px) var(--g);justify-self:end;width:100%;max-width:700px}
+.test .txt>p{margin-top:24px;max-width:460px}
+.test .pic{position:relative;min-height:520px}
+.test .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.quiz{margin-top:44px;border-top:1px solid rgba(245,242,234,.35);padding-top:26px;min-height:270px}
+.quiz .q{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.quiz h3{font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{min-height:46px;padding:0 20px;border:1px solid rgba(245,242,234,.55);font-size:14px;transition:background-color .2s ease,color .2s ease,transform .16s var(--press)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--marfil);color:var(--carbon)}
+@media (hover:hover){.chip:hover{background:rgba(245,242,234,.16)}.chip[aria-pressed=true]:hover{background:var(--marfil)}}
+.prog{height:2px;background:rgba(245,242,234,.3);margin-top:30px}
+.prog i{display:block;height:100%;width:100%;background:var(--marfil);transform-origin:left;transform:scaleX(.33);transition:transform .6s var(--ease)}
+.step{animation:fade .5s var(--ease) both}
+.quiz .acts{display:flex;gap:22px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.quiz .btn[disabled]{opacity:.45;cursor:default}
+
+/* momentos */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.head p{max-width:340px}
+.moments{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.moments article:nth-child(even){margin-top:56px}
+.moments .frame{aspect-ratio:3/4}
+.moments h3{margin:24px 0 10px;font-size:28px}
+.moments p{font-size:14px;line-height:1.7}
+.center{text-align:center;margin-top:64px}
+
+/* experiencias */
+.exps{background:#EAE4D8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 24px;margin-top:56px}
+.card .frame{aspect-ratio:4/5}
+.card:nth-child(3n+2){transform:translateY(40px)}
+.card .cap{margin-top:20px;color:var(--oliva2)}
+.card h3{margin:8px 0 4px}
+.card p{font-size:14px}
+@media (hover:hover){.card:hover .frame>*{transform:scale(1.06)}}
+.strip{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-top:96px;border-top:1px solid rgba(48,46,41,.2);padding-top:28px}
+
+/* historias */
+.story{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,100px);align-items:center}
+.story .frame{aspect-ratio:3/4}
+.story blockquote{font-size:clamp(32px,3.8vw,52px);font-style:italic;line-height:1.15;margin:28px 0}
+
+/* concierge */
+.conc{background:var(--lino)}
+.conc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,100px);align-items:start}
+.conc h2{font-size:clamp(42px,4.8vw,68px)}
+.conc .wrap>div>p{margin-top:24px;max-width:420px}
+.acts{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:36px}
+.faq{border-top:1px solid rgba(48,46,41,.3)}
+.faq .item{border-bottom:1px solid rgba(48,46,41,.3)}
+.faq button{width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;text-align:left;padding:22px 0;font-family:var(--serif);font-size:24px;line-height:1.25}
+.faq button b{position:relative;width:14px;height:14px;flex:none}
+.faq button b::before,.faq button b::after{content:"";position:absolute;left:0;top:6.5px;width:14px;height:1px;background:currentColor;transition:transform .4s var(--ease)}
+.faq button b::after{transform:rotate(90deg)}
+.faq button[aria-expanded=true] b::after{transform:none}
+.faq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.faq .a>div{overflow:hidden;visibility:hidden;transition:visibility .45s}
+.faq .a p{padding-bottom:24px;font-size:15px}
+.faq .item.open .a{grid-template-rows:1fr}
+.faq .item.open .a>div{visibility:visible}
+
+/* visita */
+.visit{position:relative;min-height:760px;display:flex;align-items:center;overflow:hidden}
+.visit .bg{position:absolute;inset:-60px 0;align-items:flex-start;justify-content:flex-end;padding:100px var(--g);will-change:transform}
+.visit .box{position:relative;margin:90px var(--g);background:var(--marfil);padding:clamp(28px,4vw,56px);max-width:540px}
+.visit h2{font-size:clamp(44px,5vw,72px)}
+.visit dl{display:grid;grid-template-columns:repeat(3,auto);gap:16px;margin-top:30px;border-top:1px solid var(--lino);padding-top:22px}
+.visit dd{font-size:14px;margin-top:4px}
+
+/* footer */
+footer{background:var(--carbon);color:var(--marfil);padding:clamp(72px,9vw,120px) var(--g) calc(40px + env(safe-area-inset-bottom));overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.3fr 2.7fr;gap:60px}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.cols summary{list-style:none;cursor:default}.cols summary::-webkit-details-marker{display:none}
+.cols ul{list-style:none;margin-top:14px;font-size:14px;line-height:2.3;color:#D8D3C8}
+form.news{margin-top:24px}
+.news input{width:100%;background:none;border:0;border-bottom:1px solid rgba(245,242,234,.45);padding:14px 0;color:var(--marfil);font-size:16px}
+.news input::placeholder{color:#BDB6A8}
+.news .btn{margin-top:18px}
+.news output{display:block;margin-top:12px;font-size:13px}
+.mark{font-family:'Bodoni Moda',serif;font-size:clamp(28px,7.6vw,112px);letter-spacing:.14em;margin:110px -.14em 0 0;text-align:center;white-space:nowrap;line-height:1}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(245,242,234,.2);font-size:12px;color:#C9C3B6}
+
+.dock{display:none}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:60;background:var(--carbon);color:var(--marfil);padding:14px 22px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .45s var(--ease);width:max-content;max-width:calc(100vw - 40px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1023px){
+ .side{display:none}.burger{display:block}
+ .bar{grid-template-columns:44px 1fr 44px}
+ nav{position:fixed;inset:var(--navtop,80px) 0 0;margin:0;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;padding:12px var(--g) 40px;background:var(--marfil);color:var(--carbon);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s ease,transform .4s var(--ease),visibility .3s}
+ nav a{font-family:var(--serif);font-size:32px;font-weight:300;padding:10px 0;border-bottom:1px solid rgba(48,46,41,.14)}
+ nav .btn{margin-top:24px;min-height:52px;background:var(--carbon);color:var(--marfil);font-family:var(--sans);font-size:14px;border:0}
+ .top.open nav{opacity:1;visibility:visible;transform:none}
+ .pausa,.test,.story,.conc .wrap,.fgrid{grid-template-columns:1fr}
+ .pausa{padding:80px var(--g)}
+ .collage{margin:0 0 0 calc(var(--g)*-1)}
+ .collage .small{right:0}
+ .test .pic{min-height:0;aspect-ratio:4/5;order:-1}
+ .test .txt{max-width:none}
+ .moments{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:40px calc(var(--g)*-1) 0;padding:0 var(--g) 8px;scroll-padding:0 var(--g);scrollbar-width:none}
+ .moments article{flex:0 0 min(72vw,320px);scroll-snap-align:start;min-width:0}
+ .moments article:nth-child(even){margin-top:0}
+ .grid{grid-template-columns:repeat(2,1fr);gap:36px 14px;margin-top:40px}
+ .card:nth-child(3n+2){transform:none}
+ .card:first-child,.card:last-child{grid-column:1/-1}
+ .card:last-child .frame{aspect-ratio:4/3}
+ .card h3{font-size:24px}
+ .cols{grid-template-columns:1fr;gap:0}
+ .cols details{border-bottom:1px solid rgba(245,242,234,.2)}
+ .cols summary{cursor:pointer;padding:18px 0;display:flex;justify-content:space-between}
+ .cols summary::after{content:"+";font-size:18px;line-height:1}
+ .cols details[open] summary::after{content:"−"}
+ .cols ul{margin:0 0 16px}
+ .visit{display:block;min-height:0}
+ .visit .bg{position:relative;inset:auto;height:360px;padding:24px;transform:none!important}
+ .visit .box{margin:0;max-width:none;padding:48px var(--g)}
+ .dock{display:flex;gap:8px;position:fixed;inset:auto 0 0;z-index:35;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(245,242,234,.97);border-top:1px solid var(--lino);transform:translateY(110%);transition:transform .45s var(--ease)}
+ .dock.on{transform:none}
+ .dock .btn:first-child{flex:1}
+ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+}
+@media (max-width:520px){
+ .visit dl{grid-template-columns:1fr 1fr}
+ .hero .row .btn{width:100%}
+ .brand{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+ .js .rv{opacity:1;transform:none}.js .wipe{clip-path:none}.js .wipe>*{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="bar">
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <div class="side"><span>ES · COP</span><a href="#" data-soon>Buscar</a></div>
+    <a class="brand" href="#inicio">LINA CUADRADO<small>Casa creativa</small></a>
+    <div class="side r"><a href="#" data-soon>Mi universo</a><a href="#" data-soon>Carrito (0)</a></div>
+  </div>
+  <nav id="menu">
+    <a href="#inicio">Inicio</a><a href="#casa">La Casa</a><a href="#experiencias">Experiencias</a><a href="#" data-soon>Atelier</a><a href="#" data-soon>Maison</a><a href="#" data-soon>Journal</a><a href="#concierge">Concierge</a>
+    <a class="btn btn-light" href="#test">Reservar una experiencia</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <img src="img/hero.jpg" alt="Familia caminando hacia una casa colonial blanca en las montañas de Sáchica al atardecer">
+  <div class="in"><div class="wrap">
+    <h1><span class="l"><span>Hay momentos que merecen</span></span><span class="l"><span><em>vivirse de otra manera.</em></span></span></h1>
+    <div class="row">
+      <p>Una casa creativa donde la fotografía, los espacios y las emociones se encuentran.</p>
+      <a class="btn btn-light" href="#casa">Descubre nuestro universo <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="foot cap">Un destino para sentir · Sáchica · Villa de Leyva</div>
+  </div></div>
+</section>
+
+<section class="pausa" id="casa">
+  <div class="collage">
+    <div class="frame big wipe"><div class="slot" data-img="casa-interior"><span>Foto · interior de la casa</span></div></div>
+    <div class="frame small wipe" style="--d:.2s" data-par="-0.12"><div class="slot dark" data-img="texturas"><span>Texturas</span></div></div>
+  </div>
+  <div class="rv">
+    <h2>Una pausa<br><em>del ruido.</em></h2>
+    <p class="muted">Un lugar pensado para salir de la rutina, compartir en familia y disfrutar de una experiencia que va mucho más allá de una fotografía.</p>
+    <p class="muted">Arquitectura, naturaleza, aromas y silencio, a pocos minutos de Villa de Leyva.</p>
+    <p><a class="link" href="#" data-soon>Descubre la casa</a></p>
+  </div>
+</section>
+
+<section class="test" id="test">
+  <div class="txt">
+    <h2 class="rv">Descubre tu<br><em>experiencia</em></h2>
+    <p class="rv" style="--d:.1s">Responde tres preguntas y te recomendamos la experiencia y la modalidad ideales para tu familia.</p>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
+  <div class="pic frame wipe"><img src="img/maternidad.jpg" alt="Sesión de maternidad en un patio de paredes blancas" loading="lazy"></div>
+</section>
+
+<section class="pad"><div class="wrap">
+  <div class="head rv">
+    <h2>Así se vive<br><em>una experiencia</em></h2>
+    <p class="muted">Cuatro momentos, antes, durante y después de tu visita. Sabrás qué va a pasar desde el primer mensaje.</p>
+  </div>
+  <div class="moments" tabindex="0" aria-label="Momentos de la experiencia">
+    <article class="rv"><div class="frame"><div class="slot" data-img="vestuario"><span>Vestuario</span></div></div><h3>Antes de llegar</h3><p class="muted">Asesoría personalizada, preparación del vestuario y elección de espacios.</p></article>
+    <article class="rv" style="--d:.1s"><div class="frame"><div class="slot" data-img="bienvenida"><span>Bienvenida</span></div></div><h3>Una bienvenida especial</h3><p class="muted">Privacidad, aromas, música, atención y pequeños detalles.</p></article>
+    <article class="rv" style="--d:.2s"><div class="frame"><img src="img/crecer-juntos.jpg" alt="Madre jugando con su bebé durante la sesión" loading="lazy"></div><h3>El tiempo para compartir</h3><p class="muted">Dirección fotográfica, conexión, juegos y emociones reales.</p></article>
+    <article class="rv" style="--d:.3s"><div class="frame"><div class="slot dark" data-img="book"><span>Book y piezas impresas</span></div></div><h3>Lo que permanece</h3><p class="muted">Fotografías y objetos cuidadosamente elaborados para conservar las historias familiares.</p></article>
+  </div>
+  <div class="center rv"><a class="btn btn-dark" href="#test">Encuentra tu experiencia <span class="arrow" aria-hidden="true">→</span></a></div>
+</div></section>
+
+<section class="pad exps" id="experiencias"><div class="wrap">
+  <div class="head rv">
+    <h2>Descubre nuestras<br><em>experiencias</em></h2>
+    <a class="link" href="#" data-soon>Ver todas</a>
+  </div>
+  <div class="grid">
+    <a class="card rv" href="#" data-soon><div class="frame"><img src="img/maternidad.jpg" alt="La espera, experiencia de maternidad" loading="lazy"></div><p class="cap">Maternidad</p><h3>La espera</h3><p class="muted">Semanas 28 a 34</p></a>
+    <a class="card rv" style="--d:.1s" href="#" data-soon><div class="frame"><img src="img/recien-nacidos.jpg" alt="Los primeros días, experiencia para recién nacidos" loading="lazy"></div><p class="cap">Recién nacidos</p><h3>Los primeros días</h3><p class="muted">Primeras semanas de vida</p></a>
+    <a class="card rv" style="--d:.2s" href="#" data-soon><div class="frame"><img src="img/crecer-juntos.jpg" alt="Crecer juntos, seguimiento por etapas" loading="lazy"></div><p class="cap">Seguimiento por etapas</p><h3>Crecer juntos</h3><p class="muted">Mes a mes o trimestral</p></a>
+    <a class="card rv" href="#" data-soon><div class="frame"><img src="img/primer-ano.jpg" alt="Su primer año, experiencia de primer cumpleaños" loading="lazy"></div><p class="cap">Primer año · Aventureros</p><h3>Su primer año</h3><p class="muted">Primer cumpleaños</p></a>
+    <a class="card rv" style="--d:.1s" href="#" data-soon><div class="frame"><div class="slot" data-img="nuestro-tiempo"><span>Familia en la casa</span></div></div><p class="cap">Familia</p><h3>Nuestro tiempo</h3><p class="muted">Toda la familia</p></a>
+    <a class="card rv" style="--d:.2s" href="#" data-soon><div class="frame"><div class="slot" data-img="bautizo"><span>Bautizo</span></div></div><p class="cap">Bautizos</p><h3>Un día para celebrar</h3><p class="muted">Bautizos y primeras comuniones</p></a>
+  </div>
+  <div class="strip rv"><span>También realizamos experiencias corporativas y campañas de temporada.</span><a class="link" href="#" data-soon>Ver celebraciones</a></div>
+</div></section>
+
+<section class="pad"><div class="wrap story">
+  <div class="frame wipe"><div class="slot" data-img="historia"><span>Foto autorizada de una familia</span></div></div>
+  <div class="rv">
+    <p class="cap">Historias de quienes nos visitan</p>
+    <blockquote class="serif">“Viajamos desde Medellín sin saber qué esperar. Fue el día más tranquilo de todo el embarazo.”</blockquote>
+    <p class="cap muted">Testimonio de ejemplo · La espera</p>
+    <p style="margin-top:28px"><a class="link" href="#" data-soon>Ver más historias</a></p>
+  </div>
+</div></section>
+
+<section class="pad conc" id="concierge"><div class="wrap">
+  <div class="rv">
+    <h2>Cada familia tiene una <em>historia diferente.</em></h2>
+    <p>Te acompañamos a elegir tu experiencia, planear el viaje y resolver cada duda antes de llegar.</p>
+    <div class="acts"><a class="btn btn-dark" href="#test">Encuentra tu experiencia</a><a class="link" href="#" data-soon>Hablar con Concierge</a></div>
+  </div>
+  <div class="faq rv" style="--d:.1s" id="faq">
+    <div class="item open"><button aria-expanded="true">¿Cómo funciona el anticipo?<b aria-hidden="true"></b></button><div class="a"><div><p>Separas tu fecha con un anticipo del 30 % y pagas el saldo antes de la experiencia. Si pagas el valor completo, recibes un 5 % de descuento.</p></div></div></div>
+    <div class="item"><button aria-expanded="false">¿Con cuánta anticipación debo reservar?<b aria-hidden="true"></b></button><div class="a"><div><p>Respuesta por confirmar con la casa.</p></div></div></div>
+    <div class="item"><button aria-expanded="false">¿Qué incluye la asesoría de vestuario?<b aria-hidden="true"></b></button><div class="a"><div><p>Respuesta por confirmar con la casa.</p></div></div></div>
+    <div class="item"><button aria-expanded="false">¿Puedo llevar a mis mascotas?<b aria-hidden="true"></b></button><div class="a"><div><p>Respuesta por confirmar con la casa.</p></div></div></div>
+    <div class="item"><button aria-expanded="false">¿Cómo llego a Sáchica?<b aria-hidden="true"></b></button><div class="a"><div><p>Sáchica está a 15 minutos de Villa de Leyva y a tres horas de Bogotá.</p></div></div></div>
+  </div>
+</div></section>
+
+<section class="visit" id="visita">
+  <div class="slot dark bg" data-img="paisaje" data-par="0.1"><span>Foto panorámica · Sáchica y la casa</span></div>
+  <div class="box rv">
+    <h2>Te esperamos<br><em>en la casa.</em></h2>
+    <p class="muted" style="margin-top:20px">A 15 minutos de Villa de Leyva y a tres horas de Bogotá. Te ayudamos a planear el viaje, el hospedaje y los planes cercanos.</p>
+    <dl><div><dt class="cap">WhatsApp</dt><dd>Número por confirmar</dd></div><div><dt class="cap">Horario</dt><dd>Lunes a sábado</dd></div><div><dt class="cap">Ubicación</dt><dd>Sáchica, Boyacá</dd></div></dl>
+    <div class="acts"><a class="btn btn-dark" href="#" data-soon>Consultar disponibilidad</a><a class="link" href="#" data-soon>Cómo llegar</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p class="cap">Cartas de la Casa</p>
+      <p style="margin-top:14px">Novedades, lanzamientos y artículos del Journal.</p>
+      <form class="news" id="news">
+        <label for="mail" class="cap">Correo electrónico</label>
+        <input id="mail" type="email" autocomplete="email" placeholder="tu@correo.com">
+        <button class="btn btn-light">Suscribirme</button>
+        <output id="newsmsg"></output>
+      </form>
+    </div>
+    <div class="cols" id="cols">
+      <details><summary class="cap">Experiences</summary><ul><li>Maternidad</li><li>Recién nacidos</li><li>Seguimiento</li><li>Primer año</li><li>Familia</li><li>Bautizos</li><li>Regalar</li></ul></details>
+      <details><summary class="cap">Atelier</summary><ul><li>Guías digitales</li><li>Mentorías</li><li>Asesorías</li><li>Cursos</li><li>Workshops</li></ul></details>
+      <details><summary class="cap">Maison</summary><ul><li>Books &amp; Albums</li><li>Wall Collection</li><li>Home Fragrances</li><li>Memory Objects</li><li>The Art of Giving</li></ul></details>
+      <details><summary class="cap">La Casa</summary><ul><li>Filosofía</li><li>Espacios</li><li>Fundadora</li><li>Equipo</li><li>Journal</li></ul></details>
+      <details><summary class="cap">Concierge</summary><ul><li>Preguntas</li><li>Asesoría</li><li>Planifica tu visita</li><li>Políticas</li><li>Privacidad</li></ul></details>
+    </div>
+  </div>
+  <div class="mark">LINA CUADRADO</div>
+  <div class="wrap legal"><span>Casa creativa · Sáchica, Boyacá, Colombia</span><span>Instagram · Pinterest · WhatsApp</span><span>Pagos seguros con Wompi · Tarjetas · PSE · Nequi</span></div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn btn-dark" href="#test">Reservar</a><a class="btn" style="border-color:var(--carbon)" href="#" data-soon>WhatsApp</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header + dock */
+const top_=$('#top'),dock=$('#dock'),burger=$('#burger');
+function menu(open){top_.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');document.body.style.overflow=open?'hidden':'';if(open)top_.style.setProperty('--navtop',top_.querySelector('.bar').getBoundingClientRect().bottom+14+'px')}
+burger.onclick=()=>menu(!top_.classList.contains('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&top_.classList.contains('open')){menu(false);burger.focus()}});
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+
+/* scroll: header, dock, parallax */
+const par=$$('[data-par]');let tick=false;
+function onScroll(){tick=false;const y=scrollY,h=innerHeight;
+  top_.classList.toggle('solid',y>40);
+  dock.classList.toggle('on',y>h*.8);
+  if(reduce||innerWidth<1024){par.forEach(e=>e.style.translate='');return}
+  par.forEach(e=>{const r=e.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const v=(r.top+r.height/2-h/2)*+e.dataset.par;e.style.translate='0 '+Math.max(-55,Math.min(55,v)).toFixed(1)+'px'})}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+/* reveals */
+if('IntersectionObserver'in window&&!reduce){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.01,rootMargin:'0px 0px -6% 0px'});
+  /* a fully clipped element never intersects, so watch its parent */
+  const wipes=new Map();
+  const iw=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(wipes.get(e.target)||[]).forEach(w=>w.classList.add('on'));iw.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});
+  $$('.rv').forEach(e=>io.observe(e));
+  $$('.wipe').forEach(w=>{const p=w.parentElement;if(!wipes.has(p)){wipes.set(p,[]);iw.observe(p)}wipes.get(p).push(w)});
+}
+
+/* placeholder links */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+$$('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Esta página aún está en diseño.')}));
+
+/* faq */
+$$('#faq button').forEach(b=>b.onclick=()=>{const it=b.parentElement,open=!it.classList.contains('open');$$('#faq .item').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});it.classList.toggle('open',open);b.setAttribute('aria-expanded',open)});
+
+/* footer columns: open on desktop, accordion on phones */
+const wide=matchMedia('(min-width:1024px)'),det=$$('#cols details');
+const sync=()=>det.forEach(d=>d.open=wide.matches);wide.addEventListener('change',sync);sync();
+det.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{if(wide.matches)e.preventDefault()}));
+
+/* newsletter */
+$('#news').addEventListener('submit',e=>{e.preventDefault();$('#newsmsg').textContent='Prototipo: este formulario todavía no envía.'});
+
+/* test */
+const Q=[
+ ['¿Qué momento deseas conservar?',['Embarazo','Recién nacido','Primer año','Crecimiento','Familia','Celebración']],
+ ['¿Quiénes vienen?',['Solo yo','En pareja','Con hijos','Con toda la familia']],
+ ['¿Cómo te gustaría vivirlo?',['Plan de autor','Plan con staff','Aún no lo sé']]];
+const R={'Embarazo':['La espera','Maternidad, idealmente entre las semanas 28 y 34.'],'Recién nacido':['Los primeros días','Para las primeras semanas de vida.'],'Primer año':['Su primer año','La celebración de su primer cumpleaños.'],'Crecimiento':['Crecer juntos','Seguimiento mes a mes o trimestral.'],'Familia':['Nuestro tiempo','Una experiencia para toda la familia.'],'Celebración':['Un día para celebrar','Bautizos y primeras comuniones.']};
+let step=0,ans=[];const quiz=$('#quiz');
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n}
+function draw(focus){
+  quiz.textContent='';const box=el('div','step');quiz.append(box);
+  if(step<3){
+    const [q,opts]=Q[step],head=el('div','q');head.append(el('h3','',q),el('span','cap','Pregunta '+(step+1)+' de 3'));
+    const chips=el('div','chips'),next=el('button','btn btn-light',step<2?'Siguiente':'Ver recomendación');next.disabled=!ans[step];
+    opts.forEach(o=>{const c=el('button','chip',o);c.type='button';c.setAttribute('aria-pressed',ans[step]===o);c.onclick=()=>{ans[step]=o;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',x===c));next.disabled=false};chips.append(c)});
+    const prog=el('div','prog'),bar=el('i');prog.append(bar);bar.style.transform='scaleX('+(step/3)+')';requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.transform='scaleX('+((step+1)/3)+')'));
+    const acts=el('div','acts');acts.append(next);
+    if(step){const back=el('button','link','Atrás');back.onclick=()=>{step--;draw(true)};acts.append(back)}
+    next.onclick=()=>{step++;draw(true)};
+    box.append(head,chips,prog,acts);if(focus)chips.firstChild.focus({preventScroll:true});
+  }else{
+    const [name,desc]=R[ans[0]];const h=el('h3','',name);h.style.fontSize='48px';h.tabIndex=-1;
+    const mode=ans[2]==='Aún no lo sé'?'El equipo de Concierge te ayuda a elegir la modalidad.':'Modalidad: '+ans[2]+'.';
+    const acts=el('div','acts'),see=el('a','btn btn-light','Ver experiencias'),again=el('button','link','Volver a empezar');see.href='#experiencias';again.onclick=()=>{step=0;ans=[];draw(true)};acts.append(see,again);
+    box.append(el('p','cap','Te recomendamos'),h,el('p','',desc+' '+mode),acts);if(focus)h.focus({preventScroll:true});
+  }
+}
+draw(false);
+})();
+</script>
+</body>
+</html>
