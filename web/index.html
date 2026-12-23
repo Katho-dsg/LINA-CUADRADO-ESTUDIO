@@ -392,7 +392,9 @@ section:has(>.ww>.voz){overflow-x:clip}
 :is(#cuadro,#heritage-book) .b.f,.reg .b.f{background:var(--oliva);border-color:var(--oliva);color:var(--marfil)}
 @media(hover:hover){:is(#cuadro,#heritage-book) .b.f:hover,.reg .b.f:hover{background:var(--carbon);border-color:var(--carbon)}}
 .reg.inv .pn{padding-left:clamp(32px,5vw,96px);padding-right:max(var(--g),(100vw - 1640px)/2)}
-#maison .tres .p{aspect-ratio:16/10}
+#maison .tres li{position:relative;overflow:hidden}#maison .tres .p{aspect-ratio:4/3}#maison .tres img{transition:transform 1.6s var(--ease)}
+.sob{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 28px;color:#fff;background:linear-gradient(rgba(30,27,22,.42),rgba(30,27,22,.72))}.sob h3{font-size:30px;line-height:1.05;margin:0 0 6px}.sob p{font-size:15px;line-height:1.5}
+@media(hover:hover){.sob{opacity:0;transition:opacity .5s ease}.sob>*{transform:translateY(16px);transition:transform .7s var(--ease)}#maison .tres li:is(:hover,:focus-visible) .sob{opacity:1}#maison .tres li:is(:hover,:focus-visible) .sob>*{transform:none}#maison .tres li:hover img{transform:scale(1.05)}}
 #heritage-book .pro .p,#heritage-book .libro{aspect-ratio:1/1.12}#heritage-book .fic h1{font-size:clamp(46px,4.4vw,84px)}
 /* La Casa: secciones más bajas */
 #la-casa{--aire:clamp(64px,5.2vw,100px)}
@@ -754,6 +756,7 @@ output{display:block;min-height:24px;font-size:13px}
  :is(.vent,.com) .bs .b{flex:1 1 100%}.bolsa{padding:26px var(--g) 22px}
  .com .pn{padding-top:30px}.tem{grid-template-columns:1fr;gap:28px}.tem dl{grid-template-columns:1fr 1fr}.tem li{font-size:24px;padding:13px 0}
  #maison .port{height:calc(78svh - 67px)}
+ #maison .tres{grid-template-columns:1fr;gap:12px}#maison .tres .p{aspect-ratio:16/10}.sob{padding:20px}
  .muro{grid-template-columns:1fr;gap:22px;padding:30px var(--g) 36px;min-height:0}.muro .ma{order:-1;--alto:104vw;height:84vw}
  .muro legend{width:84px}.ops{gap:0 15px}.ops button{font-size:15px;gap:7px}.nt{padding-left:84px}.fcu .b{padding-inline:18px}
  .fil{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.fil::-webkit-scrollbar{display:none}.fil .c{flex:none}
@@ -1081,7 +1084,7 @@ output{display:block;min-height:24px;font-size:13px}
   <div class="ma r"><div class="marc" id="marc"><img src="img/c1.jpg" alt="Vista previa del cuadro en la pared" loading="lazy"></div></div>
 </div></section>
 <section class="reg inv"><div class="ft"><img src="img/regalo.jpg" alt="Regalo envuelto en papel kraft con flores secas" style="object-position:50% 52%" loading="lazy"></div><div class="pn r"><p class="k">El arte de regalar</p><h2>Regalar una experiencia</h2><p class="g">Para baby showers, cumpleaños, Día de la Madre, Navidad o regalos empresariales.</p><div class="bs"><button class="b f" data-fo="bono-de-regalo">Regalar</button></div></div></section>
-<section><div class="ww"><div class="hd raya r"><h2>Elaborado especialmente para ti</h2><p class="g">Nada sale de una bodega: cada pieza se diseña, se arma y se revisa por pedido.</p></div><ul class="tres" style="list-style:none"><li class="r"><div class="p"><img src="img/impresas.jpg" alt="Hojas con fotografías impresas" loading="lazy"></div><h3 style="margin:20px 0 6px">Diseño y personalización</h3><p class="g">Elegimos contigo las fotos, el papel y la portada.</p></li><li class="r" style="--d:0.12s"><div class="p"><img src="img/cuadernos.jpg" alt="Hilo y herramientas de encuadernación" loading="lazy"></div><h3 style="margin:20px 0 6px">Elaboración artesanal</h3><p class="g">Cada pieza se cose y se arma a mano.</p></li><li class="r" style="--d:0.24s"><div class="p"><img src="img/empaque.jpg" alt="Manos atando un paquete" loading="lazy"></div><h3 style="margin:20px 0 6px">Control de calidad y empaque</h3><p class="g">La revisamos una por una antes de enviarla.</p></li></ul></div></section>
+<section><div class="ww"><div class="hd raya r"><h2>Elaborado especialmente para ti</h2><p class="g">Nada sale de una bodega: cada pieza se diseña, se arma y se revisa por pedido.</p></div><ul class="tres" style="list-style:none"><li class="r" tabindex="0"><div class="p"><img src="img/impresas.jpg" alt="Hojas con fotografías impresas" loading="lazy"></div><div class="sob"><h3>Diseño y personalización</h3><p>Elegimos contigo las fotos, el papel y la portada.</p></div></li><li class="r" tabindex="0" style="--d:0.12s"><div class="p"><img src="img/cuadernos.jpg" alt="Hilo y herramientas de encuadernación" loading="lazy"></div><div class="sob"><h3>Elaboración artesanal</h3><p>Cada pieza se cose y se arma a mano.</p></div></li><li class="r" tabindex="0" style="--d:0.24s"><div class="p"><img src="img/empaque.jpg" alt="Manos atando un paquete" loading="lazy"></div><div class="sob"><h3>Control de calidad y empaque</h3><p>La revisamos una por una antes de enviarla.</p></div></li></ul></div></section>
 <div style="height:var(--aire)"></div>
 </main>
 
