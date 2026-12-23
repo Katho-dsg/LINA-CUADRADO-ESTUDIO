@@ -324,6 +324,11 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 section:has(>.ww>.voz){overflow-x:clip}
 .voz{--fuera:max(var(--g),(100vw - 1640px)/2);display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:-8px calc(var(--fuera)*-1) -30px;padding:8px var(--fuera) 50px;scroll-padding-inline:var(--fuera)}.voz::-webkit-scrollbar{display:none}
 .vpie{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:14px}.vpie>div{display:flex;gap:10px}
+.ba{display:flex;gap:8px;flex:1;max-width:340px}.ba i{position:relative;flex:1;height:2px;background:var(--lino);overflow:hidden}
+.ba i::after{content:"";position:absolute;inset:0;background:var(--oliva);transform:scaleX(0);transform-origin:left}
+.ba .ya::after{transform:none}
+@media(prefers-reduced-motion:no-preference){.ba .ya::after{animation:llena 4.5s linear both paused}.voz.enpan:not(:hover,:focus-visible,.quieto)+.vpie:not(:hover) .ya::after{animation-play-state:running}}
+@keyframes llena{from{transform:scaleX(0)}to{transform:none}}
 .vpie button{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--piedra);transition:background-color .25s ease,color .25s ease}.vpie svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.4}
 @media(hover:hover){.vpie button:hover{background:var(--oliva);border-color:var(--oliva);color:var(--marfil)}}
 .voz article{flex:0 0 clamp(300px,29vw,500px);scroll-snap-align:start;display:flex;flex-direction:column;padding:28px 28px 24px;background:#FCFAF6;box-shadow:0 1px 2px rgba(48,46,41,.06),0 14px 34px -14px rgba(48,46,41,.24)}
@@ -747,7 +752,7 @@ output{display:block;min-height:24px;font-size:13px}
  .gale{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:84vw 46vw 84vw;height:auto;gap:8px}
  .gale button:first-child{grid-area:1/1/2/3}.gale button:nth-child(3){grid-area:3/1/4/3}.gale button:nth-child(2){grid-area:2/1}.gale button:nth-child(4){grid-area:2/2}
  .mods{grid-template-columns:1fr}.mods>div{padding:26px 22px}.mods>div+div{border-left:0;border-top:1px solid var(--linea)}.mods .d{min-height:0}
- .voz{gap:14px}
+ .voz{gap:14px}.vpie{gap:14px}.vpie{flex-wrap:wrap}.ba{flex:1 0 100%;order:-1;max-width:none}
  .voz article{flex:0 0 78vw;padding:24px 22px 20px}.voz blockquote{font-size:23px}
  .tres{grid-template-columns:1fr 1fr;gap:34px 14px}.tres .card h3{font-size:23px}
  .at1{grid-template-columns:1fr}.at1>div:first-child{padding:44px var(--g) 48px}.at1>.p{aspect-ratio:4/5}.at1 h1{font-size:13.6vw}
@@ -1144,7 +1149,7 @@ if('IntersectionObserver'in window&&!quiet){document.documentElement.classList.a
 const pgs=$$('main');history.scrollRestoration='manual';
 let exA='';const TT={'la-casa':'La Casa','experiencias-fotograficas':'Experiencias fotográficas','atelier':'Atelier','maison':'Maison','reserva':'Reserva','heritage-book':'The Heritage Book','mi-universo':'Mi universo'};
 const ir=()=>{const id=location.hash.slice(1),ex=E[id],fo=FORM[id];$$('dialog[open]').forEach(d=>d.close());if(fo&&fm.dataset.k!==id){fm.dataset.k=id;fm.innerHTML=pagFo(id);ver(fm)}
- if(ex&&exA!==id){exA=id;px.innerHTML=mol(id);px.hidden=true;ver(px)}
+ if(ex&&exA!==id){exA=id;px.innerHTML=mol(id);px.hidden=true;ver(px);carr(px)}
  const d=ex?px:fo?fm:id&&document.getElementById(id),pg=d&&d.closest('main')||pgs[0],was=pgs.find(m=>!m.hidden);
  pgs.forEach(m=>m.hidden=m!==pg);document.body.classList.toggle('solo',pg.id==='reserva');if(pg.id==='reserva'&&was!==pg)abre();const tt=ex?ex.t:fo?fo.t:TT[pg.id];document.title=tt?tt+' · Lina Cuadrado':'Lina Cuadrado · Casa Creativa';
  $$('nav a:not(.b)').forEach(a=>a.getAttribute('href')==='#'+(pg===px?'experiencias-fotograficas':pg.id==='heritage-book'?'maison':pg===fm?'atelier':pg.id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -1156,7 +1161,7 @@ addEventListener('hashchange',ir);
 const RS={ate:[['Llegué con miles de fotos y sin saber qué contar. Salí con una manera propia de trabajar.','Mariana R.','Fotografía de familia · Tunja'],['Lo que más me sirvió fue ver una sesión real de principio a fin, sin afán.','Andrés P.','Estudio fotográfico · Bogotá'],['La guía es clara y muy bonita. La uso antes de cada sesión en casa.','Luisa C.','Emprendimiento · Villa de Leyva'],['Pasar un día en la casa me cambió la forma de recibir a mis clientes.','Camilo T.','Estudio fotográfico · Duitama']],
 fam:[['Pensamos que los niños no iban a posar. No tuvieron que hacerlo y las fotos son ellos.','Carolina y Julián','Bogotá'],['Nos recibieron como en casa. Mi mamá todavía habla de ese día.','Diana M.','Tunja'],['Abrimos el álbum cada domingo. Es lo más bonito que tenemos en la sala.','Familia Rojas','Villa de Leyva'],['Todo fue con calma. Hasta el papá, que nunca sale en las fotos, terminó sonriendo.','Laura y Felipe','Sogamoso']],
 cor:[['Por fin tengo una foto que se parece a mí y que uso en todas partes.','Paola G.','Consultoría · Bogotá'],['El equipo llegó con nervios y terminó pidiendo más fotos.','Santiago L.','Restaurante · Villa de Leyva'],['Rápido, claro y muy cuidado. Las fotos nos cambiaron la página.','Natalia V.','Marca de ropa · Tunja'],['Nos ayudaron con el vestuario y con las poses. Todo el equipo quedó contento.','Óscar B.','Oficina de abogados · Duitama']]};
-const rese=l=>`<div class="voz" tabindex="0" role="group" aria-label="Reseñas">${l.map((r,i)=>`<article class="r" style="--d:${i*.12}s"><div class="stars" role="img" aria-label="5 de 5 estrellas">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5l-6 3.3 1.3-6.7-5-4.6 6.8-.8z"/></svg>'.repeat(5)}</div><blockquote>“${r[0]}”</blockquote><div class="qn"><i aria-hidden="true">${r[1][0]}</i><p><b>${r[1]}</b><span>${r[2]}</span></p></div></article>`).join('')}</div><div class="vpie"><p class="mues">Reseñas de muestra.</p><div><button data-voz="-1" aria-label="Reseña anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button data-voz="1" aria-label="Reseña siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div>`;
+const rese=l=>`<div class="voz r" tabindex="0" role="group" aria-label="Reseñas">${[...l,...l].map((r,i)=>`<article data-i="${i%l.length}"${i<l.length?'':' aria-hidden="true"'}><div class="stars" role="img" aria-label="5 de 5 estrellas">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5l-6 3.3 1.3-6.7-5-4.6 6.8-.8z"/></svg>'.repeat(5)}</div><blockquote>“${r[0]}”</blockquote><div class="qn"><i aria-hidden="true">${r[1][0]}</i><p><b>${r[1]}</b><span>${r[2]}</span></p></div></article>`).join('')}</div><div class="vpie"><p class="mues">Reseñas de muestra.</p><p class="ba" aria-hidden="true">${l.map(()=>'<i></i>').join('')}</p><div><button data-voz="-1" aria-label="Reseña anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button data-voz="1" aria-label="Reseña siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div>`;
 $('#vozA').outerHTML=rese(RS.ate);ver($('#atelier'));
 /* franja de Atelier: entra, y una línea recorre los cuatro perfiles una vez cada que aparece en pantalla */
 {const f=$('.pq'),li=[...f.querySelectorAll('li')];let t,n=0;
@@ -1164,9 +1169,20 @@ $('#vozA').outerHTML=rese(RS.ate);ver($('#atelier'));
  const sigue=()=>{va(n);if(n++<li.length)t=setTimeout(sigue,2300)},para=()=>{clearTimeout(t);va(-1)};
  if('IntersectionObserver'in window&&!quiet){new IntersectionObserver(([e])=>{para();if(e.isIntersecting){f.classList.add('on');n=0;t=setTimeout(sigue,900)}},{threshold:.5}).observe(f);
   li.forEach((l,i)=>{l.onpointerenter=e=>{if(e.pointerType==='mouse'){para();va(i)}};l.onpointerleave=e=>{if(e.pointerType==='mouse')va(-1)}})}else f.classList.add('on')}
-/* carrusel: al llegar al final vuelve al principio */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-voz]');if(!b)return;const v=b.closest('.vpie').previousElementSibling,d=+b.dataset.voz,m=v.scrollWidth-v.clientWidth,paso=v.children[1].offsetLeft-v.children[0].offsetLeft;
- v.scrollTo({left:d>0?(v.scrollLeft>=m-4?0:v.scrollLeft+paso):(v.scrollLeft<=4?m:v.scrollLeft-paso),behavior:quiet?'instant':'smooth'})});
+/* carrusel de reseñas: sin fin y automático. La barra de abajo marca el tiempo; al llenarse pasa a la siguiente */
+const gira=(v,d)=>{const c=v.children,p=c[1].offsetLeft-c[0].offsetLeft,m=v.scrollWidth-v.clientWidth,x=v.scrollLeft;
+ if(d>0&&x+p>m){v.append(c[0]);v.scrollTo({left:x-p,behavior:'instant'})}
+ if(d<0&&x<p-4){v.prepend(c[c.length-1]);v.scrollTo({left:x+p,behavior:'instant'})}
+ v.scrollBy({left:d*p,behavior:quiet?'instant':'smooth'})};
+const marca=v=>{const c=[...v.children],x=v.scrollLeft+c[0].offsetLeft;let k=c.reduce((a,b)=>Math.abs(b.offsetLeft-x)<Math.abs(a.offsetLeft-x)?b:a);
+ const l=[...v.nextElementSibling.querySelectorAll('.ba i')];if(l[k.dataset.i].classList.contains('ya'))return;l.forEach((z,i)=>z.classList.toggle('ya',i==k.dataset.i))};
+const carr=raiz=>raiz.querySelectorAll('.voz').forEach(v=>{let t,q;marca(v);
+ v.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>marca(v),140)},{passive:true});
+ v.addEventListener('pointerdown',()=>{v.classList.add('quieto');clearTimeout(q);q=setTimeout(()=>v.classList.remove('quieto'),6000)});
+ if('IntersectionObserver'in window)new IntersectionObserver(([e])=>v.classList.toggle('enpan',e.isIntersecting),{threshold:.4}).observe(v)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-voz]');if(b)gira(b.closest('.vpie').previousElementSibling,+b.dataset.voz)});
+document.addEventListener('animationend',e=>{if(e.animationName==='llena')gira(e.target.closest('.vpie').previousElementSibling,1)});
+carr($('#atelier'));
 /* formaciones: ficha, vista rápida, página propia y carrito. Los contenidos son de ejemplo */
 const FORM={
 'el-arte-de-crear-experiencias':{c:'Curso',t:'El arte de crear experiencias',f:'mesa',o:'30% 50%',s:1,d:'La formación destacada de la casa: cómo convertir una sesión de fotos en algo que la familia quiera repetir.',i:['Antes: conocer a la familia','Durante: recibir y acompañar','Después: entregar con cuidado','Tu propio sello']},
