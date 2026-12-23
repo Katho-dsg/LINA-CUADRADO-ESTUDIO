@@ -210,8 +210,10 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 
 /* concierge */
 .con{display:grid;grid-template-columns:1fr 1fr;gap:clamp(60px,9vw,180px);align-items:start}
-.con h2{margin:14px 0 26px;max-width:9.5em}
-.con .ch{margin:16px 0 28px}
+#concierge,#visita{padding-top:clamp(56px,5vw,88px)}
+#visita{padding-bottom:clamp(56px,5vw,88px)}
+.con h2{font-size:clamp(38px,3.6vw,64px);margin:10px 0 18px;max-width:9.5em}
+.con .ch{margin:12px 0 22px}
 .fq h3{padding-bottom:18px;border-bottom:1px solid var(--linea);font-size:27px}
 .q{border-bottom:1px solid var(--linea)}
 .q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 0;text-align:left;font-size:15px}
@@ -226,20 +228,15 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 
 /* visita */
 .vis{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.vis .t{padding:60px 0}
-.vis h2{margin:14px 0 20px}
+.vis .t{padding:0}
+.vis h2{margin:10px 0 14px}
 .vis .t>p:nth-of-type(2){max-width:460px}
-.vis .bs{margin:32px 0 44px}
+.vis .bs{margin:24px 0 28px}
 dl{display:flex;gap:44px;flex-wrap:wrap}
 dt{font-weight:500}dd{color:var(--gris)}
-.map{align-self:stretch;min-height:600px;background:#E6DFD1}
+.map{height:400px;background:#E6DFD1;overflow:hidden}
 .map{position:relative}.map .b{position:absolute;z-index:3;left:24px;bottom:24px}.map iframe{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s ease}.map iframe.ok{opacity:1}.map:has(iframe.ok) .b{display:none}
-.map svg{display:block;width:100%;height:100%}
-.map path{fill:none;stroke:var(--piedra);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:0}
-.js .map.r path{stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) .3s}
-.js .map.r.on path{stroke-dashoffset:0}
-.map text{font:400 14px var(--sans);fill:var(--gris)}
-.map .me text{font:600 34px var(--serif);fill:var(--carbon)}
+.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 100%}
 
 /* ===== La Casa ===== */
 main[hidden]{display:none}
@@ -564,7 +561,7 @@ output{display:block;min-height:24px;font-size:13px}
  .con{gap:72px}
  .vis{gap:0;width:100%}
  .vis .t{padding:0 var(--g) 56px}
- .map{min-height:0;aspect-ratio:4/5}
+ .map{height:290px}.map .b{left:16px;bottom:auto;top:16px;min-height:44px;padding:0 20px}
  .port{height:calc(100svh - 67px)}.port .ww{padding-bottom:40px}.port h1{font-size:25vw}.port p{font-size:16px}
  .hist,.fund,.ubi{grid-template-columns:1fr;gap:44px}
  .esp{gap:28px 12px}.esp button>span{font-size:21px;padding-top:10px}
@@ -737,15 +734,10 @@ output{display:block;min-height:24px;font-size:13px}
     <p class="k">Reserva y planifica tu visita</p>
     <h2>Te esperamos en la casa.</h2>
     <p class="g">A 15 minutos de Villa de Leyva y a tres horas de Bogotá. Te ayudamos a planear el viaje y el hospedaje.</p>
-    <div class="bs"><a class="b f" href="#reserva" data-res>Consultar disponibilidad</a><a class="b" href="https://www.google.com/maps/search/?api=1&query=S%C3%A1chica%2C+Boyac%C3%A1%2C+Colombia" target="_blank" rel="noopener">Cómo llegar</a></div>
-    <dl><div><dt>WhatsApp</dt><dd>+57 000 000 0000</dd></div><div><dt>Horario</dt><dd>Lunes a sábado</dd></div><div><dt>Ubicación</dt><dd>Sáchica, Boyacá</dd></div></dl>
+    <div class="bs"><a class="b f" href="#reserva" data-res>Consultar disponibilidad</a><a class="b" href="https://www.google.com/maps/search/?api=1&query=Lina+Cuadrado+Estudio%2C+S%C3%A1chica%2C+Boyac%C3%A1" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <dl><div><dt>WhatsApp</dt><dd>+57 000 000 0000</dd></div><div><dt>Horario</dt><dd>Lunes a sábado</dd></div><div><dt>Ubicación</dt><dd>Calle 1 # 3-45, Sáchica</dd></div></dl>
   </div>
-  <div class="map r" data-mapa><a class="b f" href="https://www.google.com/maps/search/?api=1&query=S%C3%A1chica%2C+Boyac%C3%A1%2C+Colombia" target="_blank" rel="noopener">Abrir en Google Maps</a><svg viewBox="0 0 465 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema de ubicación: Sáchica, entre Villa de Leyva, Ráquira, Chiquinquirá y Tunja">
-    <g><path pathLength="1" d="M250 300C268 280 266 246 276 214"/><path pathLength="1" d="M250 300C300 306 340 366 400 392"/><path pathLength="1" d="M250 300C200 270 130 268 66 238"/><path pathLength="1" d="M250 300C220 330 200 350 168 398"/></g>
-    <g fill="#A69A85"><circle cx="276" cy="214" r="4"/><circle cx="400" cy="392" r="4"/><circle cx="66" cy="238" r="4"/><circle cx="168" cy="398" r="4"/></g>
-    <text x="276" y="196" text-anchor="middle">Villa de Leyva</text><text x="400" y="420" text-anchor="middle">Tunja</text><text x="40" y="220">Chiquinquirá</text><text x="168" y="426" text-anchor="middle">Ráquira</text>
-    <g class="me"><circle cx="250" cy="300" r="8" fill="#656B4F"/><circle cx="250" cy="300" r="17" fill="none" stroke="#656B4F"/><text x="282" y="304">Sáchica</text></g>
-  </svg></div>
+  <div class="map r" data-mapa><a class="b f" href="https://www.google.com/maps/search/?api=1&query=Lina+Cuadrado+Estudio%2C+S%C3%A1chica%2C+Boyac%C3%A1" target="_blank" rel="noopener">Abrir en Google Maps</a><img src="img/mapa.jpg" alt="Mapa de Sáchica con la ubicación de Lina Cuadrado Estudio" loading="lazy"></div>
 </div></section>
 </main>
 
@@ -796,12 +788,7 @@ output{display:block;min-height:24px;font-size:13px}
 </div></section>
 
 <section id="ubicacion"><div class="ww ubi">
-  <div class="map r" data-mapa><a class="b f" href="https://www.google.com/maps/search/?api=1&query=S%C3%A1chica%2C+Boyac%C3%A1%2C+Colombia" target="_blank" rel="noopener">Abrir en Google Maps</a><svg viewBox="0 0 465 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema de ubicación: Sáchica, entre Villa de Leyva, Ráquira, Chiquinquirá y Tunja">
-    <g><path pathLength="1" d="M250 300C268 280 266 246 276 214"/><path pathLength="1" d="M250 300C300 306 340 366 400 392"/><path pathLength="1" d="M250 300C200 270 130 268 66 238"/><path pathLength="1" d="M250 300C220 330 200 350 168 398"/></g>
-    <g fill="#A69A85"><circle cx="276" cy="214" r="4"/><circle cx="400" cy="392" r="4"/><circle cx="66" cy="238" r="4"/><circle cx="168" cy="398" r="4"/></g>
-    <text x="276" y="196" text-anchor="middle">Villa de Leyva</text><text x="400" y="420" text-anchor="middle">Tunja</text><text x="40" y="220">Chiquinquirá</text><text x="168" y="426" text-anchor="middle">Ráquira</text>
-    <g class="me"><circle cx="250" cy="300" r="8" fill="#656B4F"/><circle cx="250" cy="300" r="17" fill="none" stroke="#656B4F"/><text x="282" y="304">Sáchica</text></g>
-  </svg></div>
+  <div class="map r" data-mapa><a class="b f" href="https://www.google.com/maps/search/?api=1&query=Lina+Cuadrado+Estudio%2C+S%C3%A1chica%2C+Boyac%C3%A1" target="_blank" rel="noopener">Abrir en Google Maps</a><img src="img/mapa.jpg" alt="Mapa de Sáchica con la ubicación de Lina Cuadrado Estudio" loading="lazy"></div>
   <div class="r"><p class="k">Ubicación</p><h2>Sáchica, Boyacá</h2><p class="g">A pocos minutos de Villa de Leyva.</p>
     <dl><div><dt>Desde Villa de Leyva</dt><dd>15 minutos</dd></div><div><dt>Desde Tunja</dt><dd>Por confirmar</dd></div><div><dt>Desde Bogotá</dt><dd>3 horas</dd></div></dl>
     <a class="l" href="#" data-x>Recomendaciones de viaje</a></div>
@@ -1029,7 +1016,7 @@ const mol=k=>{const x=E[k],y=E[x.s],m=x.c.toLowerCase(),fi=['Duración','Partici
 
 /* Google Maps: si el visor no permite incrustarlo, queda el dibujo con su enlace */
 document.addEventListener('securitypolicyviolation',e=>{if(/google/.test(e.blockedURI))$$('.map iframe').forEach(f=>f.remove())});
-$$('[data-mapa]').forEach(m=>{const f=document.createElement('iframe');f.title='Mapa de Google: Sáchica, Boyacá';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.onload=()=>f.classList.add('ok');f.src='https://www.google.com/maps?q=S%C3%A1chica%2C+Boyac%C3%A1%2C+Colombia&z=12&hl=es&output=embed';m.append(f)});
+$$('[data-mapa]').forEach(m=>{const f=document.createElement('iframe');f.title='Mapa de Google: Lina Cuadrado Estudio, Sáchica';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.onload=()=>f.classList.add('ok');f.src='https://www.google.com/maps?q=Lina+Cuadrado+Estudio%2C+S%C3%A1chica%2C+Boyac%C3%A1&z=16&hl=es&output=embed';m.append(f)});
 
 /* reserva paso a paso (demostración: no envía ni cobra nada) */
 const rv={exp:'la-espera',mod:'',fecha:null,hora:'',ad:2,ni:0,ma:0},pa=$$('.pa'),HOY=new Date();HOY.setHours(0,0,0,0);let paso=0,tope=0,mes=new Date(HOY.getFullYear(),HOY.getMonth(),1),MIN=+mes;
