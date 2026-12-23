@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Prototipo de la página de inicio de una casa creativa de fotografía familiar en Sáchica, Boyacá. Video de portada, test para elegir experiencia, galería de experiencias, preguntas frecuentes y mapa. Estilo sobrio, fotográfico y con mucho aire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Bodoni+Moda:opsz,wght@6..96,400&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Bodoni+Moda:opsz,wght@6..96,400&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--marfil:#F5F2EA;--lino:#D9CDBB;--piedra:#A69A85;--oliva:#656B4F;--carbon:#302E29;--gris:#69635A;--linea:rgba(48,46,41,.18);
 --ease:cubic-bezier(.16,1,.3,1);--g:24px;--aire:clamp(96px,10.5vw,184px);--serif:'Cormorant Garamond',Georgia,serif;--sans:Manrope,system-ui,sans-serif}
@@ -22,9 +22,10 @@ button{cursor:pointer}
 ::selection{background:var(--oliva);color:var(--marfil)}
 .w{width:min(1140px,100% - 2*var(--g));margin-inline:auto}
 section{padding-top:var(--aire)}
-h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(36px,3.1vw,54px)}
-h3{font-size:25px;font-weight:400;line-height:1.2}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.018em;text-wrap:balance}
+h2{font-size:clamp(40px,3.7vw,66px)}
+h3{font-size:27px;line-height:1.15;letter-spacing:-.005em}
+.ww{width:min(1640px,100% - 2*var(--g));margin-inline:auto}
 .k{font-size:13px;color:var(--gris)}
 .g{color:var(--gris)}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;font-size:14px;font-weight:500;border:1px solid var(--carbon);transition:background-color .3s ease,color .3s ease,border-color .3s ease,transform .16s ease}
@@ -61,7 +62,7 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 .hero video{position:absolute;inset:0}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(30,28,24,.42),rgba(30,28,24,.12) 70%)}
 .hero>div{position:relative;z-index:1;padding:40px var(--g)}
-.hero h1{font-size:clamp(42px,4.1vw,76px);max-width:15em;margin:22px auto 24px}
+.hero h1{font-size:clamp(44px,4.7vw,88px);max-width:13em;margin:22px auto 24px}
 .hero p{font-size:16px}
 .hero .b{border-color:var(--marfil);margin:34px 0 30px}
 .hero .b:hover{background:var(--marfil);color:var(--carbon)}
@@ -70,20 +71,37 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 .pause{position:absolute;right:20px;bottom:20px;z-index:2;width:44px;height:44px;display:grid;place-items:center}
 .pause svg{width:16px;fill:currentColor}
 
-/* pausa */
-.pausa{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px}
-.pausa .p{aspect-ratio:427/540}
-.pausa h2{margin:16px 0 22px}
-.pausa .t{max-width:460px}
-.pausa .b{margin-top:34px}
+/* estudio: mesa de copias que se abre en una foto a pantalla completa */
+.est{padding:0;position:relative}
+.lead{padding:var(--aire) var(--g) 72px;text-align:center}
+.lead h2{font-size:clamp(50px,6.3vw,122px);line-height:.92;margin-top:18px}
+.lead p{font-size:15px}
+.cp{display:none}
+.full{position:relative;min-height:min(100svh,1000px);display:grid;align-items:end;color:var(--marfil);background:var(--carbon);overflow:hidden}
+.full>img{position:absolute;inset:0;object-position:52% 40%}
+.full .sh{position:absolute;inset:0;background:linear-gradient(rgba(30,28,24,0) 25%,rgba(30,28,24,.82))}
+.full .tx{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:28px 80px;align-items:end;padding-block:110px 72px}
+.full h2{font-size:clamp(44px,5.2vw,100px);line-height:.94}
+.full .tx p{font-size:17px;max-width:480px}
+.full .bs{margin-top:26px}
+.full .b{border-color:var(--marfil)}.full .b.f{background:var(--marfil);color:var(--carbon)}
+@media(hover:hover){.full .b:hover{background:var(--marfil);color:var(--carbon)}.full .b.f:hover{background:var(--lino);border-color:var(--lino)}}
+.live.est{height:360vh}
+.live .stage{position:sticky;top:0;height:100svh;overflow:hidden;--u:min(1vw,1.85svh)}
+.live .lead{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);padding-block:0}
+.live .cp{display:block;position:absolute;left:var(--x);top:var(--y);width:calc(var(--w)*var(--u));background:#FDFBF6;padding:calc(.55*var(--u));padding-bottom:calc(1.5*var(--u));box-shadow:0 1px 2px rgba(48,46,41,.18),0 14px 34px -12px rgba(48,46,41,.35);will-change:transform}
+.live .cp img{height:auto;aspect-ratio:var(--r,2/3)}
+.live .full{position:absolute;inset:0;min-height:0;overflow:visible;will-change:transform;box-shadow:0 0 0 var(--bd,0px) #FDFBF6}
+.live .full .sh,.live .full .tx{opacity:0}
+.live .full .tx{padding-bottom:9svh}
 
 /* test */
-.test{display:grid;grid-template-columns:1fr 390px;gap:80px;align-items:center}
-.test>.p{aspect-ratio:390/480}
-.test h2{font-size:clamp(44px,4.4vw,64px)}
+.test{display:grid;grid-template-columns:1fr 500px;gap:70px;align-items:center}
+.test>.p{aspect-ratio:390/490}
+.test h2{font-size:clamp(44px,4.6vw,76px)}
 .test .sb{font-size:17px;margin-top:12px}
 #quiz{margin-top:46px;min-height:236px;max-width:600px}
-#quiz h3{font-size:27px}
+#quiz h3{font-size:30px}
 .ch{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
 .c{min-height:44px;padding:0 20px;border:1px solid var(--piedra);font-size:14px;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
 .c[aria-pressed=true]{background:var(--oliva);border-color:var(--oliva);color:var(--marfil)}
@@ -107,7 +125,7 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 .six{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 24px}
 .card{display:block}
 .card .p{aspect-ratio:133/166}
-.card h3{margin:20px 0 2px;font-size:28px}
+.card h3{margin:20px 0 2px;font-size:32px}
 .also{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:64px;padding-top:22px;border-top:1px solid var(--linea)}
 
 /* historias */
@@ -117,7 +135,7 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 .his .big:is(.r,.r.on)>span{transform:none}
 .sub .p{aspect-ratio:331/260}
 .sub .k{margin:16px 0 6px}
-.sub blockquote{font:300 22px/1.35 var(--serif)}
+.sub blockquote{font:500 25px/1.25 var(--serif)}
 
 /* concierge */
 .con{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
@@ -149,7 +167,7 @@ dt{font-weight:500}dd{color:var(--gris)}
 .js .map.r path{stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) .3s}
 .js .map.r.on path{stroke-dashoffset:0}
 .map text{font:400 14px var(--sans);fill:var(--gris)}
-.map .me text{font:400 32px var(--serif);fill:var(--carbon)}
+.map .me text{font:600 34px var(--serif);fill:var(--carbon)}
 
 /* pie */
 footer{background:#EAE4D8;padding:72px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px}
@@ -178,14 +196,21 @@ output{display:block;min-height:24px;font-size:13px}
  .open .burger i:first-child{transform:translateY(4px) rotate(45deg)}.open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
  nav{position:fixed;inset:calc(67px + env(safe-area-inset-top)) 0 0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:16px var(--g) 40px;background:var(--marfil);overflow:auto;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
  .open nav{opacity:1;visibility:visible}
- nav a:not(.b){font:300 30px/1.2 var(--serif);padding:13px 0;border-bottom:1px solid var(--linea)}
+ nav a:not(.b){font:600 30px/1.2 var(--serif);padding:13px 0;border-bottom:1px solid var(--linea)}
  nav .b{margin:28px 0 0;min-height:50px;font-size:14px}
  .hero{height:calc(100svh - 67px)}
  .hero h1{font-size:clamp(40px,11vw,60px)}
- .pausa,.test,.con,.vis,.fg{grid-template-columns:1fr;gap:40px}
- .pausa .p{margin-inline:calc(var(--g)*-1)}
+ .test,.con,.vis,.fg{grid-template-columns:1fr;gap:40px}
  .test>.p{aspect-ratio:4/5;margin-inline:calc(var(--g)*-1)}
  .test{gap:52px}
+ .full .tx{grid-template-columns:1fr;padding-block:90px 48px}
+ .full .tx p{font-size:16px}
+ .live .stage{--u:2.35vw}
+ .live .cp.no{display:none}
+ .live .cp.a{top:23%!important}
+ .lead h2{font-size:min(10.6vw,72px)}
+ .full>img{object-position:33% 50%}
+ .live .lead{top:52%}
  .four{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:40px calc(var(--g)*-1) 0;padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
  .four article{flex:0 0 min(74vw,320px);scroll-snap-align:start}
  .hd{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:34px}
@@ -204,7 +229,7 @@ output{display:block;min-height:24px;font-size:13px}
 }
 @media(max-width:520px){
  .his{grid-template-columns:1fr}
- .vis .bs .b,.con .bs .b{flex:1 1 100%}
+ .vis .bs .b,.con .bs .b,.full .bs .b{flex:1 1 100%}
  dl{gap:20px 36px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -238,13 +263,29 @@ output{display:block;min-height:24px;font-size:13px}
   <button class="pause" id="pp" aria-label="Pausar video"><svg viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg></button>
 </section>
 
-<section id="casa"><div class="w pausa">
-  <div class="p r"><img src="img/casa.jpg" alt="Corredor de una casa colonial con piso de barro, columnas de madera y plantas"></div>
-  <div class="t r" style="--d:.15s">
-    <p class="k">Nuestra filosofía</p>
-    <h2>Una pausa del ruido.</h2>
-    <p class="g">Un lugar pensado para salir de la rutina, compartir en familia y disfrutar de una experiencia que va mucho más allá de una fotografía.</p>
-    <a class="b" href="#" data-x>Descubre la casa</a>
+<section class="est" id="casa"><div class="stage">
+  <div class="lead">
+    <p>Lina Cuadrado, estudio fotográfico</p>
+    <h2>Los hijos crecen.<br>Las fotos se quedan.</h2>
+  </div>
+  <div class="cp a" style="--x:12%;--y:37%;--w:15" data-r="-3" data-v="1.1" aria-hidden="true"><img src="img/c1.jpg" alt=""></div>
+  <div class="cp no" style="--x:38%;--y:21%;--w:15;--r:3/2" data-r="1.5" data-v="0.6" aria-hidden="true"><img src="img/c2.jpg" alt=""></div>
+  <div class="cp no" style="--x:63%;--y:20%;--w:14;--r:3/2" data-r="-1.5" data-v="0.9" aria-hidden="true"><img src="img/c8.jpg" alt=""></div>
+  <div class="cp a" style="--x:88%;--y:37%;--w:15" data-r="2.5" data-v="1.2" aria-hidden="true"><img src="img/espera.jpg" alt=""></div>
+  <div class="cp " style="--x:9%;--y:83%;--w:12.5" data-r="2.5" data-v="1.5" aria-hidden="true"><img src="img/c4.jpg" alt=""></div>
+  <div class="cp no" style="--x:27%;--y:79%;--w:12.5" data-r="-2" data-v="0.8" aria-hidden="true"><img src="img/c3.jpg" alt=""></div>
+  <div class="cp no" style="--x:73%;--y:80%;--w:13" data-r="1.6" data-v="1" aria-hidden="true"><img src="img/c6.jpg" alt=""></div>
+  <div class="cp " style="--x:91%;--y:85%;--w:12.5" data-r="-2.5" data-v="1.6" aria-hidden="true"><img src="img/c7.jpg" alt=""></div>
+  <div class="full">
+    <img src="img/estudio.jpg" alt="Familia de la mano, riendo, en un camino al atardecer">
+    <div class="sh"></div>
+    <div class="ww tx">
+      <h2>Una casa entera para fotografiar a tu familia.</h2>
+      <div>
+        <p>Somos un estudio en Sáchica, a minutos de Villa de Leyva. Preparamos el vestuario, los espacios y la luz. Ustedes solo tienen que venir a estar juntos.</p>
+        <div class="bs"><a class="b f" href="#visita">Reservar una experiencia</a><a class="b" href="#" data-x>Conoce la casa</a></div>
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -257,7 +298,7 @@ output{display:block;min-height:24px;font-size:13px}
   <div class="p r" style="--d:.15s"><img src="img/test.jpg" alt="Madre abrazando a su bebé junto a una ventana" loading="lazy"></div>
 </div></section>
 
-<section class="mo"><div class="w">
+<section class="mo"><div class="ww">
   <h2 class="r">Así se vive una experiencia</h2>
   <div class="four" tabindex="0" role="group" aria-label="Los cuatro momentos">
     <article class="r"><div class="p"><img src="img/antes.jpg" alt="Camisa de lino crudo en un gancho de madera" loading="lazy"></div><p class="k">01</p><h3>Antes de llegar</h3><p class="g">Asesoría personalizada, preparación del vestuario y elección de espacios.</p></article>
@@ -268,7 +309,7 @@ output{display:block;min-height:24px;font-size:13px}
   <div class="mid"><a class="b" href="#test">Encuentra tu experiencia</a></div>
 </div></section>
 
-<section id="experiencias"><div class="w">
+<section id="experiencias"><div class="ww">
   <div class="hd r"><h2>Descubre nuestras experiencias</h2><a class="l" href="#" data-x>Ver todas</a></div>
   <div class="six">
     <a class="card r" href="#" data-x><div class="p"><img src="img/espera.jpg" alt="Mujer embarazada con vestido blanco en un campo de pasto alto" loading="lazy"></div><h3>La espera</h3><p class="k">Maternidad</p><span class="l">Descubrir</span></a>
@@ -281,10 +322,10 @@ output{display:block;min-height:24px;font-size:13px}
   <div class="also"><p>También celebramos: bautizos · primeras comuniones · campañas de temporada</p><a class="l" href="#" data-x>Ver celebraciones</a></div>
 </div></section>
 
-<section><div class="w">
+<section><div class="ww">
   <div class="hd r"><h2>Historias de quienes nos visitan</h2><a class="l" href="#" data-x>Ver más historias</a></div>
   <div class="his">
-    <div class="p big r"><img src="img/video.jpg" style="object-position:52% 50%" alt="Familia de la mano en un camino al atardecer" loading="lazy"><span>Video testimonio, por grabar</span></div>
+    <div class="p big r"><img src="img/video.jpg" style="object-position:60% 50%" alt="Papá y sus hijos descansando abrazados en la cama" loading="lazy"><span>Video testimonio, por grabar</span></div>
     <article class="sub r" style="--d:.12s"><div class="p"><img src="img/medellin.jpg" style="object-position:50% 62%" alt="Pareja caminando con su bebé por el campo" loading="lazy"></div><p class="k">Familia · Viajaron desde Medellín</p><blockquote>Aquí va el testimonio real de la familia, en dos o tres líneas.</blockquote></article>
     <article class="sub r" style="--d:.24s"><div class="p"><img src="img/bogota.jpg" style="object-position:50% 48%" alt="Pareja esperando a su bebé en un campo soleado" loading="lazy"></div><p class="k">Familia · Viajaron desde Bogotá</p><blockquote>Aquí va el testimonio real de la familia, en dos o tres líneas.</blockquote></article>
   </div>
@@ -367,6 +408,21 @@ v.onplay=v.onpause=ic;pp.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();i
 /* aparición de fotos y textos */
 if('IntersectionObserver'in window&&!quiet){document.documentElement.classList.add('js');
  const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 200px -8% 200px'});$$('.r').forEach(e=>io.observe(e))}
+
+/* mesa de copias */
+const es=$('.est');
+if(!quiet){es.classList.add('live');
+ const big=$('.full'),ld=$('.lead'),sh=$('.full .sh'),tx=$('.full .tx'),cp=$$('.cp').map(e=>({e,x:parseFloat(e.style.getPropertyValue('--x'))/100-.5,y:parseFloat(e.style.getPropertyValue('--y'))/100-.5,r:+e.dataset.r,v:+e.dataset.v}));
+ const cl=x=>Math.min(1,Math.max(0,x)),sm=x=>x*x*(3-2*x),seg=(p,a,b)=>sm(cl((p-a)/(b-a)));let q=0;
+ const run=()=>{q=0;const r=es.getBoundingClientRect(),H=innerHeight,W=innerWidth;if(r.top>H||r.bottom<0)return;
+  const inn=cl(1-r.top/H),p=cl(-r.top/(r.height-H)),ph=W<=1000;
+  const g=seg(p,.16,.68),s0=ph?.29:.25,s=s0+(1-s0)*g,o=seg(p,.12,.7);
+  cp.forEach(c=>{const rise=(1-inn)*c.v*H*(c.y<0?.06:.3)-p*c.v*H*(c.y<0?.05:.14);c.e.style.transform=`translate(-50%,-50%) translate(${(c.x*o*W*.95).toFixed(1)}px,${(rise+c.y*o*H*.7).toFixed(1)}px) rotate(${(c.r*(1+o)).toFixed(2)}deg)`});
+  const y0=(ph?.335:.315)*H+(1-inn)*H*.12;big.style.transform=`translateY(${(y0*(1-g)).toFixed(1)}px) scale(${s.toFixed(4)})`;
+  big.style.setProperty('--bd',((ph?6:10)*(1-g)/s).toFixed(1)+'px');
+  ld.style.opacity=1-seg(p,.17,.32);const t=seg(p,.66,.84);sh.style.opacity=t;tx.style.opacity=t;tx.style.transform=`translateY(${((1-t)*40).toFixed(1)}px)`;tx.style.visibility=t>.02?'visible':'hidden'};
+ const ask=()=>{if(!q)q=requestAnimationFrame(run)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);run();
+}
 
 /* páginas que aún no existen */
 let t;$$('[data-x]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const o=$('#to');o.textContent='Esta parte aún no está diseñada';o.classList.add('on');clearTimeout(t);t=setTimeout(()=>o.classList.remove('on'),2200)}));
