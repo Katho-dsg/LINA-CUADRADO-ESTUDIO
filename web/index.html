@@ -47,9 +47,10 @@ h3{font-size:25px;font-weight:400;line-height:1.2}
 header{position:sticky;top:0;z-index:30;background:var(--marfil);padding-top:env(safe-area-inset-top);border-bottom:1px solid transparent;transition:border-color .3s ease}
 header.s{border-color:var(--linea)}
 .ut{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;transition:height .5s var(--ease)}
-header.s .ut{height:58px}
+header.s .ut{height:68px}
+header.s .logo{font-size:22px}
 .ut>div{display:flex;gap:24px;font-size:13px}.ut>div:last-child{justify-content:flex-end}
-.logo{text-align:center;font-family:'Bodoni Moda',serif;font-size:27px;letter-spacing:.2em;margin-right:-.2em;line-height:1.1;white-space:nowrap}
+.logo{text-align:center;font-family:'Bodoni Moda',serif;font-size:27px;letter-spacing:.2em;margin-right:-.2em;line-height:1.1;white-space:nowrap;transition:font-size .5s var(--ease)}
 .logo small{display:block;font:400 12px/1.7 var(--sans);letter-spacing:.12em}
 nav{display:flex;justify-content:center;align-items:center;gap:36px;padding-bottom:16px;font-size:14px}
 nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
@@ -164,13 +165,13 @@ output{display:block;min-height:24px;font-size:13px}
 .cs ul{list-style:none;color:var(--gris);line-height:1.5}.cs li{margin-bottom:9px;transition:color .2s}
 .lg{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--linea);font-size:13px;color:var(--gris)}
 
-.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:50;background:var(--carbon);color:var(--marfil);padding:13px 22px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s ease;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:50;background:var(--carbon);color:var(--marfil);padding:13px 22px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s ease;white-space:nowrap;transition:font-size .5s var(--ease)}
 .toast.on{opacity:1}
 
 @media(max-width:1000px){
  .ut,header.s .ut{height:66px;grid-template-columns:44px 1fr 44px}
  .ut>div{display:none}.ut>.end{display:block}
- .logo{font-size:19px;letter-spacing:.16em;margin-right:-.16em;grid-column:2}.logo small{font-size:11px}
+ .logo,header.s .logo{font-size:19px;letter-spacing:.16em;margin-right:-.16em;grid-column:2}.logo small{font-size:11px}
  .burger{display:block;position:relative;width:44px;height:44px;margin-left:-10px}
  .burger i{position:absolute;left:10px;width:24px;height:1px;background:currentColor;transition:transform .4s var(--ease)}
  .burger i:first-child{top:18px}.burger i:last-child{top:26px}
