@@ -488,18 +488,32 @@ dialog svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.4}
 #gx{right:12px;top:8px}#ga{left:14px;top:calc(50% - 26px)}#gs{right:14px;top:calc(50% - 26px)}
 
 /* pie */
-footer{background:#EAE4D8;padding:72px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px}
-.fg{display:grid;grid-template-columns:360px 1fr;gap:48px}
+footer{background:#EAE4D8;padding:30px 0 calc(20px + env(safe-area-inset-bottom));font-size:14px}
+.fb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px 40px}
+.fb .logo{justify-self:start;font-size:21px;text-align:left}
+.fn{display:flex;gap:clamp(18px,1.7vw,32px);white-space:nowrap}.fn a{padding:6px 0}.fn a,.red a{transition:color .2s}
+.fr2{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.red{display:flex}.red a{display:grid;place-items:center;width:44px;height:44px}
+.red svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.vm{display:flex;align-items:center;gap:10px;min-height:44px;margin-left:10px;padding:0 18px;border:1px solid var(--piedra);font-size:14px;white-space:nowrap;transition:border-color .25s ease}
+.vm i{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .4s var(--ease)}
+.vm[aria-expanded=true] i{transform:translateY(2px) rotate(225deg)}
+@media(hover:hover){.vm:hover{border-color:var(--carbon)}.fn a:hover,.red a:hover{color:var(--oliva)}}
+.mas{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .6s var(--ease),visibility 0s .6s}
+.mas.on{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .6s var(--ease),visibility 0s}
+.mas>div{overflow:hidden;min-height:0}
+.mas .fg{padding:40px 0 16px}
+.fg{display:grid;grid-template-columns:290px 1fr;gap:56px}
 .fg>*{min-width:0}
 .fg h4{font-size:14px;font-weight:500;margin-bottom:12px}
 .nw{display:flex;margin:18px 0 8px;border:1px solid var(--piedra);background:var(--marfil)}
 .nw input{flex:1;min-width:0;height:48px;padding:0 16px;font-size:16px}.nw input::placeholder{color:var(--gris)}
 .nw .b{border:0;padding:0 22px}
 output{display:block;min-height:24px;font-size:13px}
-.cs{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.cs{display:grid;grid-template-columns:repeat(5,1fr) 1.4fr;gap:20px}
 .cs summary{list-style:none;font-weight:500;cursor:default;margin-bottom:12px}.cs summary::-webkit-details-marker{display:none}
 .cs ul{list-style:none;color:var(--gris);line-height:1.5}.cs li{margin-bottom:9px;transition:color .2s}
-.lg{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--linea);font-size:13px;color:var(--gris)}
+.lg{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--linea);font-size:13px;color:var(--gris)}
 
 .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:50;background:var(--carbon);color:var(--marfil);padding:13px 22px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s ease;white-space:nowrap;transition:font-size .5s var(--ease)}
 .toast.on{opacity:1}
@@ -590,7 +604,13 @@ output{display:block;min-height:24px;font-size:13px}
  .tile{grid-template-columns:1fr 1fr}.tile a{padding:20px 14px;min-height:170px}.tile h3{font-size:24px}
  .sel{grid-template-columns:repeat(3,1fr);gap:6px}
  .ped{grid-template-columns:1fr;gap:22px}.ped>.p{width:130px}.eta{grid-template-columns:repeat(4,1fr);row-gap:20px}
- .cs{grid-template-columns:1fr;gap:0}
+ .cs{grid-template-columns:1fr;gap:0}.mas .fg{padding:26px 0 0;gap:26px}
+ footer{padding-top:22px}
+ .fb{grid-template-columns:1fr auto;gap:10px 16px}.fb .logo{grid-column:auto;font-size:18px}
+ .fb .fn{display:flex;grid-column:1/-1;grid-row:2;gap:0;justify-content:space-between}.fn a{padding:8px 0}.fn a:nth-child(3){display:none}
+ .fr2{display:contents}.red{grid-column:2;grid-row:1;margin-right:-12px}
+ .vm{grid-column:1/-1;grid-row:3;margin:0;justify-content:center}
+ .lg{margin-top:12px;padding-top:14px}.lg .pg{display:none}
  .cs details{border-top:1px solid var(--linea)}
  .cs summary{cursor:pointer;margin:0;padding:15px 0;display:flex;justify-content:space-between}
  .cs summary::after{content:"+";font-weight:400}.cs [open] summary::after{content:"–"}
@@ -905,22 +925,28 @@ output{display:block;min-height:24px;font-size:13px}
 <button id="gx" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button><button id="ga" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="gs" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></dialog>
 
 <footer><div class="w">
-  <div class="fg">
+  <div class="fb">
+    <a class="logo" href="#inicio">LINA CUADRADO<small>Casa creativa</small></a>
+    <div class="fn" role="navigation" aria-label="Enlaces principales"><a href="#experiencias-fotograficas">Experiencias</a><a href="#la-casa">La Casa</a><a href="#atelier">Educación</a><a href="#maison">Productos</a><a href="#concierge">Concierge</a></div>
+    <div class="fr2"><div class="red"><a href="#" data-x aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a><a href="#" data-x aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 20.2l1.2-4.1A8.4 8.4 0 1 1 8 19.1z"/><path d="M9 8.6c-.2 3.2 3 6.500 6.300 6.300.8-.1 1.300-.7 1.300-1.500l-2-1-.9 1c-1.300-.5-2.300-1.500-2.900-2.900l1-.9-1-2c-.900 0-1.700.3-1.800 1z"/></svg></a></div><button class="vm" id="vm" aria-expanded="false" aria-controls="mas"><span>Ver más</span><i></i></button></div>
+  </div>
+  <div class="mas" id="mas"><div><div class="fg">
     <div>
       <h4>Cartas de la Casa</h4>
       <p class="g">Novedades, lanzamientos y artículos del Journal.</p>
       <form id="nf"><div class="nw"><input id="mail" type="email" autocomplete="email" aria-label="Correo electrónico" placeholder="Correo electrónico"><button class="b f">Suscribirme</button></div><output id="no"></output></form>
-      <p>Instagram · Facebook · Pinterest · WhatsApp</p>
+      <p>También en <a href="#" data-x>Facebook</a> y <a href="#" data-x>Pinterest</a></p>
     </div>
     <div class="cs">
       <details><summary>Experiences</summary><ul><li><a href="#la-espera">Maternidad</a></li><li><a href="#los-primeros-dias">Recién nacidos</a></li><li><a href="#su-primer-ano">Primer año</a></li><li><a href="#crecer-juntos">Seguimiento</a></li><li><a href="#pequenas-aventuras">Infancia</a></li><li><a href="#nuestro-tiempo">Familia</a></li><li><a href="#regalar">Regalar una experiencia</a></li></ul></details>
       <details><summary>Atelier</summary><ul><li><a href="#formaciones">Guías digitales</a></li><li><a href="#formaciones">Mentorías</a></li><li><a href="#formaciones">Asesorías creativas</a></li><li><a href="#formaciones">Cursos</a></li><li><a href="#formaciones">Workshops</a></li></ul></details>
       <details><summary>Maison</summary><ul><li><a href="#colecciones">Books &amp; Albums</a></li><li><a href="#cuadro">Wall Collection</a></li><li><a href="#colecciones">Home Fragrances</a></li><li><a href="#colecciones">Memory Objects</a></li><li><a href="#colecciones">The Art of Giving</a></li></ul></details>
-      <details><summary>La Casa</summary><ul><li><a href="#filosofia">Filosofía</a></li><li><a href="#espacios">Espacios</a></li><li><a href="#fundadora">Fundadora</a></li><li><a href="#equipo">Equipo</a></li><li>Journal</li></ul></details>
-      <details><summary>Concierge</summary><ul><li>Preguntas frecuentes</li><li>Asesoría</li><li>Planifica tu visita</li><li>Políticas y condiciones</li><li>Privacidad y datos</li></ul></details>
+      <details><summary>La Casa</summary><ul><li><a href="#filosofia">Filosofía</a></li><li><a href="#espacios">Espacios</a></li><li><a href="#fundadora">Fundadora</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#" data-x>Journal</a></li></ul></details>
+      <details><summary>Concierge</summary><ul><li><a href="#concierge">Preguntas frecuentes</a></li><li><a href="#" data-x>Asesoría</a></li><li><a href="#visita">Planifica tu visita</a></li></ul></details>
+      <details><summary>Compras y políticas</summary><ul><li><a href="#" data-x>Envíos y entregas</a></li><li><a href="#" data-x>Cambios y devoluciones</a></li><li><a href="#" data-x>Garantía</a></li><li><a href="#" data-x>Derecho de retracto</a></li><li><a href="#" data-x>Reversión del pago</a></li><li><a href="#" data-x>Peticiones, quejas y reclamos</a></li><li><a href="#" data-x>Términos y condiciones</a></li><li><a href="#" data-x>Privacidad y datos</a></li><li><a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></li></ul></details>
     </div>
-  </div>
-  <div class="lg"><span>Diseñado por Kato · Desarrollado por John Dev</span><span>Lina Cuadrado · Casa Creativa. Sáchica, Boyacá, Colombia</span><span>Pagos seguros con Wompi · Tarjetas · PSE · Nequi</span></div>
+  </div></div></div>
+  <div class="lg"><span>Sáchica, Boyacá, Colombia</span><span class="pg">Pagos seguros con Wompi · Tarjetas · PSE · Nequi</span><span>Diseñado por Kato · Desarrollado por John Dev</span></div>
 </div></footer>
 <div class="toast" id="to" role="status"></div>
 
@@ -1090,6 +1116,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.q button');if(!
 /* pie */
 const wide=matchMedia('(min-width:1001px)'),dt=$$('.cs details'),sy=()=>dt.forEach(d=>d.open=wide.matches);wide.addEventListener('change',sy);sy();
 dt.forEach(d=>d.firstElementChild.addEventListener('click',e=>{if(wide.matches)e.preventDefault()}));
+const vm=$('#vm'),ms=$('#mas');vm.onclick=()=>{const a=ms.classList.toggle('on');vm.setAttribute('aria-expanded',a);vm.firstElementChild.textContent=a?'Ver menos':'Ver más';if(a)setTimeout(()=>ms.scrollIntoView({behavior:quiet?'auto':'smooth',block:'nearest'}),quiet?0:620)};
 $('#nf').onsubmit=e=>{e.preventDefault();$('#no').textContent='Prototipo: el formulario todavía no envía.'};
 
 /* test */
