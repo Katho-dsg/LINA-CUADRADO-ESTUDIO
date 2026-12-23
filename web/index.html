@@ -392,6 +392,7 @@ body.solo>header,body.solo>footer{display:none}
 .pas button:disabled{cursor:default}
 .rg{display:grid;grid-template-columns:1fr 340px;gap:clamp(40px,5vw,72px);align-items:start;padding:52px 0 110px}
 .rg h2{font-size:clamp(38px,3.6vw,60px);line-height:1;margin-bottom:34px;outline:0}
+#reserva .pa{padding:0}
 .pa.en{animation:sube .6s var(--ease)}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){.pa.en{animation:none}}
@@ -452,7 +453,6 @@ textarea.txt{min-height:120px;resize:vertical}
 .fic h1{font-size:clamp(48px,5.2vw,100px);line-height:.92;letter-spacing:-.025em;margin:12px 0 16px}
 .fic .pr{font:600 34px/1 var(--serif);margin:20px 0}
 .etq{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin-bottom:28px;font-size:14px;color:var(--gris)}
-.etq li+li::before{content:"·";margin-right:18px}
 .fic .ch{margin:10px 0 24px}
 .lin{display:flex;gap:14px;margin:12px 0 24px}
 .lin button{width:44px;height:44px;border-radius:50%;background:var(--li);border:1px solid rgba(48,46,41,.3)}
@@ -1032,7 +1032,7 @@ const pinta=()=>{const x=E[rv.exp];$('#le').textContent=x.t;$('#lf').src='img/'+
  ['ad','ni','ma'].forEach(k=>$('#n-'+k).textContent=rv[k]);
  $$('#pas button').forEach((b,i)=>{b.classList.toggle('ya',i<=paso);b.disabled=i>tope;i===paso?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})};
 const cale=()=>{const y=mes.getFullYear(),m=mes.getMonth(),n=new Date(y,m+1,0).getDate(),o=(mes.getDay()+6)%7,c=$('#cal');$('#mm').textContent=mes.toLocaleDateString('es-CO',{month:'long',year:'numeric'}).replace(/^./,z=>z.toUpperCase());$('#m0').disabled=+mes<=MIN;
- c.innerHTML=['L','M','M','J','V','S','D'].map((d,i)=>`<span${i?'':''}>${d}</span>`).join('');
+ c.innerHTML=['L','M','M','J','V','S','D'].map((d,i)=>`<span>${d}</span>`).join('');
  for(let d=1;d<=n;d++){const f=new Date(y,m,d),b=document.createElement('button');b.textContent=d;b.setAttribute('aria-label',f.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'}));if(d===1)b.style.gridColumnStart=o+1;b.disabled=f<=HOY||f.getDay()===0||(d*7+m)%6===0;b.setAttribute('aria-pressed',+f===+rv.fecha);b.onclick=()=>{rv.fecha=f;c.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b));pinta()};c.append(b)}};
 $('#m0').onclick=()=>{mes=new Date(mes.getFullYear(),mes.getMonth()-1,1);cale()};$('#m1').onclick=()=>{mes=new Date(mes.getFullYear(),mes.getMonth()+1,1);cale()};
 const va=(i,foco)=>{paso=i;tope=Math.max(tope,i);pa.forEach((p,j)=>{p.hidden=j!==i;p.classList.toggle('en',j===i);p.querySelector('.err').textContent=''});$('#flu').hidden=false;$('#oki').hidden=true;pinta();if(foco){scrollTo({top:0,behavior:'instant'});pa[i].querySelector('h2').focus({preventScroll:true})}};
@@ -1041,6 +1041,7 @@ const falta=()=>{if(paso===1&&!rv.mod)return'Elige una modalidad para continuar.
  if(paso===4){const b=[...$('#dat').querySelectorAll('[required]')].find(z=>!z.value.trim()||!z.checkValidity());if(b){b.focus();return b.type==='email'&&b.value?'Revisa el correo electrónico.':'Completa tu nombre, correo y teléfono.'}if(!$('#ace').checked)return'Acepta las condiciones para continuar.'}return''};
 $$('[data-sig]').forEach(b=>b.onclick=()=>{const f=falta();if(f){pa[paso].querySelector('.err').textContent=f;return}if(paso<5)return va(paso+1,1);
  const t=$('[name=pg]:checked').value==='t';$('#o1').textContent=t?'Pago completo, $ 522.500':'Anticipo, $ 165.000';$('#o2').textContent=t?'Sin saldo':'$ 385.000, antes del día';$('#flu').hidden=true;$('#oki').hidden=false;scrollTo({top:0,behavior:'instant'});$('#oki h2').focus({preventScroll:true})});
+$('#dat').oninput=()=>pa[4].querySelector('.err').textContent='';
 $('#dat').onsubmit=e=>{e.preventDefault();pa[4].querySelector('[data-sig]').click()};
 $$('[data-e] button').forEach(b=>b.onclick=()=>{rv[b.closest('[data-e]').dataset.e]=b.dataset.v;pa[paso].querySelector('.err').textContent='';pinta()});
 $$('[data-n]').forEach(b=>b.onclick=()=>{rv[b.dataset.n]=Math.min(12,Math.max(0,rv[b.dataset.n]+ +b.dataset.d));pinta()});
