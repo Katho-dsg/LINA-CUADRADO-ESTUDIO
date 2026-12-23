@@ -275,8 +275,9 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 #la-casa .fin>img{object-position:50% 50%}
 #la-casa .fin .sh{background:linear-gradient(90deg,rgba(30,28,24,0) 45%,rgba(30,28,24,.72))}
 #la-casa .fin .tx{padding-bottom:0;text-align:left;padding-left:69%}
-#la-casa .fin h2{font-size:clamp(46px,4.5vw,84px);white-space:nowrap}#la-casa .fin .bs{justify-content:flex-start}
-#espacios .hd p{max-width:520px;font-size:clamp(16px,1vw,19px);line-height:1.55;text-wrap:pretty}
+#la-casa .fin h2{font-size:clamp(46px,4.5vw,84px);white-space:nowrap}#la-casa .fin .bs{justify-content:flex-start;margin-top:26px}#la-casa .fin .tx>p{margin:18px 0 0;max-width:400px;font-size:clamp(16px,1.05vw,20px);line-height:1.5;color:var(--marfil);text-wrap:pretty}
+#espacios .hd{justify-content:flex-start;align-items:center;gap:clamp(24px,2vw,38px)}#espacios .hd h2{flex:none}
+#espacios .hd p{display:flex;align-items:center;min-height:clamp(72px,5vw,96px);padding-left:clamp(24px,2vw,38px);border-left:1px solid var(--piedra);max-width:560px;font-size:clamp(16px,1vw,19px);line-height:1.55;text-wrap:pretty}
 #la-casa .rec{margin-top:0;padding-block:var(--aire);background:var(--lino);color:var(--carbon)}
 #la-casa .rec ul{margin-top:36px}#la-casa .rec .p{aspect-ratio:5/4;background:var(--piedra)}
 #la-casa .rec h3{font-size:26px;margin:16px 0 4px}#la-casa .rec li>p{opacity:1;color:#4A453D}
@@ -607,10 +608,11 @@ output{display:block;min-height:24px;font-size:13px}
  #la-casa .hd{margin-bottom:24px}#la-casa .rec ul{gap:26px 12px;margin-top:26px}#la-casa .rec h3{font-size:22px}
  #la-casa .fund{grid-template-columns:1fr;gap:36px}#la-casa .copia{max-width:290px;margin-inline:auto}
  #la-casa .eq{gap:22px 12px}
+ #espacios .hd{align-items:flex-start;gap:14px}#espacios .hd p{min-height:0;padding:4px 0 4px 18px}
  #la-casa .port{height:calc(78svh - 67px)}#la-casa .port h1{font-size:23vw}
- #la-casa .fin{height:66svh;align-items:end}#la-casa .fin>img{object-position:44% 60%}
- #la-casa .fin .sh{background:linear-gradient(rgba(30,28,24,0) 35%,rgba(30,28,24,.82))}
- #la-casa .fin .tx{padding:0 var(--g) 32px;text-align:center}#la-casa .fin h2{font-size:52px}
+ #la-casa .fin{height:66svh;align-items:end}#la-casa .fin>img{object-position:44% 60%;transform:scale(1.5);transform-origin:46% 100%}
+ #la-casa .fin .sh{background:linear-gradient(rgba(30,28,24,0) 30%,rgba(30,28,24,.74) 62%,rgba(30,28,24,.9))}
+ #la-casa .fin .tx{padding:0 var(--g) 32px;text-align:center}#la-casa .fin h2{font-size:52px}#la-casa .fin .tx>p{margin:12px auto 0;max-width:310px}#la-casa .fin .bs{margin-top:20px}
  .rec ul{display:grid;grid-template-columns:1fr 1fr;gap:34px 12px;margin-top:40px}.rec h3{font-size:24px;margin-top:14px}
  .copia{padding:12px 12px 0}
  .eq{grid-template-columns:1fr 1fr;gap:30px 12px}.eq h3{font-size:24px}
@@ -842,7 +844,7 @@ output{display:block;min-height:24px;font-size:13px}
     <a class="l" href="#" data-x>Recomendaciones de viaje</a></div>
 </div></section>
 
-<section class="full fin"><img src="img/htiempo.jpg" alt="Familia de espaldas, abrazada en el campo" loading="lazy"><div class="sh"></div><div class="ww tx"><h2>Ven a vivirlo.</h2><div class="bs"><a class="b f" href="#reserva">Reservar una experiencia</a><a class="b" href="#visita">Planifica tu visita</a></div></div></section>
+<section class="full fin"><img src="img/htiempo.jpg" alt="Familia de espaldas, abrazada en el campo" loading="lazy"><div class="sh"></div><div class="ww tx"><h2>Ven a vivirlo.</h2><p>Regálale a tu familia un día sin afán y llévate un recuerdo para toda la vida.</p><div class="bs"><a class="b f" href="#reserva">Reservar una experiencia</a><a class="b" href="#visita">Planifica tu visita</a></div></div></section>
 </main>
 
 <main id="experiencias-fotograficas" hidden>
