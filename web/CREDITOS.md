@@ -54,3 +54,4 @@ Ficha de cada foto: https://www.pexels.com/photo/<id>/
 | cor1 | 40153813 | cor2 | 38889921 |
 | cor3 | 30468652 | cor4 | 23531836 |
 | have | 40226453 |  |  |
+| hatelier | 7014403 |  |  |

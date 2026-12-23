@@ -294,13 +294,21 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 .fra p+p{width:max-content;margin:12px 0 0 auto;position:relative;left:clamp(14px,1.4vw,26px);font:300 clamp(16px,1.05vw,20px)/1.4 var(--sans);letter-spacing:.01em}
 /* Atelier */
 #atelier{--aire:clamp(64px,5.2vw,100px)}#atelier .hd{margin-bottom:32px}
-#atelier .at1{min-height:clamp(480px,100svh - 250px,740px)}#atelier .at1>div:first-child{padding-block:40px}
-#atelier .at1 h1{font-size:clamp(46px,5.2vw,100px);line-height:.94;margin:12px 0 22px}#atelier .at1 .g{margin-bottom:28px}
+#atelier .port{height:clamp(480px,100svh - 250px,740px);min-height:0}
+#atelier .port h1{font-size:clamp(50px,5.6vw,108px);line-height:.92;max-width:10em;margin-bottom:22px}#atelier .port .ww>p:not(.k){max-width:520px;line-height:1.55}
+#atelier .port::after{background:linear-gradient(90deg,rgba(30,28,24,.5),rgba(30,28,24,0) 62%),linear-gradient(rgba(30,28,24,.05) 25%,rgba(30,28,24,.7))}
+#atelier .cie{background:var(--lino);color:var(--carbon)}#atelier .cie .k{color:#4A453D}
+#atelier .cie .b{border-color:var(--carbon);color:var(--carbon)}#atelier .cie .b.f,#atelier .c[aria-pressed=true]{background:var(--carbon);border-color:var(--carbon);color:var(--marfil)}
+@media(hover:hover){#atelier .cie .b:hover{background:var(--carbon);border-color:var(--carbon);color:var(--marfil)}}
+.fichas article{padding:18px 18px 22px;background:#FCFAF6;box-shadow:0 1px 2px rgba(48,46,41,.06),0 14px 34px -14px rgba(48,46,41,.24);transition:box-shadow .5s ease,transform .6s var(--ease)}
+.fichas .p{aspect-ratio:5/4}.fichas .p img{transition:transform 1.8s var(--ease)}
+.fichas .k{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:28px}
+.fichas h3{font-size:28px;line-height:1.08}.fichas .est1{white-space:nowrap;background:none;color:var(--carbon);border:1px solid var(--piedra);padding:2px 9px}.fichas .est1.no{background:var(--lino);border-color:var(--lino)}
+@media(hover:hover){.fichas article:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(48,46,41,.06),0 24px 46px -16px rgba(48,46,41,.32)}.fichas article:hover img{transform:scale(1.04)}}
 @media(hover:hover) and (min-width:1001px) and (max-width:1400px){#atelier .esp>*:is(:hover,:focus-visible) span{transform:translateY(-84px)}}
 .pq .quien{gap:0;margin-top:36px}.pq li{padding:0 20px}.pq li+li{border-left:1px solid var(--linea)}
 .pq .quien svg{width:48px;height:48px;margin-bottom:12px}
 .pq h3{font-size:26px}
-#atelier .tapa{aspect-ratio:1/1.02;padding:22px 24px}#atelier .tapa .p{width:52%}
 #atelier .fil{margin-bottom:28px}#atelier .tapas{gap:34px 24px}
 /* La Casa: secciones más bajas */
 #la-casa{--aire:clamp(64px,5.2vw,100px)}
@@ -660,9 +668,10 @@ output{display:block;min-height:24px;font-size:13px}
  #la-casa .hd{margin-bottom:24px}#la-casa .rec ul{gap:26px 12px;margin-top:26px}#la-casa .rec h3{font-size:22px}
  #la-casa .fund{grid-template-columns:1fr;gap:36px}#la-casa .copia{max-width:290px;margin-inline:auto}
  #la-casa .eq{gap:22px 12px}
- #atelier .at1{min-height:0}#atelier .at1>div:first-child{padding-block:32px 34px}#atelier .at1>.p{aspect-ratio:1/.9}#atelier .at1 h1{font-size:12.6vw}
+ #atelier .port{height:calc(78svh - 67px)}#atelier .port h1{font-size:12.4vw}
+ #atelier .port::after{background:linear-gradient(rgba(30,28,24,.05) 12%,rgba(30,28,24,.82) 72%)}
  .pq .quien{gap:28px 0}.pq li{padding:0 10px}.pq li:nth-child(3){border-left:0}.pq h3{font-size:22px}
- #atelier .tapa{padding:14px}#atelier .tapas{gap:30px 14px}
+ #atelier .tapas{gap:14px}.fichas article{padding:10px 10px 16px}.fichas .k{flex-wrap:wrap;margin-top:12px;gap:4px 8px;font-size:14px}.fichas h3{font-size:22px}.fichas .est1{font-size:12px;padding:1px 7px}
  .raya{align-items:flex-start;gap:14px}.raya p{min-height:0;padding:4px 0 4px 18px}
  #la-casa .port{height:calc(78svh - 67px)}#la-casa .port h1{font-size:23vw}
  #la-casa .fin{height:66svh;align-items:end}#la-casa .fin>img{object-position:44% 60%;transform:scale(1.5);transform-origin:46% 100%}
@@ -937,7 +946,7 @@ output{display:block;min-height:24px;font-size:13px}
 <main id="exp" hidden></main>
 
 <main id="atelier" hidden>
-<section class="at1"><div><p class="k">Atelier</p><h1>Compartir una manera diferente de crear.</h1><p class="g">Formación, mentorías y recursos para fotógrafos y profesionales que desean construir proyectos con identidad propia.</p><div class="bs"><a class="b f" href="#formaciones">Ver formaciones</a><a class="b" href="#" data-x>Agendar mentoría</a></div></div><div class="p r"><img src="img/clase.jpg" alt="Persona eligiendo fotografías impresas en su estudio" style="object-position:35% 50%" loading="lazy"></div></section>
+<section class="port"><img src="img/hatelier.jpg" alt="Persona en su mesa de trabajo, con fotografías en la pared" style="object-position:82% 12%"><div class="ww"><p class="k">Atelier</p><h1>Compartir una manera diferente de crear.</h1><p>Formación, mentorías y recursos para fotógrafos y profesionales que desean construir proyectos con identidad propia.</p><div class="bs"><a class="b f" href="#formaciones">Ver formaciones</a><a class="b" href="#" data-x>Agendar mentoría</a></div></div></section>
 <section class="pq"><div class="w"><h2 class="r" style="text-align:center">Para quién es Atelier</h2><ul class="quien"><li class="r"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20h10l4-6h20l4 6h10v30H8z"/><circle cx="32" cy="34" r="10"/><path d="M48 26h3"/></svg><h3>Fotógrafos</h3><p class="g">Que buscan una mirada propia.</p></li><li class="r" style="--d:0.12s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56V28"/><path d="M32 34C18 34 14 24 14 14c12 0 18 8 18 20zM32 42c0-12 8-18 18-18 0 10-6 18-18 18z"/></svg><h3>Emprendedores</h3><p class="g">Que quieren contar mejor su marca.</p></li><li class="r" style="--d:0.24s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h24l8 20H12z"/><path d="M32 30v24M20 56h24"/></svg><h3>Estudios fotográficos</h3><p class="g">Que quieren ofrecer algo más que fotos.</p></li><li class="r" style="--d:0.36s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50l4-14L44 10l10 10-26 26z"/><path d="M38 16l10 10M18 36l10 10"/></svg><h3>Profesionales creativos</h3><p class="g">Que trabajan con imagen y espacios.</p></li></ul></div></section>
 <section><div class="ww"><div class="hd raya r"><h2>Maneras de crear con nosotros</h2><p class="g">A tu ritmo desde donde estés, uno a uno con Lina o en grupo dentro de la casa.</p></div></div>
   <div class="esp">
@@ -951,15 +960,15 @@ output{display:block;min-height:24px;font-size:13px}
 <section class="cie"><div class="ft"><img src="img/mesa.jpg" alt="Manos con una cámara frente a un computador" style="object-position:30% 50%" loading="lazy"><div class="fra"><p>Mirar se aprende.</p><p>Y se aprende haciendo.</p></div></div><div class="pn r"><p class="k">Formación destacada</p><h2>El arte de crear experiencias</h2><p>Formación digital con material complementario, por Lina Cuadrado. Aquí va el resumen del programa: qué aprenden, cómo se trabaja y con qué termina cada persona.</p><div class="bs"><a class="b f" href="#" data-x>Inscribirme</a><a class="b" href="#" data-x>Ver programa</a></div></div></section>
 <section id="formaciones"><div class="ww"><h2 class="r" style="margin-bottom:28px">Todas las formaciones</h2>
   <div class="fil" role="group" aria-label="Filtrar formaciones"><button class="c" data-f="" aria-pressed="true">Todas</button><button class="c" data-f="Guía" aria-pressed="false">Guías</button><button class="c" data-f="Mentoría" aria-pressed="false">Mentorías</button><button class="c" data-f="Asesoría" aria-pressed="false">Asesorías</button><button class="c" data-f="Curso" aria-pressed="false">Cursos</button><button class="c" data-f="Workshop" aria-pressed="false">Workshops</button></div>
-  <div class="tapas" aria-live="polite">
-    <article data-c="Guía"><div class="tapa" style="--c:#656B4F;--t:#F5F2EA" aria-hidden="true"><b>Guía</b><div class="p"><img src="img/copias.jpg" alt="" loading="lazy"></div></div><p class="k">Guía</p><h3>Dirigir familias sin poses</h3><p class="g">$ 000.000</p></article>
-    <article data-c="Curso"><div class="tapa" style="--c:#D9CDBB;--t:#302E29" aria-hidden="true"><b>Curso</b><div class="p"><img src="img/camara.jpg" alt="" loading="lazy"></div></div><p class="k">Curso</p><h3>Luz natural en casa</h3><p class="g">$ 000.000</p></article>
-    <article data-c="Workshop"><div class="tapa" style="--c:#8A6A4F;--t:#F5F2EA" aria-hidden="true"><b>Workshop</b><div class="p"><img src="img/lina.jpg" alt="" loading="lazy"></div></div><p class="k">Workshop</p><h3>Un día creando en la casa</h3><span class="est1">Cupos limitados</span></article>
-    <article data-c="Mentoría"><div class="tapa" style="--c:#A69A85;--t:#26241F" aria-hidden="true"><b>Mentoría</b><div class="p"><img src="img/eq3.jpg" alt="" loading="lazy"></div></div><p class="k">Mentoría</p><h3>Encuentra tu mirada</h3><p class="g">$ 000.000</p></article>
-    <article data-c="Guía"><div class="tapa" style="--c:#EAE4D8;--t:#302E29" aria-hidden="true"><b>Guía</b><div class="p"><img src="img/permanece.jpg" alt="" loading="lazy"></div></div><p class="k">Guía</p><h3>Preparar una sesión en familia</h3><p class="g">$ 000.000</p></article>
-    <article data-c="Workshop"><div class="tapa" style="--c:#656B4F;--t:#F5F2EA" aria-hidden="true"><b>Workshop</b><div class="p"><img src="img/eq1.jpg" alt="" loading="lazy"></div></div><p class="k">Workshop</p><h3>Retrato análogo</h3><span class="est1 no">Agotado</span></article>
-    <article data-c="Curso"><div class="tapa" style="--c:#A69A85;--t:#26241F" aria-hidden="true"><b>Curso</b><div class="p"><img src="img/pantalla.jpg" alt="" loading="lazy"></div></div><p class="k">Curso</p><h3>Edición con carácter propio</h3><p class="g">$ 000.000</p></article>
-    <article data-c="Asesoría"><div class="tapa" style="--c:#D9CDBB;--t:#302E29" aria-hidden="true"><b>Asesoría</b><div class="p"><img src="img/antes.jpg" alt="" loading="lazy"></div></div><p class="k">Asesoría</p><h3>Tu estudio como experiencia</h3><p class="g">$ 000.000</p></article>
+  <div class="tapas fichas" aria-live="polite">
+    <article data-c="Guía"><div class="p"><img src="img/compartir.jpg" alt="" style="object-position:50% 40%" loading="lazy"></div><p class="k">Guía</p><h3>Dirigir familias sin poses</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Curso"><div class="p"><img src="img/ventanal.jpg" alt="" style="object-position:50% 50%" loading="lazy"></div><p class="k">Curso</p><h3>Luz natural en casa</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Workshop"><div class="p"><img src="img/sala.jpg" alt="" style="object-position:50% 70%" loading="lazy"></div><p class="k">Workshop <span class="est1">Cupos limitados</span></p><h3>Un día creando en la casa</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Mentoría"><div class="p"><img src="img/lina.jpg" alt="" style="object-position:50% 38%" loading="lazy"></div><p class="k">Mentoría</p><h3>Encuentra tu mirada</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Guía"><div class="p"><img src="img/antes.jpg" alt="" style="object-position:50% 40%" loading="lazy"></div><p class="k">Guía</p><h3>Preparar una sesión en familia</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Workshop"><div class="p"><img src="img/eq1.jpg" alt="" style="object-position:50% 55%" loading="lazy"></div><p class="k">Workshop <span class="est1 no">Agotado</span></p><h3>Retrato análogo</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Curso"><div class="p"><img src="img/pantalla.jpg" alt="" style="object-position:50% 40%" loading="lazy"></div><p class="k">Curso</p><h3>Edición con carácter propio</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Asesoría"><div class="p"><img src="img/corredor.jpg" alt="" style="object-position:50% 60%" loading="lazy"></div><p class="k">Asesoría</p><h3>Tu estudio como experiencia</h3><p class="g">$ 000.000</p></article>
   </div></div></section>
 <section><div class="ww"><div class="hd r"><h2>Lo que dicen quienes han creado con nosotros</h2></div>
   <div class="voz"><article class="r"><div class="p"><img src="img/eq1.jpg" alt="" loading="lazy"></div><div><p class="k">Nombre · Profesión · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article><article class="r" style="--d:0.12s"><div class="p"><img src="img/copias.jpg" alt="" loading="lazy"></div><div><p class="k">Nombre · Profesión · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article><article class="r" style="--d:0.24s"><div class="p"><img src="img/lina.jpg" alt="" loading="lazy"></div><div><p class="k">Nombre · Profesión · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article></div></div></section>
