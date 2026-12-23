@@ -305,9 +305,20 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 .fichas h3{font-size:28px;line-height:1.08}.fichas .est1{white-space:nowrap;background:none;color:var(--carbon);border:1px solid var(--piedra);padding:2px 9px}.fichas .est1.no{background:var(--lino);border-color:var(--lino)}
 @media(hover:hover){.fichas article:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(48,46,41,.06),0 24px 46px -16px rgba(48,46,41,.32)}.fichas article:hover img{transform:scale(1.04)}}
 @media(hover:hover) and (min-width:1001px) and (max-width:1400px){#atelier .esp>*:is(:hover,:focus-visible) span{transform:translateY(-84px)}}
-.pq .quien{gap:0;margin-top:36px}.pq li{padding:0 20px}.pq li+li{border-left:1px solid var(--linea)}
-.pq .quien svg{width:48px;height:48px;margin-bottom:12px}
-.pq h3{font-size:26px}
+.pq{padding:0;background:#EAE3D6}.pq .ww{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(28px,3vw,60px);padding-block:26px}
+.pq h2{font-size:clamp(26px,1.9vw,36px);line-height:1;max-width:6em}
+.pq ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}.pq li{display:flex;gap:14px;align-items:center;padding:6px clamp(12px,1.3vw,26px);border-left:1px solid var(--piedra)}
+.pq svg{flex:none;width:36px;height:36px;fill:none;stroke:var(--oliva);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pq h3{font-size:clamp(20px,1.25vw,24px);line-height:1.05}.pq li p{margin-top:3px;font-size:13.5px;line-height:1.4;color:#5C564E}
+/* reseñas */
+.voz{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.voz article{display:flex;flex-direction:column;padding:28px 28px 24px;background:#FCFAF6;box-shadow:0 1px 2px rgba(48,46,41,.06),0 14px 34px -14px rgba(48,46,41,.24)}
+.stars{display:flex;gap:4px}.stars svg{width:19px;height:19px;fill:#B08A4E}
+.voz blockquote{font:600 clamp(23px,1.45vw,28px)/1.22 var(--serif);margin:16px 0 24px;text-wrap:pretty}
+.voz .qn{display:flex;align-items:center;gap:14px;margin-top:auto;padding:18px 0 0;background:none;border-top:1px solid var(--linea)}
+.voz .qn i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lino);font:600 19px/1 var(--serif)}
+.voz .qn b{display:block;font-weight:500;font-size:15px}.voz .qn span{font-size:13.5px;color:var(--gris)}
+.mues{margin-top:20px;font-size:13.5px;color:var(--gris)}
 #atelier .fil{margin-bottom:28px}#atelier .tapas{gap:34px 24px}
 /* Formaciones: vista rápida, página propia y carrito */
 .bol{font-size:inherit}.bol.mov{display:none}
@@ -435,10 +446,6 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 .cuat{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .cuat .p{aspect-ratio:5/4}.cuat .k{margin-top:18px}.cuat h3{margin:4px 0 8px}
 .cuat .g{font-size:15px;line-height:1.6;max-width:320px}
-.voz{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 48px}
-.voz article{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start}
-.voz .p{aspect-ratio:4/5}
-.voz blockquote{font:600 23px/1.2 var(--serif);margin-top:6px}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px}
 .tres .p{aspect-ratio:4/3}
 .preg{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(40px,7vw,140px)}
@@ -450,9 +457,6 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 .at1 h1{font-size:clamp(48px,6.3vw,122px);line-height:.9;letter-spacing:-.03em;margin:16px 0 28px}
 .at1 .g{font-size:17px;max-width:470px;margin-bottom:34px}
 .at1>.p{position:relative}.at1>.p img{position:absolute;inset:0}
-.quien{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;text-align:center}
-.quien svg{width:64px;height:64px;fill:none;stroke:var(--oliva);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 18px;display:block}
-.quien h3{margin-bottom:6px}.quien .g{max-width:250px;margin-inline:auto;font-size:15px}
 .cinco{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
 .cinco .card .p{aspect-ratio:3/4}.cinco .card h3{font-size:26px}
 .fil{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
@@ -700,7 +704,9 @@ output{display:block;min-height:24px;font-size:13px}
  #la-casa .eq{gap:22px 12px}
  #atelier .port{height:calc(78svh - 67px)}#atelier .port h1{font-size:12.4vw}
  #atelier .port::after{background:linear-gradient(rgba(30,28,24,.05) 12%,rgba(30,28,24,.82) 72%)}
- .pq .quien{gap:28px 0}.pq li{padding:0 10px}.pq li:nth-child(3){border-left:0}.pq h3{font-size:22px}
+ .pq .ww{grid-template-columns:1fr;gap:16px;padding-block:28px 26px}.pq h2{font-size:32px;max-width:none}
+ .pq ul{grid-template-columns:1fr 1fr;gap:14px 0}.pq li{padding:4px 8px 4px 12px;gap:10px}.pq svg{width:28px;height:28px}.pq li p{display:none}.pq h3{font-size:19px}
+ .voz{margin-inline:calc(var(--g)*-1)}
  #atelier .tapas{gap:14px}.fichas article{padding:10px 10px 16px}.fichas .k{flex-wrap:wrap;margin-top:12px;gap:4px 8px;font-size:14px}.fichas h3{font-size:22px}.fichas .est1{font-size:12px;padding:1px 7px}
  .bol.mov{display:grid;place-items:center;position:relative;width:44px;height:44px;margin-right:-10px;justify-self:end}.bol.mov svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.2}
  .bol.mov span{position:absolute;right:1px;top:5px;min-width:17px;height:17px;border-radius:9px;background:var(--oliva);color:var(--marfil);font-size:11px;line-height:17px;text-align:center}
@@ -721,19 +727,19 @@ output{display:block;min-height:24px;font-size:13px}
  .ubi>.map{order:1}
  .fin{height:calc(100svh - 67px)}.fin .tx{padding-bottom:48px}
  #ga,#gs{top:auto;bottom:12px}.gal figure{padding:64px 12px 30px}.gal figcaption{padding-inline:56px}
-  .cel,.tapas,.prod,.cuat,.quien{grid-template-columns:1fr 1fr;gap:34px 14px}
- .cel .card h3,.cinco .card h3,.cuat h3,.quien h3,.tapas h3,.prod h3{font-size:23px}
+  .cel,.tapas,.prod,.cuat{grid-template-columns:1fr 1fr;gap:34px 14px}
+ .cel .card h3,.cinco .card h3,.cuat h3,.tapas h3,.prod h3{font-size:23px}
  .dos,.dos.inv,.intro,.preg,.cua{grid-template-columns:1fr;gap:40px}
  #exp .port h1{font-size:min(19vw,120px)}#exp .port h1.largo,#experiencias-fotograficas .port h1{font-size:14vw}
  .gale{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:84vw 46vw 84vw;height:auto;gap:8px}
  .gale button:first-child{grid-area:1/1/2/3}.gale button:nth-child(3){grid-area:3/1/4/3}.gale button:nth-child(2){grid-area:2/1}.gale button:nth-child(4){grid-area:2/2}
  .mods{grid-template-columns:1fr}.mods>div{padding:26px 22px}.mods>div+div{border-left:0;border-top:1px solid var(--linea)}.mods .d{min-height:0}
- .voz{grid-template-columns:1fr}.voz article{grid-template-columns:96px 1fr}
+ .voz{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px var(--g) 34px;margin-bottom:-24px;scroll-padding-inline:var(--g);scrollbar-width:none}.voz::-webkit-scrollbar{display:none}
+ .voz article{flex:0 0 82%;scroll-snap-align:start;padding:24px 22px 20px}.voz blockquote{font-size:23px}
  .tres{grid-template-columns:1fr 1fr;gap:34px 14px}.tres .card h3{font-size:23px}
  .at1{grid-template-columns:1fr}.at1>div:first-child{padding:44px var(--g) 48px}.at1>.p{aspect-ratio:4/5}.at1 h1{font-size:13.6vw}
  .cinco{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
  .cinco li{flex:0 0 min(62vw,280px);scroll-snap-align:start}
- .quien svg{width:52px;height:52px}
  .tapa{padding:16px 14px}.tapa b{font-size:26px}
  #maison .port h1{font-size:14.5vw}
  .cua>.pared{order:-1;height:112vw}
@@ -985,7 +991,7 @@ output{display:block;min-height:24px;font-size:13px}
 
 <main id="atelier" hidden>
 <section class="port"><img src="img/hatelier.jpg" alt="Persona en su mesa de trabajo, con fotografías en la pared" style="object-position:82% 12%"><div class="ww"><p class="k">Atelier</p><h1>Compartir una manera diferente de crear.</h1><p>Formación, mentorías y recursos para fotógrafos y profesionales que desean construir proyectos con identidad propia.</p><div class="bs"><a class="b f" href="#formaciones">Ver formaciones</a><a class="b" href="#" data-x>Agendar mentoría</a></div></div></section>
-<section class="pq"><div class="w"><h2 class="r" style="text-align:center">Para quién es Atelier</h2><ul class="quien"><li class="r"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20h10l4-6h20l4 6h10v30H8z"/><circle cx="32" cy="34" r="10"/><path d="M48 26h3"/></svg><h3>Fotógrafos</h3><p class="g">Que buscan una mirada propia.</p></li><li class="r" style="--d:0.12s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56V28"/><path d="M32 34C18 34 14 24 14 14c12 0 18 8 18 20zM32 42c0-12 8-18 18-18 0 10-6 18-18 18z"/></svg><h3>Emprendedores</h3><p class="g">Que quieren contar mejor su marca.</p></li><li class="r" style="--d:0.24s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h24l8 20H12z"/><path d="M32 30v24M20 56h24"/></svg><h3>Estudios fotográficos</h3><p class="g">Que quieren ofrecer algo más que fotos.</p></li><li class="r" style="--d:0.36s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50l4-14L44 10l10 10-26 26z"/><path d="M38 16l10 10M18 36l10 10"/></svg><h3>Profesionales creativos</h3><p class="g">Que trabajan con imagen y espacios.</p></li></ul></div></section>
+<section class="pq"><div class="ww"><h2>Para quién es Atelier</h2><ul><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20h10l4-6h20l4 6h10v30H8z"/><circle cx="32" cy="34" r="10"/><path d="M48 26h3"/></svg><div><h3>Fotógrafos</h3><p>Que buscan una mirada propia</p></div></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56V28"/><path d="M32 34C18 34 14 24 14 14c12 0 18 8 18 20zM32 42c0-12 8-18 18-18 0 10-6 18-18 18z"/></svg><div><h3>Emprendedores</h3><p>Que quieren contar mejor su marca</p></div></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h24l8 20H12z"/><path d="M32 30v24M20 56h24"/></svg><div><h3>Estudios fotográficos</h3><p>Que quieren ofrecer algo más que fotos</p></div></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50l4-14L44 10l10 10-26 26z"/><path d="M38 16l10 10M18 36l10 10"/></svg><div><h3>Profesionales creativos</h3><p>Que trabajan con imagen y espacios</p></div></li></ul></div></section>
 <section><div class="ww"><div class="hd raya r"><h2>Maneras de crear con nosotros</h2><p class="g">A tu ritmo desde donde estés, uno a uno con Lina o en grupo dentro de la casa.</p></div></div>
   <div class="esp">
     <a href="#formaciones" data-ver="Guía"><img src="img/impresas.jpg" style="object-position:62% 50%" alt="Hojas con fotografías impresas" loading="lazy"><div><span>Guías digitales</span><b>Compra y descarga inmediata.</b></div></a>
@@ -1001,7 +1007,7 @@ output{display:block;min-height:24px;font-size:13px}
   <div class="tapas fichas" id="lfo" aria-live="polite">
   </div></div></section>
 <section><div class="ww"><div class="hd r"><h2>Lo que dicen quienes han creado con nosotros</h2></div>
-  <div class="voz"><article class="r"><div class="p"><img src="img/eq1.jpg" alt="" loading="lazy"></div><div><p class="k">Nombre · Profesión · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article><article class="r" style="--d:0.12s"><div class="p"><img src="img/copias.jpg" alt="" loading="lazy"></div><div><p class="k">Nombre · Profesión · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article><article class="r" style="--d:0.24s"><div class="p"><img src="img/lina.jpg" alt="" loading="lazy"></div><div><p class="k">Nombre · Profesión · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article></div></div></section>
+  <div class="voz" id="vozA"></div></div></section>
 <div style="height:var(--aire)"></div>
 </main>
 
@@ -1133,6 +1139,12 @@ const ir=()=>{const id=location.hash.slice(1),ex=E[id],fo=FORM[id];$$('dialog[op
  dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))};
 addEventListener('hashchange',ir);
 
+/* reseñas de muestra: se cambian por las reales de Lina */
+const RS={ate:[['Llegué con miles de fotos y sin saber qué contar. Salí con una manera propia de trabajar.','Mariana R.','Fotografía de familia · Tunja'],['Lo que más me sirvió fue ver una sesión real de principio a fin, sin afán.','Andrés P.','Estudio fotográfico · Bogotá'],['La guía es clara y muy bonita. La uso antes de cada sesión en casa.','Luisa C.','Emprendimiento · Villa de Leyva']],
+fam:[['Pensamos que los niños no iban a posar. No tuvieron que hacerlo y las fotos son ellos.','Carolina y Julián','Bogotá'],['Nos recibieron como en casa. Mi mamá todavía habla de ese día.','Diana M.','Tunja'],['Abrimos el álbum cada domingo. Es lo más bonito que tenemos en la sala.','Familia Rojas','Villa de Leyva']],
+cor:[['Por fin tengo una foto que se parece a mí y que uso en todas partes.','Paola G.','Consultoría · Bogotá'],['El equipo llegó con nervios y terminó pidiendo más fotos.','Santiago L.','Restaurante · Villa de Leyva'],['Rápido, claro y muy cuidado. Las fotos nos cambiaron la página.','Natalia V.','Marca de ropa · Tunja']]};
+const rese=l=>`<div class="voz">${l.map((r,i)=>`<article class="r" style="--d:${i*.12}s"><div class="stars" role="img" aria-label="5 de 5 estrellas">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5l-6 3.3 1.3-6.7-5-4.6 6.8-.8z"/></svg>'.repeat(5)}</div><blockquote>“${r[0]}”</blockquote><div class="qn"><i aria-hidden="true">${r[1][0]}</i><p><b>${r[1]}</b><span>${r[2]}</span></p></div></article>`).join('')}</div><p class="mues">Reseñas de muestra.</p>`;
+$('#vozA').outerHTML=rese(RS.ate);ver($('#atelier'));
 /* formaciones: ficha, vista rápida, página propia y carrito. Los contenidos son de ejemplo */
 const FORM={
 'el-arte-de-crear-experiencias':{c:'Curso',t:'El arte de crear experiencias',f:'mesa',o:'30% 50%',s:1,d:'La formación destacada de la casa: cómo convertir una sesión de fotos en algo que la familia quiera repetir.',i:['Antes: conocer a la familia','Durante: recibir y acompañar','Después: entregar con cuidado','Tu propio sello']},
@@ -1210,7 +1222,7 @@ const mol=k=>{const x=E[k],y=E[x.s],m=x.c.toLowerCase(),fi=['Duración','Partici
 <div class="gale r" data-gal>${x.g.map((g,i)=>`<button aria-label="Ampliar foto ${i+1} de ${x.t}">${ph1(g)}</button>`).join('')}</div></div></section>
 <section id="modalidades"><div class="ww"><h2 class="r" style="text-align:center">Diferentes maneras de vivir tu historia</h2><div class="mods r">${M.map((v,i)=>`<div${i===2?' class="leg"':''}><p class="k">${v[2]}</p><h3>${v[0]}</h3><p class="d">${v[1]}</p><p class="pr">$ 000.000</p><details><summary>Ver qué incluye</summary><ul>${fi.map(f=>`<li><span>${f}</span><span>—</span></li>`).join('')}</ul></details><a class="b" href="#reserva" data-res="${v[0]}">Reservar esta modalidad</a></div>`).join('')}</div><p class="g nota">Las modalidades, inclusiones y fotógrafos se configuran por experiencia.</p></div></section>
 <section><div class="ww"><ul class="cuat">${P.map((v,i)=>`<li class="r" style="--d:${i*.12}s"><div class="p">${ph1(v[0])}</div><p class="k">0${i+1}</p><h3>${v[1]}</h3><p class="g">${v[2]}</p></li>`).join('')}</ul></div></section>
-<section><div class="ww"><div class="hd r"><h2>${x.z?x.z[0]:'Lo que vivieron otras familias'}</h2></div><div class="voz">${(x.z?x.z.slice(1):['medellin','bogota','c1']).map((f,i)=>`<article class="r" style="--d:${i*.12}s"><div class="p">${ph1(f)}</div><div><p class="k">Nombre · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article>`).join('')}</div></div></section>
+<section><div class="ww"><div class="hd r"><h2>${x.z?x.z[0]:'Lo que vivieron otras familias'}</h2></div>${rese(x.z?RS.cor:RS.fam)}</div></section>
 <section><div class="ww"><div class="hd r"><h2>Complementa tu experiencia</h2></div><div class="tres"><a class="card r" href="#heritage-book"><div class="p">${ph1('permanece')}</div><p class="k" style="margin-top:20px">Maison</p><h3 style="margin-top:4px">Book personalizado</h3><span class="l">Ver más</span></a><a class="card r" href="#maison"><div class="p">${ph1('difusor')}</div><p class="k" style="margin-top:20px">Maison</p><h3 style="margin-top:4px">Aroma de la Casa</h3><span class="l">Ver más</span></a><a class="card r" href="#${x.s}"><div class="p">${ph1(y.g[0])}</div><p class="k" style="margin-top:20px">Otra experiencia</p><h3 style="margin-top:4px">${y.t}</h3><span class="l">Ver más</span></a></div></div></section>
 <section><div class="ww preg"><div class="r"><h2>Preguntas frecuentes</h2><p class="g" style="margin-top:16px">¿Tienes otra duda?</p><a class="l" href="#concierge">Habla con Concierge</a></div><div class="r">${F.map(f=>`<div class="q"><button aria-expanded="false">${f[0]}<i></i></button><div class="a"><div><p class="g">${f[1]||'Respuesta por confirmar con la casa.'}</p></div></div></div>`).join('')}</div></div></section>
 <section class="cie"><div class="ft">${ph1(x.e[0],x.e[1])}<div class="fra"><p>${x.e[2]}</p><p>${x.e[3]}</p></div></div><div class="pn r"><h2>Reserva tu experiencia</h2><p>Consulta fechas disponibles y asegura tu cupo con un anticipo en línea.</p><div class="bs"><a class="b f" href="#reserva" data-res>Consultar disponibilidad</a><a class="b" href="#concierge">Hablar con Concierge</a></div></div></section>`};
