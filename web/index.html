@@ -227,6 +227,67 @@ dt{font-weight:500}dd{color:var(--gris)}
 .map text{font:400 14px var(--sans);fill:var(--gris)}
 .map .me text{font:600 34px var(--serif);fill:var(--carbon)}
 
+/* ===== La Casa ===== */
+main[hidden]{display:none}
+nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
+.port{position:relative;height:calc(100svh - 141px);min-height:560px;padding:0;display:grid;align-items:end;color:var(--marfil);overflow:hidden;background:var(--carbon)}
+.port>img{position:absolute;inset:0;object-position:50% 60%;animation:lento 22s ease-out both}
+@keyframes lento{from{transform:scale(1.16)}to{transform:none}}
+.port::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,28,24,.05) 30%,rgba(30,28,24,.72))}
+.port .ww{position:relative;z-index:1;padding-bottom:64px}
+.port h1{font-size:clamp(76px,11.5vw,220px);line-height:.84;letter-spacing:-.035em;margin-bottom:26px}
+.port p{font-size:18px}
+.filo{text-align:center}
+.filo p:last-child{font:600 clamp(34px,4.3vw,82px)/1.06 var(--serif);letter-spacing:-.018em;max-width:17em;margin:26px auto 0;text-wrap:balance}
+.filo i{font-style:normal;transition:opacity .5s ease}
+.js .filo i{opacity:.16}.js .filo i.on{opacity:1}
+.hist{display:grid;grid-template-columns:1fr minmax(0,760px);gap:clamp(48px,7vw,140px);align-items:center}
+.hist h2{margin:14px 0 26px;font-size:clamp(44px,5vw,96px);line-height:.94}
+.hist .g{max-width:460px;font-size:17px}
+.hist .p{aspect-ratio:4/5}
+.esp{display:grid;grid-template-columns:repeat(12,1fr);gap:34px 24px}
+.esp button{display:flex;flex-direction:column;text-align:left}
+.esp .p{width:100%;flex:1;min-height:0}
+.esp button>span{padding-top:14px;font:600 25px/1.2 var(--serif)}
+.esp :nth-child(1){grid-column:span 7;grid-row:span 2}
+.esp>:nth-child(2),.esp>:nth-child(3){grid-column:span 5;height:min(27vw,480px)}
+.esp>:nth-child(4),.esp>:nth-child(5){grid-column:span 6;height:min(34vw,600px)}
+@media(hover:hover){.js .esp button.r.on:hover .p>*,.esp button:hover .p>*{transform:scale(1.035)}}
+.rec{margin-top:var(--aire);padding-block:clamp(72px,8vw,140px);background:#26241F;color:var(--marfil)}
+.rec h2{text-align:center}
+.rec ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
+.rec .p{aspect-ratio:1/1.12;background:#3B372F}
+.rec h3{margin:20px 0 6px;font-size:30px}
+.rec li>p{font-size:15px;opacity:.78;max-width:300px}
+.fund{display:grid;grid-template-columns:minmax(0,700px) 1fr;gap:clamp(56px,8vw,160px);align-items:center}
+.copia{background:#FDFBF6;padding:20px 20px 0;box-shadow:0 1px 2px rgba(48,46,41,.18),0 30px 70px -22px rgba(48,46,41,.42);rotate:-1.6deg}
+.copia .p{aspect-ratio:4/5}
+.copia figcaption{padding:18px 0 20px;text-align:center;font-size:14px;color:var(--gris)}
+.fund h2{font-size:clamp(56px,7vw,134px);line-height:.86;letter-spacing:-.03em;margin:16px 0 24px}
+.fund .g{max-width:480px;font-size:17px;margin:20px 0 30px}
+.fund .fi{font:600 34px/1 var(--serif);color:var(--piedra);margin-bottom:22px}
+.eq{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.eq .p{aspect-ratio:4/5}.eq h3{margin:16px 0 2px}
+.ubi{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,140px);align-items:center}
+.ubi h2{margin:14px 0 16px;font-size:clamp(44px,5vw,96px);line-height:.94}
+.ubi dl{display:block;margin:34px 0 24px;max-width:460px}
+.ubi dl div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--linea)}
+.fin{margin-top:var(--aire);padding:0;height:calc(100svh - 113px);min-height:520px;max-height:1000px}
+.fin .tx{display:block;text-align:center;padding-bottom:84px}
+.fin h2{font-size:clamp(60px,8.6vw,164px);line-height:.88;letter-spacing:-.03em}
+.fin .bs{justify-content:center}
+/* galería a pantalla completa */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#1B1915;color:var(--marfil);overflow:hidden}
+dialog[open]{animation:in .5s ease both}
+.gal{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;padding:64px clamp(16px,7vw,130px) 26px}
+.gal img{flex:1;min-height:0;object-fit:contain}
+.gal figcaption{padding-top:18px;text-align:center;font:600 27px/1.2 var(--serif)}
+dialog>button{position:absolute;z-index:1;width:52px;height:52px;display:grid;place-items:center}
+dialog svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.4}
+#gx{right:12px;top:8px}#ga{left:14px;top:calc(50% - 26px)}#gs{right:14px;top:calc(50% - 26px)}
+
 /* pie */
 footer{background:#EAE4D8;padding:72px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px}
 .fg{display:grid;grid-template-columns:360px 1fr;gap:48px}
@@ -294,6 +355,17 @@ output{display:block;min-height:24px;font-size:13px}
  .vis{gap:0;width:100%}
  .vis .t{padding:0 var(--g) 56px}
  .map{min-height:0;aspect-ratio:4/5}
+ .port{height:calc(100svh - 67px)}.port .ww{padding-bottom:40px}.port h1{font-size:25vw}.port p{font-size:16px}
+ .hist,.fund,.ubi{grid-template-columns:1fr;gap:44px}
+ .esp{gap:28px 12px}.esp button>span{font-size:21px;padding-top:10px}
+ .esp :nth-child(1){grid-column:1/-1}.esp>:nth-child(1){height:112vw}
+ .esp>:nth-child(n+2){grid-column:span 6;height:62vw}
+ .rec ul{display:grid;grid-template-columns:1fr 1fr;gap:34px 12px;margin-top:40px}.rec h3{font-size:24px;margin-top:14px}
+ .copia{padding:12px 12px 0}
+ .eq{grid-template-columns:1fr 1fr;gap:30px 12px}.eq h3{font-size:24px}
+ .ubi>.map{order:1}
+ .fin{height:calc(100svh - 67px)}.fin .tx{padding-bottom:48px}
+ #ga,#gs{top:auto;bottom:12px}.gal figure{padding:64px 12px 30px}.gal figcaption{padding-inline:56px}
  .cs{grid-template-columns:1fr;gap:0}
  .cs details{border-top:1px solid var(--linea)}
  .cs summary{cursor:pointer;margin:0;padding:15px 0;display:flex;justify-content:space-between}
@@ -318,7 +390,7 @@ output{display:block;min-height:24px;font-size:13px}
     <div><a href="#" data-x>Mi universo</a><a href="#" data-x>Carrito (0)</a></div>
   </div>
   <nav id="nav">
-    <a href="#inicio">Inicio</a><a href="#casa">La Casa</a><a href="#experiencias">Experiencias</a><a href="#" data-x>Educación</a><a href="#" data-x>Venta de productos</a><a href="#" data-x>Journal</a><a href="#concierge">Concierge</a>
+    <a href="#inicio">Inicio</a><a href="#la-casa">La Casa</a><a href="#experiencias">Experiencias</a><a href="#" data-x>Educación</a><a href="#" data-x>Venta de productos</a><a href="#" data-x>Journal</a><a href="#concierge">Concierge</a>
     <a class="b f" href="#visita">Reservar una experiencia</a>
   </nav>
 </header>
@@ -356,7 +428,7 @@ output{display:block;min-height:24px;font-size:13px}
       <h2>Una casa entera para fotografiar a tu familia.</h2>
       <div>
         <p>Somos un estudio en Sáchica, a minutos de Villa de Leyva. Preparamos el vestuario, los espacios y la luz. Ustedes solo tienen que venir a estar juntos.</p>
-        <div class="bs"><a class="b f" href="#visita">Reservar una experiencia</a><a class="b" href="#" data-x>Conoce la casa</a></div>
+        <div class="bs"><a class="b f" href="#visita">Reservar una experiencia</a><a class="b" href="#la-casa">Conoce la casa</a></div>
       </div>
     </div>
   </div>
@@ -440,6 +512,70 @@ output{display:block;min-height:24px;font-size:13px}
 </div></section>
 </main>
 
+<main id="la-casa" hidden>
+<section class="port"><img src="img/arco.jpg" alt="Patio interior visto a través de un arco de piedra" loading="lazy"><div class="ww"><h1>La Casa</h1><p>El verdadero lujo es el tiempo que compartimos.</p></div></section>
+
+<section class="filo" id="filosofia"><div class="ww"><p class="k">Nuestra filosofía</p><p><i>Un</i> <i>lugar</i> <i>para</i> <i>salir</i> <i>de</i> <i>la</i> <i>rutina,</i> <i>compartir</i> <i>en</i> <i>familia</i> <i>y</i> <i>vivir</i> <i>una</i> <i>experiencia</i> <i>que</i> <i>va</i> <i>mucho</i> <i>más</i> <i>allá</i> <i>de</i> <i>una</i> <i>fotografía.</i></p></div></section>
+
+<section id="historia"><div class="ww hist">
+  <div class="r"><p class="k">Nuestra historia</p><h2>Cómo nació la casa</h2><p class="g">Aquí va la historia contada por Lina: qué la trajo a Sáchica, cómo encontró la casa y por qué quiso abrirla a otras familias. Dos párrafos cortos.</p></div>
+  <div class="p r" style="--d:.12s"><img src="img/corredor.jpg" alt="Corredor colonial con vigas de madera y piso de barro" loading="lazy"></div>
+</div></section>
+
+<section id="espacios"><div class="ww">
+  <div class="hd r"><h2>Los espacios</h2></div>
+  <div class="esp">
+    <button class="r" aria-label="Ampliar: Jardín y exteriores"><div class="p"><img src="img/jardin.jpg" style="object-position:50% 88%" alt="Entrada al jardín cubierta de enredaderas" loading="lazy"></div><span>Jardín y exteriores</span></button>
+    <button class="r" aria-label="Ampliar: Sala principal"><div class="p"><img src="img/sala.jpg" style="object-position:50% 62%" alt="Sala con vigas de madera y luz de ventana" loading="lazy"></div><span>Sala principal</span></button>
+    <button class="r" aria-label="Ampliar: Espacio de maternidad"><div class="p"><img src="img/maternidad.jpg" style="object-position:50% 72%" alt="Silla de madera junto a una cortina blanca" loading="lazy"></div><span>Espacio de maternidad</span></button>
+    <button class="r" aria-label="Ampliar: Habitación newborn"><div class="p"><img src="img/newborn.jpg" style="object-position:50% 35%" alt="Recién nacido dormido en una cuna de mimbre" loading="lazy"></div><span>Habitación newborn</span></button>
+    <button class="r" aria-label="Ampliar: Patio y luz natural"><div class="p"><img src="img/bienvenida.jpg" style="object-position:50% 62%" alt="Patio con fuente y muros blancos en Villa de Leyva" loading="lazy"></div><span>Patio y luz natural</span></button>
+  </div>
+</div></section>
+
+<section class="rec"><div class="ww">
+  <h2 class="r">Así te recibimos</h2>
+  <ul>
+    <li class="r" style="--d:0.00s"><div class="p"><img src="img/puerta.jpg" alt="Puerta de madera en un arco blanco" loading="lazy"></div><h3>Privacidad</h3><p>La casa es solo para ustedes durante la visita.</p></li>
+    <li class="r" style="--d:0.12s"><div class="p"><img src="img/aromas.jpg" alt="Velas encendidas y flores secas" loading="lazy"></div><h3>Aromas</h3><p>Velas y flores secas desde la entrada.</p></li>
+    <li class="r" style="--d:0.24s"><div class="p"><img src="img/musica.jpg" alt="Tocadiscos con un vinilo" loading="lazy"></div><h3>Música</h3><p>La que le gusta a tu familia, en tocadiscos.</p></li>
+    <li class="r" style="--d:0.36s"><div class="p"><img src="img/cafe.jpg" alt="Mano sirviendo café" loading="lazy"></div><h3>Atención personal</h3><p>Café servido y alguien pendiente de cada detalle.</p></li>
+  </ul>
+</div></section>
+
+<section id="fundadora"><div class="ww fund">
+  <figure class="copia r"><div class="p"><img src="img/lina.jpg" alt="Mujer con una cámara frente al rostro, entre plantas" loading="lazy"></div><figcaption>Foto provisional. Aquí va el retrato de Lina.</figcaption></figure>
+  <div class="r" style="--d:.12s"><p class="k">La fundadora</p><h2>Lina Cuadrado</h2><p>Fundadora · Fotógrafa · Empresaria · Directora creativa</p><p class="g">Aquí Lina se presenta en primera persona: cómo empezó a fotografiar familias, qué busca en cada retrato y qué se llevan quienes la visitan.</p><p class="fi">Firma de Lina</p><a class="l" href="#" data-x>Formación con Lina</a></div>
+</div></section>
+
+<section id="equipo"><div class="ww">
+  <div class="hd r"><h2>El equipo</h2></div>
+  <ul class="eq">
+    <li class="r" style="--d:0.00s"><div class="p"><img src="img/eq1.jpg" alt="Manos con una cámara análoga" loading="lazy"></div><h3>Nombre</h3><p class="k">Rol</p></li>
+    <li class="r" style="--d:0.12s"><div class="p"><img src="img/eq2.jpg" alt="Camisa de lino en un gancho" loading="lazy"></div><h3>Nombre</h3><p class="k">Rol</p></li>
+    <li class="r" style="--d:0.24s"><div class="p"><img src="img/eq3.jpg" alt="Álbum de fotos familiar" loading="lazy"></div><h3>Nombre</h3><p class="k">Rol</p></li>
+    <li class="r" style="--d:0.36s"><div class="p"><img src="img/eq4.jpg" alt="Tazas de cerámica sobre madera" loading="lazy"></div><h3>Nombre</h3><p class="k">Rol</p></li>
+  </ul>
+</div></section>
+
+<section id="ubicacion"><div class="ww ubi">
+  <div class="map r"><svg viewBox="0 0 465 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema de ubicación: Sáchica, entre Villa de Leyva, Ráquira, Chiquinquirá y Tunja">
+    <g><path pathLength="1" d="M250 300C268 280 266 246 276 214"/><path pathLength="1" d="M250 300C300 306 340 366 400 392"/><path pathLength="1" d="M250 300C200 270 130 268 66 238"/><path pathLength="1" d="M250 300C220 330 200 350 168 398"/></g>
+    <g fill="#A69A85"><circle cx="276" cy="214" r="4"/><circle cx="400" cy="392" r="4"/><circle cx="66" cy="238" r="4"/><circle cx="168" cy="398" r="4"/></g>
+    <text x="276" y="196" text-anchor="middle">Villa de Leyva</text><text x="400" y="420" text-anchor="middle">Tunja</text><text x="40" y="220">Chiquinquirá</text><text x="168" y="426" text-anchor="middle">Ráquira</text>
+    <g class="me"><circle cx="250" cy="300" r="8" fill="#656B4F"/><circle cx="250" cy="300" r="17" fill="none" stroke="#656B4F"/><text x="282" y="304">Sáchica</text></g>
+  </svg></div>
+  <div class="r"><p class="k">Ubicación</p><h2>Sáchica, Boyacá</h2><p class="g">A pocos minutos de Villa de Leyva.</p>
+    <dl><div><dt>Desde Villa de Leyva</dt><dd>15 minutos</dd></div><div><dt>Desde Tunja</dt><dd>Por confirmar</dd></div><div><dt>Desde Bogotá</dt><dd>3 horas</dd></div></dl>
+    <a class="l" href="#" data-x>Recomendaciones de viaje</a></div>
+</div></section>
+
+<section class="full fin"><img src="img/cierre.jpg" alt="Niña con vestido blanco en un campo al atardecer" loading="lazy"><div class="sh"></div><div class="ww tx"><h2>Ven a vivirlo.</h2><div class="bs"><a class="b f" href="#visita">Reservar una experiencia</a><a class="b" href="#visita">Planifica tu visita</a></div></div></section>
+</main>
+
+<dialog id="gd" aria-label="Los espacios de la casa"><div class="gal" id="gl"></div>
+<button id="gx" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button><button id="ga" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="gs" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></dialog>
+
 <footer><div class="w">
   <div class="fg">
     <div>
@@ -452,7 +588,7 @@ output{display:block;min-height:24px;font-size:13px}
       <details><summary>Experiences</summary><ul><li>Maternidad</li><li>Recién nacidos</li><li>Primer año</li><li>Seguimiento</li><li>Infancia</li><li>Familia</li><li>Regalar una experiencia</li></ul></details>
       <details><summary>Atelier</summary><ul><li>Guías digitales</li><li>Mentorías</li><li>Asesorías creativas</li><li>Cursos</li><li>Workshops</li></ul></details>
       <details><summary>Maison</summary><ul><li>Books &amp; Albums</li><li>Wall Collection</li><li>Home Fragrances</li><li>Memory Objects</li><li>The Art of Giving</li></ul></details>
-      <details><summary>La Casa</summary><ul><li>Filosofía</li><li>Espacios</li><li>Fundadora</li><li>Equipo</li><li>Journal</li></ul></details>
+      <details><summary>La Casa</summary><ul><li><a href="#filosofia">Filosofía</a></li><li><a href="#espacios">Espacios</a></li><li><a href="#fundadora">Fundadora</a></li><li><a href="#equipo">Equipo</a></li><li>Journal</li></ul></details>
       <details><summary>Concierge</summary><ul><li>Preguntas frecuentes</li><li>Asesoría</li><li>Planifica tu visita</li><li>Políticas y condiciones</li><li>Privacidad y datos</li></ul></details>
     </div>
   </div>
@@ -483,10 +619,34 @@ v.onplay=v.onpause=ic;pp.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();i
 if('IntersectionObserver'in window&&!quiet){document.documentElement.classList.add('js');
  const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 200px -8% 200px'});$$('.r').forEach(e=>io.observe(e))}
 
+/* páginas: cada una vive en su propio #nombre */
+const pgs=$$('main');history.scrollRestoration='manual';
+const ir=()=>{const id=location.hash.slice(1),d=id&&document.getElementById(id),pg=d&&d.closest('main')||pgs[0],was=pgs.find(m=>!m.hidden);
+ pgs.forEach(m=>m.hidden=m!==pg);document.title=pg.id==='la-casa'?'La Casa · Lina Cuadrado':'Lina Cuadrado · Casa Creativa';
+ $$('nav a:not(.b)').forEach(a=>a.getAttribute('href')==='#'+pg.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(was!==pg||id){const y=!d||d===pg?0:d.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(d).scrollMarginTop)||0)-96;scrollTo({top:Math.max(0,y),behavior:was===pg&&!quiet?'smooth':'instant'})}
+ dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))};
+addEventListener('hashchange',ir);
+/* volver a pulsar la página en la que ya estás la lleva arriba */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash&&a.hash===location.hash){e.preventDefault();ir()}});
+
+/* filosofía: las palabras se encienden al bajar */
+const fi=$$('.filo i');const enc=()=>{if(!fi[0].offsetParent)return;const r=fi[0].parentElement.getBoundingClientRect(),p=(innerHeight*.86-r.top)/(innerHeight*.42+r.height*.5);fi.forEach((w,i)=>w.classList.toggle('on',i<p*fi.length))};addEventListener('scroll',enc,{passive:true});
+
+/* galería de espacios */
+const gd=$('#gd'),gl=$('#gl'),eb=$$('.esp button');let gi=0;
+gl.innerHTML=eb.map(b=>{const i=b.querySelector('img');return `<figure><img loading="lazy" src="${i.getAttribute('src')}" alt="${i.alt}"><figcaption>${b.lastElementChild.textContent}</figcaption></figure>`}).join('');
+const pon=(i,b)=>{gi=(i+eb.length)%eb.length;gl.scrollTo({left:gi*gl.clientWidth,behavior:b&&!quiet?'smooth':'instant'})};
+gl.addEventListener('scroll',()=>{gi=Math.round(gl.scrollLeft/gl.clientWidth)},{passive:true});
+eb.forEach((b,i)=>b.onclick=()=>{gd.showModal();document.body.style.overflow='hidden';pon(i)});
+gd.onclose=()=>{document.body.style.overflow='';eb[gi].focus({preventScroll:true})};
+$('#gx').onclick=()=>gd.close();$('#ga').onclick=()=>pon(gi-1,1);$('#gs').onclick=()=>pon(gi+1,1);
+gd.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();pon(gi+k,1)}};
+
 /* mesa de copias */
 const es=$('.est');
 if(!quiet){es.classList.add('live');
- const big=$('.full'),ld=$('.lead'),sh=$('.full .sh'),tx=$('.full .tx'),cp=$$('.cp').map(e=>({e,x:parseFloat(e.style.getPropertyValue('--x'))/100-.5,y:parseFloat(e.style.getPropertyValue('--y'))/100-.5,r:+e.dataset.r,v:+e.dataset.v}));
+ const big=$('.est .full'),ld=$('.lead'),sh=$('.est .sh'),tx=$('.est .tx'),cp=$$('.cp').map(e=>({e,x:parseFloat(e.style.getPropertyValue('--x'))/100-.5,y:parseFloat(e.style.getPropertyValue('--y'))/100-.5,r:+e.dataset.r,v:+e.dataset.v}));
  const cl=x=>Math.min(1,Math.max(0,x)),sm=x=>x*x*(3-2*x),seg=(p,a,b)=>sm(cl((p-a)/(b-a)));let q=0;
  const run=()=>{q=0;const r=es.getBoundingClientRect(),H=innerHeight,W=innerWidth;if(r.top>H||r.bottom<0)return;
   const inn=cl(1-r.top/H),p=cl(-r.top/(r.height-H)),ph=W<=1000;
@@ -559,6 +719,7 @@ const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({n,A,m:$('#mail').value}));
 const boot=d=>{if(d&&Array.isArray(d.A)&&d.n<=3){n=d.n|0;A=d.A;$('#mail').value=d.m||''}draw()};
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+ir();
 })();
 </script>
 </body>
