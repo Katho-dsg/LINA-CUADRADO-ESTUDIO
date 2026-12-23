@@ -32,7 +32,7 @@ h3{font-size:27px;line-height:1.15;letter-spacing:-.005em}
 .b:active{transform:scale(.98)}
 .b.f{background:var(--carbon);color:var(--marfil)}
 .l{display:inline-block;padding:10px 0 3px;font-size:14px;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--ease)}
-@media(hover:hover){.b:hover{background:var(--carbon);color:var(--marfil)}.b.f:hover{background:var(--oliva);border-color:var(--oliva)}.l:hover,.card:hover .l{background-size:0 1px}nav a:not(.b):hover,.ut a:hover,footer li:hover{color:var(--oliva)}.card:hover .p>*,.sub:hover .p>*{transform:scale(1.035)}}
+@media(hover:hover){.b:hover{background:var(--carbon);color:var(--marfil)}.b.f:hover{background:var(--oliva);border-color:var(--oliva)}.l:hover,.card:hover .l{background-size:0 1px}nav a:not(.b):hover,.ut a:hover,footer li:hover{color:var(--oliva)}.card:hover .p>*{transform:scale(1.035)}}
 .bs{display:flex;flex-wrap:wrap;gap:12px}
 .p{overflow:hidden;background:var(--lino)}
 .p>*{transition:transform 1.8s var(--ease)}
@@ -42,7 +42,7 @@ h3{font-size:27px;line-height:1.15;letter-spacing:-.005em}
 .js .r .p>*,.js .p.r>*{transform:scale(1.09)}
 .js .r.on{opacity:1}
 .js .r.on .p>*,.js .p.r.on>*{transform:none}
-@media(hover:hover){.js .card.r.on:hover .p>*,.js .sub.r.on:hover .p>*{transform:scale(1.035)}}
+@media(hover:hover){.js .card.r.on:hover .p>*{transform:scale(1.035)}}
 
 /* encabezado */
 header{position:sticky;top:0;z-index:30;background:var(--marfil);padding-top:env(safe-area-inset-top);border-bottom:1px solid transparent;transition:border-color .3s ease}
@@ -190,10 +190,23 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 }}
 @keyframes abre{from{clip-path:inset(9% 13%)}to{clip-path:inset(0)}}
 @keyframes entra{from{transform:scale(1.14)}to{transform:none}}
-.his{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
-.sub .p{aspect-ratio:3/2}
-.sub .k{margin:16px 0 6px}
-.sub blockquote{font:500 25px/1.25 var(--serif)}
+.his{display:grid;grid-template-columns:1fr 1fr}
+.sub{position:relative;height:min(100svh,1100px);overflow:hidden;display:grid;place-items:center;color:var(--marfil);background:var(--carbon);text-align:center}
+.sub>img{position:absolute;inset:0;transition:transform 1.8s var(--ease)}
+.sub::after{content:"";position:absolute;inset:0;background:#1E1C18;opacity:.38;transition:opacity .6s ease}
+.sub>div{position:relative;z-index:1;padding:0 32px;max-width:560px;display:grid;justify-items:center;transition:transform .8s var(--ease)}
+.sub h3{font:600 15px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;padding-bottom:7px;border-bottom:1px solid currentColor}
+.sub blockquote{font:600 clamp(26px,2.3vw,42px)/1.14 var(--serif);letter-spacing:-.01em;margin-top:26px;text-wrap:balance}
+.sub blockquote+p{margin-top:14px;font-size:15px}
+@media(hover:hover){
+ .sub>div{transform:translateY(var(--baja,72px))}
+ .sub blockquote,.sub blockquote+p{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .8s var(--ease)}
+ .sub:is(:hover,:focus-visible)>img{transform:scale(1.045)}
+ .sub:is(:hover,:focus-visible)::after{opacity:.62}
+ .sub:is(:hover,:focus-visible)>div,.sub:is(:hover,:focus-visible) :is(blockquote,blockquote+p){transform:none;opacity:1}
+}
+@media(hover:none){.sub{place-items:end center}.sub>div{padding-bottom:44px}.sub::after{opacity:1;background:linear-gradient(rgba(30,28,24,.08) 40%,rgba(30,28,24,.86))}}
+.sub:focus-visible{outline:2px solid var(--marfil);outline-offset:-8px}
 
 /* concierge */
 .con{display:grid;grid-template-columns:1fr 1fr;gap:clamp(60px,9vw,180px);align-items:start}
@@ -556,7 +569,6 @@ output{display:block;min-height:24px;font-size:13px}
  .hd{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:34px}
  .six{grid-template-columns:1fr 1fr;gap:40px 14px}
  .card h3{font-size:23px;margin-top:14px}
- .his{gap:32px 14px}
  .gran{height:min(82svh,760px)}.gran>div{padding-bottom:36px}.gran>img{object-position:46% 50%}
  .ph.print{inset:16px 28%;padding:9px 9px 0}.ph.print figcaption{height:42px;font-size:20px;line-height:40px}
  .con{gap:72px}
@@ -610,7 +622,7 @@ output{display:block;min-height:24px;font-size:13px}
  .cs ul{padding-bottom:14px}
 }
 @media(max-width:520px){
- .his{grid-template-columns:1fr}
+ .his{grid-template-columns:1fr}.sub{height:78svh}
  .vis .bs .b,.con .bs .b,.full .bs .b{flex:1 1 100%}
  dl{gap:20px 36px}
 }
@@ -708,11 +720,11 @@ output{display:block;min-height:24px;font-size:13px}
   <div class="hd r"><h2>Historias de quienes nos visitan</h2><a class="l" href="#" data-x>Ver más historias</a></div>
 </div>
   <div class="gran"><img src="img/historia.jpg" alt="Papá y mamá abrazando a su hijo pequeño" loading="lazy"><div class="ww"><blockquote>Aquí va la frase más bonita de la familia, en una o dos líneas.</blockquote><p>Video testimonio, por grabar</p></div></div>
-  <div class="ww"><div class="his">
-    <article class="sub r" style="--d:.12s"><div class="p"><img src="img/medellin.jpg" style="object-position:50% 62%" alt="Pareja caminando con su bebé por el campo" loading="lazy"></div><p class="k">Familia · Viajaron desde Medellín</p><blockquote>Aquí va el testimonio real de la familia, en dos o tres líneas.</blockquote></article>
-    <article class="sub r" style="--d:.24s"><div class="p"><img src="img/bogota.jpg" style="object-position:50% 48%" alt="Pareja esperando a su bebé en un campo soleado" loading="lazy"></div><p class="k">Familia · Viajaron desde Bogotá</p><blockquote>Aquí va el testimonio real de la familia, en dos o tres líneas.</blockquote></article>
+  <div class="his">
+    <article class="sub" tabindex="0"><img src="img/medellin.jpg" style="object-position:50% 66%" alt="Pareja caminando con su bebé por el campo" loading="lazy"><div><h3>Viajaron desde Medellín</h3><blockquote>Aquí va el testimonio real de la familia, en dos o tres líneas.</blockquote><p>Nombre de la familia</p></div></article>
+    <article class="sub" tabindex="0"><img src="img/bogota.jpg" style="object-position:50% 50%" alt="Pareja esperando a su bebé en un campo soleado" loading="lazy"><div><h3>Viajaron desde Bogotá</h3><blockquote>Aquí va el testimonio real de la familia, en dos o tres líneas.</blockquote><p>Nombre de la familia</p></div></article>
   </div>
-</div></section>
+</section>
 
 <section id="concierge"><div class="ww con">
   <div class="r">
