@@ -247,7 +247,7 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 .hist h2{margin:14px 0 26px;font-size:clamp(44px,5vw,96px);line-height:.94}
 .hist .g{max-width:460px;font-size:17px}
 .hist .p{aspect-ratio:4/5}
-.esp{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;height:clamp(600px,100svh - 113px,960px)}
+.esp{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;height:clamp(520px,100svh - 230px,780px)}
 .esp button{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--carbon);color:var(--marfil);text-align:center}
 .esp button:first-child{grid-row:span 2}
 .esp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
@@ -265,11 +265,18 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 }
 /* La Casa: secciones más bajas */
 #la-casa{--aire:clamp(64px,5.2vw,100px)}
-#la-casa .hist{grid-template-columns:1fr 1fr;gap:0;align-items:stretch;height:clamp(520px,100svh - 113px,780px)}
+#la-casa .hist{grid-template-columns:1fr 1fr;gap:0;align-items:stretch;height:clamp(440px,100svh - 260px,640px)}
 #la-casa .hist>div:first-child{align-self:center;padding:32px clamp(32px,5vw,96px) 32px max(var(--g),(100vw - 1640px)/2)}
 #la-casa .hist .g{font-size:clamp(17px,1.05vw,20px);max-width:500px}
 #la-casa .hist .p{aspect-ratio:auto;height:100%}
 #la-casa .hd{margin-bottom:32px}
+#la-casa .port{height:clamp(480px,100svh - 250px,740px);min-height:0}#la-casa .port h1{font-size:clamp(76px,9.4vw,180px)}
+#la-casa .fin{height:clamp(420px,60svh,600px);min-height:0;align-items:center}
+#la-casa .fin>img{object-position:50% 50%}
+#la-casa .fin .sh{background:linear-gradient(90deg,rgba(30,28,24,0) 45%,rgba(30,28,24,.72))}
+#la-casa .fin .tx{padding-bottom:0;text-align:left;padding-left:69%}
+#la-casa .fin h2{font-size:clamp(46px,4.5vw,84px);white-space:nowrap}#la-casa .fin .bs{justify-content:flex-start}
+#espacios .hd p{max-width:520px;font-size:clamp(16px,1vw,19px);line-height:1.55;text-wrap:pretty}
 #la-casa .rec{margin-top:0;padding-block:var(--aire);background:var(--lino);color:var(--carbon)}
 #la-casa .rec ul{margin-top:36px}#la-casa .rec .p{aspect-ratio:5/4;background:var(--piedra)}
 #la-casa .rec h3{font-size:26px;margin:16px 0 4px}#la-casa .rec li>p{opacity:1;color:#4A453D}
@@ -595,10 +602,15 @@ output{display:block;min-height:24px;font-size:13px}
  .esp{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
  .esp button{height:58vw}.esp button:first-child{grid-column:1/-1;grid-row:auto;height:92vw}
  .esp button>div{padding:0 10px 18px}.esp span{font-size:12px;letter-spacing:.07em;line-height:1.35}.esp button:not(:first-child) b{display:none}
+ .esp b{position:static;opacity:1;transform:none;padding:0}.esp button:is(:hover,:focus-visible) span{transform:none}
  #la-casa .hist{grid-template-columns:1fr;height:auto}#la-casa .hist>div:first-child{padding:0 var(--g) 36px}#la-casa .hist .p{height:96vw}
  #la-casa .hd{margin-bottom:24px}#la-casa .rec ul{gap:26px 12px;margin-top:26px}#la-casa .rec h3{font-size:22px}
  #la-casa .fund{grid-template-columns:1fr;gap:36px}#la-casa .copia{max-width:290px;margin-inline:auto}
  #la-casa .eq{gap:22px 12px}
+ #la-casa .port{height:calc(78svh - 67px)}#la-casa .port h1{font-size:23vw}
+ #la-casa .fin{height:66svh;align-items:end}#la-casa .fin>img{object-position:44% 60%}
+ #la-casa .fin .sh{background:linear-gradient(rgba(30,28,24,0) 35%,rgba(30,28,24,.82))}
+ #la-casa .fin .tx{padding:0 var(--g) 32px;text-align:center}#la-casa .fin h2{font-size:52px}
  .rec ul{display:grid;grid-template-columns:1fr 1fr;gap:34px 12px;margin-top:40px}.rec h3{font-size:24px;margin-top:14px}
  .copia{padding:12px 12px 0}
  .eq{grid-template-columns:1fr 1fr;gap:30px 12px}.eq h3{font-size:24px}
@@ -788,12 +800,12 @@ output{display:block;min-height:24px;font-size:13px}
   <div class="p r" style="--d:.12s"><img src="img/corredor.jpg" alt="Corredor colonial con vigas de madera y piso de barro" loading="lazy"></div>
 </div></section>
 
-<section id="espacios"><div class="ww"><div class="hd r"><h2>Los espacios</h2></div></div>
+<section id="espacios"><div class="ww"><div class="hd r"><h2>Los espacios</h2><p class="g">Cada rincón está pensado para tu foto: luz natural, jardín y ambientes listos para cada etapa de tu familia.</p></div></div>
   <div class="esp" data-gal>
     <button aria-label="Ampliar: Jardín y exteriores"><img src="img/jardin.jpg" style="object-position:50% 88%" alt="Entrada al jardín cubierta de enredaderas" loading="lazy"><div><span>Jardín y exteriores</span><b>Aire libre para correr, jugar y abrazarse.</b></div></button>
     <button aria-label="Ampliar: Sala principal"><img src="img/sala.jpg" style="object-position:50% 62%" alt="Sala con vigas de madera y luz de ventana" loading="lazy"><div><span>Sala principal</span><b>Donde empieza la visita, sin afán.</b></div></button>
     <button aria-label="Ampliar: Espacio de maternidad"><img src="img/ventanal.jpg" style="object-position:50% 78%" alt="Silla de madera junto a una cortina blanca" loading="lazy"><div><span>Espacio de maternidad</span><b>Luz suave para esperar juntos.</b></div></button>
-    <button aria-label="Ampliar: Habitación newborn"><img src="img/newborn.jpg" style="object-position:50% 24%" alt="Recién nacido dormido en una cuna de mimbre" loading="lazy"><div><span>Habitación newborn</span><b>Calma y silencio para los primeros días.</b></div></button>
+    <button aria-label="Ampliar: Habitación newborn"><img src="img/rn2.jpg" style="object-position:50% 50%" alt="Recién nacido dormido, de cerca" loading="lazy"><div><span>Habitación newborn</span><b>Calma y silencio para los primeros días.</b></div></button>
     <button aria-label="Ampliar: Patio y luz natural"><img src="img/bienvenida.jpg" style="object-position:50% 66%" alt="Patio con fuente y muros blancos en Villa de Leyva" loading="lazy"><div><span>Patio y luz natural</span><b>La luz del día hace el resto.</b></div></button>
   </div>
 </section>
@@ -830,7 +842,7 @@ output{display:block;min-height:24px;font-size:13px}
     <a class="l" href="#" data-x>Recomendaciones de viaje</a></div>
 </div></section>
 
-<section class="full fin"><img src="img/cierre.jpg" alt="Niña con vestido blanco en un campo al atardecer" loading="lazy"><div class="sh"></div><div class="ww tx"><h2>Ven a vivirlo.</h2><div class="bs"><a class="b f" href="#reserva">Reservar una experiencia</a><a class="b" href="#visita">Planifica tu visita</a></div></div></section>
+<section class="full fin"><img src="img/htiempo.jpg" alt="Familia de espaldas, abrazada en el campo" loading="lazy"><div class="sh"></div><div class="ww tx"><h2>Ven a vivirlo.</h2><div class="bs"><a class="b f" href="#reserva">Reservar una experiencia</a><a class="b" href="#visita">Planifica tu visita</a></div></div></section>
 </main>
 
 <main id="experiencias-fotograficas" hidden>
