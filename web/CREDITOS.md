@@ -29,3 +29,17 @@ Ficha de cada foto: https://www.pexels.com/photo/<id>/
 | lina (provisional) | 3179921 | cierre | 2253896 |
 | eq1 | 17705750 | eq2 | 22441297 |
 | eq3 | 8848784 | eq4 | 28509629 |
+| mat2 | 5853193 | rn2 | 19314791 |
+| cre2 | 7973604 | ave2 | 40226453 |
+| ave3 | 9001944 | fam2 | 5163536 |
+| bautizo | 41111139 | comunion | 40658491 |
+| temporada | 6305597 | regalo | 13663973 |
+| clase | 7015065 | pantalla | 7014921 |
+| impresas | 7014400 | mesa | 16313647 |
+| copias | 7128973 | marco | 5725904 |
+| difusor | 7795822 | ambar | 7795762 |
+| recuerdos | 13616447 | caja | 3234896 |
+| empaque | 4865722 | envolver | 4568726 |
+| cuadernos | 18434781 | paquete | 19363685 |
+| hespera | 2917339 | hprimeros | 3398675 |
+| hcrecer | 5444909 | htiempo | 33769501 |

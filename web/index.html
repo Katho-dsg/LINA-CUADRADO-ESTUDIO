@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lina Cuadrado · Casa Creativa</title>
-<meta name="claude:search" content="Prototipo de la página de inicio de una casa creativa de fotografía familiar en Sáchica, Boyacá. Video de portada, test para elegir experiencia, galería de experiencias, preguntas frecuentes y mapa. Estilo sobrio, fotográfico y con mucho aire.">
+<meta name="claude:search" content="Prototipo del sitio web de una casa creativa de fotografía familiar en Sáchica, Boyacá. Portada con test, La Casa, Experiencias fotográficas con una página para cada una, Atelier con formaciones y Maison con productos y visor para crear un cuadro. Estilo sobrio, fotográfico y con mucho aire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Bodoni+Moda:opsz,wght@6..96,400&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
@@ -220,6 +220,7 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 dl{display:flex;gap:44px;flex-wrap:wrap}
 dt{font-weight:500}dd{color:var(--gris)}
 .map{align-self:stretch;min-height:600px;background:#E6DFD1}
+.map{position:relative}.map .b{position:absolute;z-index:3;left:24px;bottom:24px}.map iframe{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s ease}.map iframe.ok{opacity:1}
 .map svg{display:block;width:100%;height:100%}
 .map path{fill:none;stroke:var(--piedra);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:0}
 .js .map.r path{stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) .3s}
@@ -276,6 +277,108 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 .fin .tx{display:block;text-align:center;padding-bottom:84px}
 .fin h2{font-size:clamp(60px,8.6vw,164px);line-height:.88;letter-spacing:-.03em}
 .fin .bs{justify-content:center}
+/* ===== Experiencias, Atelier, Maison ===== */
+.cabz{text-align:center;padding-top:clamp(64px,7vw,120px)}
+.cabz h1{font-size:clamp(50px,7.6vw,148px);line-height:.88;letter-spacing:-.03em;margin:14px 0 22px}
+.cabz .b{margin-top:30px}
+#experiencias-fotograficas .six{margin-top:clamp(56px,6vw,96px)}
+.card .g{font-size:15px;margin-bottom:2px}
+.cel{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cel .card .p{aspect-ratio:1/1.05}.cel .card h3{font-size:27px}
+.planes{display:grid;grid-template-columns:1fr 1fr;color:var(--marfil);margin-top:var(--aire);padding:0}
+.planes>div{position:relative;min-height:min(74svh,760px);display:flex;flex-direction:column;justify-content:flex-end;padding:48px max(var(--g),4vw);overflow:hidden;background:var(--carbon)}
+.planes img{position:absolute;inset:0;transition:transform 1.8s var(--ease)}
+.planes>div::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,28,24,.1) 25%,rgba(30,28,24,.82))}
+.planes h3,.planes p{position:relative;z-index:1}
+.planes h3{font-size:clamp(40px,4.4vw,84px);line-height:.94;letter-spacing:-.02em;margin-bottom:14px}
+.planes p{max-width:420px;font-size:17px}
+@media(hover:hover){.planes>div:hover img{transform:scale(1.04)}}
+.dos{display:grid;grid-template-columns:1fr minmax(0,720px);gap:clamp(48px,7vw,140px);align-items:center}
+.dos.inv{grid-template-columns:minmax(0,820px) 1fr}
+.dos h2{margin:14px 0 22px;font-size:clamp(44px,5vw,96px);line-height:.94}
+.dos .g{max-width:460px;font-size:17px}
+.dos .bs{margin-top:32px}
+.dos>.p{aspect-ratio:4/5}.dos.bajo>.p{aspect-ratio:1/1}
+/* experiencia por dentro */
+.port .bs{margin-top:30px}
+.port .b{border-color:var(--marfil)}.port .b.f{background:var(--marfil);color:var(--carbon)}
+@media(hover:hover){.port .b:hover{background:var(--marfil);color:var(--carbon)}.port .b.f:hover{background:var(--lino);border-color:var(--lino)}}
+.port .k{color:inherit;margin-bottom:12px;font-size:15px}
+#exp .port h1{font-size:clamp(60px,10vw,190px)}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(48px,8vw,160px);align-items:start}
+.intro h2{font-size:clamp(40px,4.6vw,88px);line-height:.96;margin-bottom:26px;max-width:11em}
+.intro .g{max-width:560px;font-size:17px}
+.intro dl{display:block}.intro dl div{padding:18px 0;border-top:1px solid var(--linea)}
+.intro dt{font-weight:400;font-size:14px;color:var(--gris)}.intro dd{font:600 27px/1.2 var(--serif);color:var(--carbon)}
+.gale{display:grid;grid-template-columns:1.18fr .95fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:min(56vw,1000px);margin-top:clamp(56px,6vw,100px)}
+.gale button{overflow:hidden;background:var(--lino)}
+.gale button:first-child{grid-row:span 2}.gale button:nth-child(3){grid-column:3;grid-row:1/span 2}
+.gale img{transition:transform 1.8s var(--ease)}
+@media(hover:hover){.gale button:hover img{transform:scale(1.04)}}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border:1px solid var(--linea)}
+.mods>div{display:flex;flex-direction:column;padding:38px 34px 34px}
+.mods>div+div{border-left:1px solid var(--linea)}
+.mods .leg{background:#26241F;color:var(--marfil);--gris:#CFC7B8;--linea:rgba(245,242,234,.2)}
+.mods h3{font-size:46px;line-height:1;margin:8px 0 14px}
+.mods .d{min-height:5.1em;font-size:16px}
+.mods .pr{font:600 34px/1 var(--serif);margin:22px 0 24px}
+.mods ul{list-style:none;margin-bottom:30px}
+.mods li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--linea);font-size:15px}
+.mods .b{margin-top:auto}.mods .leg .b{background:var(--marfil);color:var(--carbon);border-color:var(--marfil)}
+.nota{text-align:center;margin-top:26px;font-size:14px}
+.cuat{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cuat .p{aspect-ratio:1/1.05}.cuat .k{margin-top:18px}.cuat h3{margin:4px 0 8px}
+.cuat .g{font-size:15px;line-height:1.6;max-width:320px}
+.voz{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 48px}
+.voz article{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start}
+.voz .p{aspect-ratio:4/5}
+.voz blockquote{font:600 23px/1.2 var(--serif);margin-top:6px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px}
+.tres .p{aspect-ratio:1/1.08}
+.preg{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(40px,7vw,140px)}
+.preg .q:first-child{border-top:1px solid var(--linea)}
+.fin .tx>p{margin:20px auto 0}
+/* Atelier */
+.at1{display:grid;grid-template-columns:1fr 1fr;padding:0;min-height:min(calc(100svh - 141px),1000px)}
+.at1>div:first-child{align-self:center;padding:60px clamp(32px,5vw,96px) 60px max(var(--g),(100vw - 1640px)/2)}
+.at1 h1{font-size:clamp(48px,6.3vw,122px);line-height:.9;letter-spacing:-.03em;margin:16px 0 28px}
+.at1 .g{font-size:17px;max-width:470px;margin-bottom:34px}
+.at1>.p{position:relative}.at1>.p img{position:absolute;inset:0}
+.quien{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;text-align:center}
+.quien svg{width:64px;height:64px;fill:none;stroke:var(--oliva);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 18px;display:block}
+.quien h3{margin-bottom:6px}.quien .g{max-width:250px;margin-inline:auto;font-size:15px}
+.cinco{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.cinco .card .p{aspect-ratio:3/4}.cinco .card h3{font-size:26px}
+.fil{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.tapas{display:grid;grid-template-columns:repeat(4,1fr);gap:44px 24px}
+.tapa{position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;padding:26px 24px;background:var(--c);color:var(--t);overflow:hidden;box-shadow:inset 13px 0 14px -11px rgba(0,0,0,.35)}
+.tapa b{font:600 clamp(28px,2.6vw,46px)/.95 var(--serif);letter-spacing:-.015em}
+.tapa .p{width:62%;aspect-ratio:1;align-self:flex-end}
+.tapas article[hidden]{display:none}
+.tapas .k{margin-top:16px}.tapas h3{margin:2px 0 4px}
+.est1{display:inline-block;padding:3px 10px;font-size:13px;background:var(--carbon);color:var(--marfil)}
+.est1.no{background:var(--lino);color:var(--carbon)}
+/* Maison */
+#maison .port h1{font-size:clamp(54px,8vw,154px);max-width:9.5em}
+.prod{display:grid;grid-template-columns:repeat(4,1fr);gap:44px 24px}
+.prod .p{aspect-ratio:2/3;aspect-ratio:3/4.1}
+.prod h3{margin:18px 0 2px}.prod .est1{margin-top:10px}
+.cua{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:clamp(48px,6vw,120px);align-items:center}
+.cua h2{margin:14px 0 30px;font-size:clamp(44px,5vw,96px);line-height:.94}
+.cua fieldset{border:0;padding:0;margin:0 0 24px}.cua legend{padding:0;margin-bottom:12px}
+.cua .ch{margin:0}
+.minis{display:flex;gap:10px;flex-wrap:wrap}
+.minis button,.minis label{width:72px;height:72px;position:relative;display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.25;border:1px solid var(--piedra);cursor:pointer}
+.minis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.minis [aria-pressed=true]{outline:2px solid var(--oliva);outline-offset:3px}
+.minis input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.minis label:focus-within{outline:1.5px solid var(--oliva);outline-offset:3px}
+.pared{position:relative;height:min(78svh,820px);background:linear-gradient(100deg,#E9E1D2,#DCD1BD 70%,#D2C5AE);overflow:hidden;display:grid;place-items:center;padding-bottom:13%}
+.pared::after{content:"";position:absolute;inset:auto 0 0;height:13%;background:linear-gradient(#8C7355,#75603F)}
+.marc{position:relative;height:var(--h);aspect-ratio:var(--ar);background:#FBF9F3;padding:calc(var(--h)*.075);border:max(8px,calc(var(--h)*.028)) solid var(--mk);box-shadow:0 2px 3px rgba(48,40,28,.25),14px 26px 44px -10px rgba(48,40,28,.5),inset 0 0 7px rgba(48,40,28,.35);transition:height .8s var(--ease),aspect-ratio .8s var(--ease),border-color .5s ease}
+.res{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--linea)}
+.res b{display:block;font:600 27px/1.2 var(--serif)}
+
 /* galería a pantalla completa */
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#1B1915;color:var(--marfil);overflow:hidden}
 dialog[open]{animation:in .5s ease both}
@@ -366,6 +469,24 @@ output{display:block;min-height:24px;font-size:13px}
  .ubi>.map{order:1}
  .fin{height:calc(100svh - 67px)}.fin .tx{padding-bottom:48px}
  #ga,#gs{top:auto;bottom:12px}.gal figure{padding:64px 12px 30px}.gal figcaption{padding-inline:56px}
+ .cabz h1{font-size:15vw}
+ .cel,.tapas,.prod,.cuat,.quien{grid-template-columns:1fr 1fr;gap:34px 14px}
+ .cel .card h3,.cinco .card h3,.cuat h3,.quien h3,.tapas h3,.prod h3{font-size:23px}
+ .planes{grid-template-columns:1fr}.planes>div{min-height:62svh;padding:32px var(--g)}
+ .dos,.dos.inv,.intro,.preg,.cua{grid-template-columns:1fr;gap:40px}
+ #exp .port h1{font-size:min(19vw,120px)}
+ .gale{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:96vw 58vw 96vw;height:auto;gap:10px}
+ .gale button:first-child{grid-area:1/1/2/3}.gale button:nth-child(3){grid-area:3/1/4/3}.gale button:nth-child(2){grid-area:2/1}.gale button:nth-child(4){grid-area:2/2}
+ .mods{grid-template-columns:1fr}.mods>div{padding:30px 22px}.mods>div+div{border-left:0;border-top:1px solid var(--linea)}.mods .d{min-height:0}
+ .voz{grid-template-columns:1fr}.voz article{grid-template-columns:96px 1fr}
+ .tres{grid-template-columns:1fr 1fr;gap:34px 14px}.tres .card h3{font-size:23px}
+ .at1{grid-template-columns:1fr}.at1>div:first-child{padding:44px var(--g) 48px}.at1>.p{aspect-ratio:4/5}.at1 h1{font-size:13.6vw}
+ .cinco{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
+ .cinco li{flex:0 0 min(62vw,280px);scroll-snap-align:start}
+ .quien svg{width:52px;height:52px}
+ .tapa{padding:16px 14px}.tapa b{font-size:26px}
+ #maison .port h1{font-size:14.5vw}
+ .cua>.pared{order:-1;height:112vw}
  .cs{grid-template-columns:1fr;gap:0}
  .cs details{border-top:1px solid var(--linea)}
  .cs summary{cursor:pointer;margin:0;padding:15px 0;display:flex;justify-content:space-between}
@@ -390,7 +511,7 @@ output{display:block;min-height:24px;font-size:13px}
     <div><a href="#" data-x>Mi universo</a><a href="#" data-x>Carrito (0)</a></div>
   </div>
   <nav id="nav">
-    <a href="#inicio">Inicio</a><a href="#la-casa">La Casa</a><a href="#experiencias">Experiencias</a><a href="#" data-x>Educación</a><a href="#" data-x>Venta de productos</a><a href="#" data-x>Journal</a><a href="#concierge">Concierge</a>
+    <a href="#inicio">Inicio</a><a href="#la-casa">La Casa</a><a href="#experiencias-fotograficas">Experiencias</a><a href="#atelier">Educación</a><a href="#maison">Venta de productos</a><a href="#" data-x>Journal</a><a href="#concierge">Concierge</a>
     <a class="b f" href="#visita">Reservar una experiencia</a>
   </nav>
 </header>
@@ -455,16 +576,16 @@ output{display:block;min-height:24px;font-size:13px}
 <div class="mid r"><a class="b" href="#test">Encuentra tu experiencia</a></div>
 
 <section id="experiencias"><div class="ww">
-  <div class="hd r"><h2>Descubre nuestras experiencias</h2><a class="l" href="#" data-x>Ver todas</a></div>
+  <div class="hd r"><h2>Descubre nuestras experiencias</h2><a class="l" href="#experiencias-fotograficas">Ver todas</a></div>
   <div class="six">
-    <a class="card r" href="#" data-x><div class="p"><img src="img/espera.jpg" alt="Mujer embarazada con vestido blanco en un campo de pasto alto" loading="lazy"><img src="img/espera2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>La espera</h3><p class="k">Maternidad</p><span class="l">Descubrir</span></a>
-    <a class="card r" style="--d:.12s" href="#" data-x><div class="p"><img src="img/primeros.jpg" alt="Madre con su bebé recién nacida dormida en brazos" loading="lazy"><img src="img/primeros2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Los primeros días</h3><p class="k">Recién nacidos</p><span class="l">Descubrir</span></a>
-    <a class="card r" style="--d:.24s" href="#" data-x><div class="p"><img src="img/ano.jpg" style="object-position:72% 50%" alt="Bebé de un año junto a su torta de cumpleaños" loading="lazy"><img src="img/ano2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Su primer año</h3><p class="k">Primer cumpleaños</p><span class="l">Descubrir</span></a>
-    <a class="card r" href="#" data-x><div class="p"><img src="img/crecer.jpg" alt="Madre levantando a su bebé en un sofá" loading="lazy"><img src="img/crecer2.jpg" style="object-position:58% 50%" alt="" loading="lazy"></div><h3>Crecer juntos</h3><p class="k">Seguimiento de bebés</p><span class="l">Descubrir</span></a>
-    <a class="card r" style="--d:.12s" href="#" data-x><div class="p"><img src="img/aventuras.jpg" style="object-position:48% 50%" alt="Niña con vestido blanco en un campo a contraluz" loading="lazy"><img src="img/aventuras2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Pequeñas aventuras</h3><p class="k">Infancia</p><span class="l">Descubrir</span></a>
-    <a class="card r" style="--d:.24s" href="#" data-x><div class="p"><img src="img/tiempo.jpg" style="object-position:50% 70%" alt="Familia caminando abrazada por un campo" loading="lazy"><img src="img/tiempo2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Nuestro tiempo</h3><p class="k">Familia</p><span class="l">Descubrir</span></a>
+    <a class="card r" href="#la-espera"><div class="p"><img src="img/espera.jpg" alt="Mujer embarazada con vestido blanco en un campo de pasto alto" loading="lazy"><img src="img/espera2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>La espera</h3><p class="k">Maternidad</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:.12s" href="#los-primeros-dias"><div class="p"><img src="img/primeros.jpg" alt="Madre con su bebé recién nacida dormida en brazos" loading="lazy"><img src="img/primeros2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Los primeros días</h3><p class="k">Recién nacidos</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:.24s" href="#su-primer-ano"><div class="p"><img src="img/ano.jpg" style="object-position:72% 50%" alt="Bebé de un año junto a su torta de cumpleaños" loading="lazy"><img src="img/ano2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Su primer año</h3><p class="k">Primer cumpleaños</p><span class="l">Descubrir</span></a>
+    <a class="card r" href="#crecer-juntos"><div class="p"><img src="img/crecer.jpg" alt="Madre levantando a su bebé en un sofá" loading="lazy"><img src="img/crecer2.jpg" style="object-position:58% 50%" alt="" loading="lazy"></div><h3>Crecer juntos</h3><p class="k">Seguimiento de bebés</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:.12s" href="#pequenas-aventuras"><div class="p"><img src="img/aventuras.jpg" style="object-position:48% 50%" alt="Niña con vestido blanco en un campo a contraluz" loading="lazy"><img src="img/aventuras2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Pequeñas aventuras</h3><p class="k">Infancia</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:.24s" href="#nuestro-tiempo"><div class="p"><img src="img/tiempo.jpg" style="object-position:50% 70%" alt="Familia caminando abrazada por un campo" loading="lazy"><img src="img/tiempo2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Nuestro tiempo</h3><p class="k">Familia</p><span class="l">Descubrir</span></a>
   </div>
-  <div class="also"><p>También celebramos: bautizos · primeras comuniones · campañas de temporada</p><a class="l" href="#" data-x>Ver celebraciones</a></div>
+  <div class="also"><p>También celebramos: bautizos · primeras comuniones · campañas de temporada</p><a class="l" href="#celebraciones">Ver celebraciones</a></div>
 </div></section>
 
 <section><div class="ww">
@@ -503,7 +624,7 @@ output{display:block;min-height:24px;font-size:13px}
     <div class="bs"><a class="b f" href="#" data-x>Consultar disponibilidad</a><a class="b" href="https://www.google.com/maps/search/?api=1&query=S%C3%A1chica%2C+Boyac%C3%A1%2C+Colombia" target="_blank" rel="noopener">Cómo llegar</a></div>
     <dl><div><dt>WhatsApp</dt><dd>+57 000 000 0000</dd></div><div><dt>Horario</dt><dd>Lunes a sábado</dd></div><div><dt>Ubicación</dt><dd>Sáchica, Boyacá</dd></div></dl>
   </div>
-  <div class="map r"><svg viewBox="0 0 465 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema de ubicación: Sáchica, entre Villa de Leyva, Ráquira, Chiquinquirá y Tunja">
+  <div class="map r" data-mapa><a class="b f" href="https://www.google.com/maps/search/?api=1&query=S%C3%A1chica%2C+Boyac%C3%A1%2C+Colombia" target="_blank" rel="noopener">Abrir en Google Maps</a><svg viewBox="0 0 465 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema de ubicación: Sáchica, entre Villa de Leyva, Ráquira, Chiquinquirá y Tunja">
     <g><path pathLength="1" d="M250 300C268 280 266 246 276 214"/><path pathLength="1" d="M250 300C300 306 340 366 400 392"/><path pathLength="1" d="M250 300C200 270 130 268 66 238"/><path pathLength="1" d="M250 300C220 330 200 350 168 398"/></g>
     <g fill="#A69A85"><circle cx="276" cy="214" r="4"/><circle cx="400" cy="392" r="4"/><circle cx="66" cy="238" r="4"/><circle cx="168" cy="398" r="4"/></g>
     <text x="276" y="196" text-anchor="middle">Villa de Leyva</text><text x="400" y="420" text-anchor="middle">Tunja</text><text x="40" y="220">Chiquinquirá</text><text x="168" y="426" text-anchor="middle">Ráquira</text>
@@ -524,7 +645,7 @@ output{display:block;min-height:24px;font-size:13px}
 
 <section id="espacios"><div class="ww">
   <div class="hd r"><h2>Los espacios</h2></div>
-  <div class="esp">
+  <div class="esp" data-gal>
     <button class="r" aria-label="Ampliar: Jardín y exteriores"><div class="p"><img src="img/jardin.jpg" style="object-position:50% 88%" alt="Entrada al jardín cubierta de enredaderas" loading="lazy"></div><span>Jardín y exteriores</span></button>
     <button class="r" aria-label="Ampliar: Sala principal"><div class="p"><img src="img/sala.jpg" style="object-position:50% 62%" alt="Sala con vigas de madera y luz de ventana" loading="lazy"></div><span>Sala principal</span></button>
     <button class="r" aria-label="Ampliar: Espacio de maternidad"><div class="p"><img src="img/ventanal.jpg" style="object-position:50% 72%" alt="Silla de madera junto a una cortina blanca" loading="lazy"></div><span>Espacio de maternidad</span></button>
@@ -545,7 +666,7 @@ output{display:block;min-height:24px;font-size:13px}
 
 <section id="fundadora"><div class="ww fund">
   <figure class="copia r"><div class="p"><img src="img/lina.jpg" alt="Mujer con una cámara frente al rostro, entre plantas" loading="lazy"></div><figcaption>Foto provisional. Aquí va el retrato de Lina.</figcaption></figure>
-  <div class="r" style="--d:.12s"><p class="k">La fundadora</p><h2>Lina Cuadrado</h2><p>Fundadora · Fotógrafa · Empresaria · Directora creativa</p><p class="g">Aquí Lina se presenta en primera persona: cómo empezó a fotografiar familias, qué busca en cada retrato y qué se llevan quienes la visitan.</p><p class="fi">Firma de Lina</p><a class="l" href="#" data-x>Formación con Lina</a></div>
+  <div class="r" style="--d:.12s"><p class="k">La fundadora</p><h2>Lina Cuadrado</h2><p>Fundadora · Fotógrafa · Empresaria · Directora creativa</p><p class="g">Aquí Lina se presenta en primera persona: cómo empezó a fotografiar familias, qué busca en cada retrato y qué se llevan quienes la visitan.</p><p class="fi">Firma de Lina</p><a class="l" href="#atelier">Formación con Lina</a></div>
 </div></section>
 
 <section id="equipo"><div class="ww">
@@ -559,7 +680,7 @@ output{display:block;min-height:24px;font-size:13px}
 </div></section>
 
 <section id="ubicacion"><div class="ww ubi">
-  <div class="map r"><svg viewBox="0 0 465 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema de ubicación: Sáchica, entre Villa de Leyva, Ráquira, Chiquinquirá y Tunja">
+  <div class="map r" data-mapa><a class="b f" href="https://www.google.com/maps/search/?api=1&query=S%C3%A1chica%2C+Boyac%C3%A1%2C+Colombia" target="_blank" rel="noopener">Abrir en Google Maps</a><svg viewBox="0 0 465 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema de ubicación: Sáchica, entre Villa de Leyva, Ráquira, Chiquinquirá y Tunja">
     <g><path pathLength="1" d="M250 300C268 280 266 246 276 214"/><path pathLength="1" d="M250 300C300 306 340 366 400 392"/><path pathLength="1" d="M250 300C200 270 130 268 66 238"/><path pathLength="1" d="M250 300C220 330 200 350 168 398"/></g>
     <g fill="#A69A85"><circle cx="276" cy="214" r="4"/><circle cx="400" cy="392" r="4"/><circle cx="66" cy="238" r="4"/><circle cx="168" cy="398" r="4"/></g>
     <text x="276" y="196" text-anchor="middle">Villa de Leyva</text><text x="400" y="420" text-anchor="middle">Tunja</text><text x="40" y="220">Chiquinquirá</text><text x="168" y="426" text-anchor="middle">Ráquira</text>
@@ -573,7 +694,81 @@ output{display:block;min-height:24px;font-size:13px}
 <section class="full fin"><img src="img/cierre.jpg" alt="Niña con vestido blanco en un campo al atardecer" loading="lazy"><div class="sh"></div><div class="ww tx"><h2>Ven a vivirlo.</h2><div class="bs"><a class="b f" href="#visita">Reservar una experiencia</a><a class="b" href="#visita">Planifica tu visita</a></div></div></section>
 </main>
 
-<dialog id="gd" aria-label="Los espacios de la casa"><div class="gal" id="gl"></div>
+<main id="experiencias-fotograficas" hidden>
+<section class="cabz"><div class="ww"><p class="k">Vivir</p><h1>Experiencias fotográficas</h1><p>Diferentes maneras de vivir tu historia.</p><a class="b" href="#test">¿No sabes cuál elegir? Haz el test</a>
+  <div class="six" style="text-align:left">
+    <a class="card r" href="#la-espera"><div class="p"><img src="img/espera.jpg" alt="Mujer embarazada en un campo de pasto alto" loading="lazy"><img src="img/espera2.jpg" alt="" loading="lazy"></div><p class="k" style="margin-top:20px">Maternidad</p><h3 style="margin-top:4px">La espera</h3><p class="g">Embarazo, sola o en familia · desde $ 000.000</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:0.12s" href="#los-primeros-dias"><div class="p"><img src="img/primeros.jpg" alt="Madre con su bebé recién nacida en brazos" loading="lazy"><img src="img/primeros2.jpg" alt="" loading="lazy"></div><p class="k" style="margin-top:20px">Recién nacidos</p><h3 style="margin-top:4px">Los primeros días</h3><p class="g">Bebés en sus primeros días · desde $ 000.000</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:0.24s" href="#su-primer-ano"><div class="p"><img src="img/ano.jpg" alt="Bebé de un año junto a su torta" style="object-position:72% 50%" loading="lazy"><img src="img/ano2.jpg" alt="" loading="lazy"></div><p class="k" style="margin-top:20px">Primer cumpleaños</p><h3 style="margin-top:4px">Su primer año</h3><p class="g">Bebés que cumplen un año · desde $ 000.000</p><span class="l">Descubrir</span></a>
+    <a class="card r" href="#crecer-juntos"><div class="p"><img src="img/crecer.jpg" alt="Madre levantando a su bebé en un sofá" loading="lazy"><img src="img/crecer2.jpg" alt="" loading="lazy"></div><p class="k" style="margin-top:20px">Seguimiento de bebés</p><h3 style="margin-top:4px">Crecer juntos</h3><p class="g">Mes a mes o trimestral · desde $ 000.000</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:0.12s" href="#pequenas-aventuras"><div class="p"><img src="img/aventuras.jpg" alt="Niña en un campo a contraluz" style="object-position:48% 50%" loading="lazy"><img src="img/aventuras2.jpg" alt="" loading="lazy"></div><p class="k" style="margin-top:20px">Infancia</p><h3 style="margin-top:4px">Pequeñas aventuras</h3><p class="g">Niños que ya caminan y exploran · desde $ 000.000</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:0.24s" href="#nuestro-tiempo"><div class="p"><img src="img/tiempo.jpg" alt="Familia caminando abrazada por un campo" style="object-position:50% 70%" loading="lazy"><img src="img/tiempo2.jpg" alt="" loading="lazy"></div><p class="k" style="margin-top:20px">Familia</p><h3 style="margin-top:4px">Nuestro tiempo</h3><p class="g">Toda la familia, abuelos incluidos · desde $ 000.000</p><span class="l">Descubrir</span></a>
+  </div>
+</div></section>
+<section id="celebraciones"><div class="ww">
+  <div class="hd r"><h2>También celebramos</h2></div>
+  <div class="cel">
+    <a class="card r" href="#" data-x><div class="p"><img src="img/bautizo.jpg" alt="Madre con su bebé frente a una ventana" loading="lazy"></div><h3>Bautizos</h3><span class="l">Ver más</span></a>
+    <a class="card r" style="--d:0.12s" href="#" data-x><div class="p"><img src="img/comunion.jpg" alt="Niña sonriente con vestido de primera comunión" loading="lazy"></div><h3>Primeras comuniones</h3><span class="l">Ver más</span></a>
+    <a class="card r" style="--d:0.24s" href="#" data-x><div class="p"><img src="img/temporada.jpg" alt="Mamá e hija decorando el árbol de Navidad" loading="lazy"></div><h3>Campaña de temporada</h3><span class="l">Ver más</span></a>
+    <a class="card r" style="--d:0.36s" href="#" data-x><div class="p"><img src="img/copias.jpg" alt="Fotografías impresas junto a una cámara" loading="lazy"></div><h3>Corporativo</h3><span class="l">Ver más</span></a>
+  </div>
+</div></section>
+<section class="planes" aria-label="Planes"><div><img src="img/lina.jpg" alt="Fotógrafa con su cámara entre plantas" loading="lazy"><h3>Plan de autor</h3><p>Lina dirige y fotografía tu experiencia de principio a fin.</p></div><div><img src="img/camara.jpg" alt="Manos con una cámara análoga" loading="lazy"><h3>Plan con staff</h3><p>Nuestro equipo creativo te acompaña, con la misma casa y el mismo cuidado.</p></div></section>
+<section id="regalar"><div class="ww dos bajo">
+  <div class="r"><p class="k">El arte de regalar</p><h2>Regalar una experiencia</h2><p class="g">Una experiencia específica o un valor para que la familia elija. Digital o física, con mensaje personalizado.</p><div class="bs"><a class="b f" href="#" data-x>Regalar</a></div></div>
+  <div class="p r" style="--d:.12s"><img src="img/regalo.jpg" alt="Regalo envuelto en papel kraft con flores secas" style="object-position:50% 45%" loading="lazy"></div>
+</div></section>
+<div style="height:var(--aire)"></div>
+</main>
+
+<main id="exp" hidden></main>
+
+<main id="atelier" hidden>
+<section class="at1"><div><p class="k">Atelier</p><h1>Compartir una manera diferente de crear.</h1><p class="g">Formación, mentorías y recursos para fotógrafos y profesionales que desean construir proyectos con identidad propia.</p><div class="bs"><a class="b f" href="#formaciones">Ver formaciones</a><a class="b" href="#" data-x>Agendar mentoría</a></div></div><div class="p r"><img src="img/clase.jpg" alt="Persona eligiendo fotografías impresas en su estudio" style="object-position:35% 50%" loading="lazy"></div></section>
+<section><div class="ww"><h2 class="r" style="text-align:center">Para quién es Atelier</h2><ul class="quien"><li class="r"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20h10l4-6h20l4 6h10v30H8z"/><circle cx="32" cy="34" r="10"/><path d="M48 26h3"/></svg><h3>Fotógrafos</h3><p class="g">Que buscan una mirada propia.</p></li><li class="r" style="--d:0.12s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56V28"/><path d="M32 34C18 34 14 24 14 14c12 0 18 8 18 20zM32 42c0-12 8-18 18-18 0 10-6 18-18 18z"/></svg><h3>Emprendedores</h3><p class="g">Que quieren contar mejor su marca.</p></li><li class="r" style="--d:0.24s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h24l8 20H12z"/><path d="M32 30v24M20 56h24"/></svg><h3>Estudios fotográficos</h3><p class="g">Que quieren ofrecer algo más que fotos.</p></li><li class="r" style="--d:0.36s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50l4-14L44 10l10 10-26 26z"/><path d="M38 16l10 10M18 36l10 10"/></svg><h3>Profesionales creativos</h3><p class="g">Que trabajan con imagen y espacios.</p></li></ul></div></section>
+<section><div class="ww"><div class="hd r"><h2>Maneras de crear con nosotros</h2></div><ul class="cinco"><li class="r"><a class="card" href="#formaciones"><div class="p"><img src="img/impresas.jpg" alt="Hojas con fotografías impresas" style="object-position:62% 50%" loading="lazy"></div><h3>Guías digitales</h3><p class="g">Compra y descarga inmediata.</p><span class="l">Ver</span></a></li><li class="r" style="--d:0.12s"><a class="card" href="#formaciones"><div class="p"><img src="img/clase.jpg" alt="Persona revisando fotos impresas junto a su computador" style="object-position:40% 50%" loading="lazy"></div><h3>Mentorías privadas</h3><p class="g">Reserva, horario y pago en línea.</p><span class="l">Ver</span></a></li><li class="r" style="--d:0.24s"><a class="card" href="#formaciones"><div class="p"><img src="img/mesa.jpg" alt="Manos con una cámara frente a un computador" style="object-position:40% 50%" loading="lazy"></div><h3>Asesorías creativas</h3><p class="g">Contratación directa o propuesta personalizada.</p><span class="l">Ver</span></a></li><li class="r" style="--d:0.36s"><a class="card" href="#formaciones"><div class="p"><img src="img/pantalla.jpg" alt="Edición de fotos en un computador" loading="lazy"></div><h3>Cursos digitales</h3><p class="g">Pago y acceso automático.</p><span class="l">Ver</span></a></li><li class="r" style="--d:0.48s"><a class="card" href="#formaciones"><div class="p"><img src="img/camara.jpg" alt="Manos con una cámara análoga" loading="lazy"></div><h3>Workshops presenciales</h3><p class="g">Fechas y cupos limitados en la casa.</p><span class="l">Ver</span></a></li></ul></div></section>
+<section><div class="ww dos inv bajo"><div class="p r"><img src="img/mesa.jpg" alt="Manos con una cámara frente a un computador" style="object-position:35% 50%" loading="lazy"></div><div class="r" style="--d:.12s"><p class="k">Formación destacada</p><h2>El arte de crear experiencias</h2><p>Formación digital · Material complementario · Por Lina Cuadrado</p><p class="g" style="margin-top:16px">Aquí va el resumen del programa: qué aprenden, cómo se trabaja y con qué termina cada persona.</p><div class="bs"><a class="b f" href="#" data-x>Inscribirme</a><a class="b" href="#" data-x>Ver programa</a></div></div></div></section>
+<section id="formaciones"><div class="ww"><h2 class="r" style="margin-bottom:28px">Todas las formaciones</h2>
+  <div class="fil" role="group" aria-label="Filtrar formaciones"><button class="c" data-f="" aria-pressed="true">Todas</button><button class="c" data-f="Guía" aria-pressed="false">Guías</button><button class="c" data-f="Mentoría" aria-pressed="false">Mentorías</button><button class="c" data-f="Asesoría" aria-pressed="false">Asesorías</button><button class="c" data-f="Curso" aria-pressed="false">Cursos</button><button class="c" data-f="Workshop" aria-pressed="false">Workshops</button></div>
+  <div class="tapas" aria-live="polite">
+    <article data-c="Guía"><div class="tapa" style="--c:#656B4F;--t:#F5F2EA" aria-hidden="true"><b>Guía</b><div class="p"><img src="img/copias.jpg" alt="" loading="lazy"></div></div><p class="k">Guía</p><h3>Nombre de la formación</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Curso"><div class="tapa" style="--c:#D9CDBB;--t:#302E29" aria-hidden="true"><b>Curso</b><div class="p"><img src="img/camara.jpg" alt="" loading="lazy"></div></div><p class="k">Curso</p><h3>Nombre de la formación</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Workshop"><div class="tapa" style="--c:#302E29;--t:#F5F2EA" aria-hidden="true"><b>Workshop</b><div class="p"><img src="img/lina.jpg" alt="" loading="lazy"></div></div><p class="k">Workshop</p><h3>Nombre de la formación</h3><span class="est1">Cupos limitados</span></article>
+    <article data-c="Mentoría"><div class="tapa" style="--c:#A69A85;--t:#26241F" aria-hidden="true"><b>Mentoría</b><div class="p"><img src="img/eq3.jpg" alt="" loading="lazy"></div></div><p class="k">Mentoría</p><h3>Nombre de la formación</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Guía"><div class="tapa" style="--c:#EAE4D8;--t:#302E29" aria-hidden="true"><b>Guía</b><div class="p"><img src="img/permanece.jpg" alt="" loading="lazy"></div></div><p class="k">Guía</p><h3>Nombre de la formación</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Workshop"><div class="tapa" style="--c:#8A6A4F;--t:#F5F2EA" aria-hidden="true"><b>Workshop</b><div class="p"><img src="img/eq1.jpg" alt="" loading="lazy"></div></div><p class="k">Workshop</p><h3>Nombre de la formación</h3><span class="est1 no">Agotado</span></article>
+    <article data-c="Curso"><div class="tapa" style="--c:#302E29;--t:#F5F2EA" aria-hidden="true"><b>Curso</b><div class="p"><img src="img/pantalla.jpg" alt="" loading="lazy"></div></div><p class="k">Curso</p><h3>Nombre de la formación</h3><p class="g">$ 000.000</p></article>
+    <article data-c="Asesoría"><div class="tapa" style="--c:#656B4F;--t:#F5F2EA" aria-hidden="true"><b>Asesoría</b><div class="p"><img src="img/antes.jpg" alt="" loading="lazy"></div></div><p class="k">Asesoría</p><h3>Nombre de la formación</h3><p class="g">$ 000.000</p></article>
+  </div></div></section>
+<section><div class="ww"><div class="hd r"><h2>Lo que dicen quienes han creado con nosotros</h2></div>
+  <div class="voz"><article class="r"><div class="p"><img src="img/eq1.jpg" alt="" loading="lazy"></div><div><p class="k">Nombre · Profesión · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article><article class="r" style="--d:0.12s"><div class="p"><img src="img/copias.jpg" alt="" loading="lazy"></div><div><p class="k">Nombre · Profesión · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article><article class="r" style="--d:0.24s"><div class="p"><img src="img/lina.jpg" alt="" loading="lazy"></div><div><p class="k">Nombre · Profesión · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article></div></div></section>
+<div style="height:var(--aire)"></div>
+</main>
+
+<main id="maison" hidden>
+<section class="port"><img src="img/ambar.jpg" alt="Frascos de vidrio ámbar y difusor sobre lino" loading="lazy" style="object-position:50% 55%"><div class="ww"><p class="k">Maison</p><h1>Un pedacito de nuestra casa en la tuya.</h1><div class="bs"><a class="b f" href="#colecciones">Ver colecciones</a></div></div></section>
+<section id="colecciones"><div class="ww"><div class="six"><a class="card r" href="#" data-x><div class="p"><img src="img/permanece.jpg" alt="Manos pasando un álbum de fotos" loading="lazy"></div><h3>Books & Albums</h3><p class="g">Fotolibros, álbumes de lino y libros personalizados.</p><span class="l">Explorar</span></a><a class="card r" style="--d:0.12s" href="#" data-x><div class="p"><img src="img/marco.jpg" alt="Marco de madera apoyado en una pared blanca" loading="lazy"></div><h3>Cuadros</h3><p class="g">Por unidad o en combo de tres. Retablos, ampliaciones y composiciones.</p><span class="l">Explorar</span></a><a class="card r" style="--d:0.24s" href="#" data-x><div class="p"><img src="img/difusor.jpg" alt="Difusor de varillas en vidrio ámbar" loading="lazy"></div><h3>Home Fragrances</h3><p class="g">Ambientadores, difusores y aromas exclusivos.</p><span class="l">Explorar</span></a><a class="card r" href="#" data-x><div class="p"><img src="img/recuerdos.jpg" alt="Caja con fotografías antiguas" loading="lazy"></div><h3>Memory Objects</h3><p class="g">Cajas de recuerdos, cubos y objetos personalizados.</p><span class="l">Explorar</span></a><a class="card r" style="--d:0.12s" href="#" data-x><div class="p"><img src="img/regalo.jpg" alt="Regalo con flores secas" loading="lazy"></div><h3>The Art of Giving</h3><p class="g">Tarjetas regalo, cajas especiales y obsequios.</p><span class="l">Explorar</span></a><a class="card r" style="--d:0.24s" href="#" data-x><div class="p"><img src="img/temporada.jpg" alt="Árbol de Navidad en una sala luminosa" loading="lazy"></div><h3>Seasonal Collections</h3><p class="g">Ediciones limitadas y de temporada.</p><span class="l">Explorar</span></a></div></div></section>
+<section><div class="ww dos inv"><div class="p r"><img src="img/recuerdos.jpg" alt="Caja llena de fotografías familiares antiguas" style="object-position:50% 60%" loading="lazy"></div><div class="r" style="--d:.12s"><p class="k">Colección destacada</p><h2>Nombre de la colección</h2><p class="g">Aquí va la historia de la colección: de dónde viene la idea, qué piezas la forman y cuánto tiempo estará disponible.</p><div class="bs"><a class="b" href="#" data-x>Descubrir la colección</a></div></div></div></section>
+<section><div class="ww"><div class="hd r"><h2>Piezas de la colección</h2><a class="l" href="#" data-x>Ver todo</a></div><div class="prod"><a class="card r" href="#" data-x><div class="p"><img src="img/paquete.jpg" alt="Paquete en papel kraft con cinta" loading="lazy"></div><h3>Nombre del producto</h3><p class="g">Desde $ 000.000</p><span class="est1">Personalizable</span></a><a class="card r" style="--d:0.12s" href="#" data-x><div class="p"><img src="img/difusor.jpg" alt="Difusor de varillas" loading="lazy"></div><h3>Nombre del producto</h3><p class="g">Desde $ 000.000</p><p class="k" style="margin-top:10px">Disponible</p></a><a class="card r" style="--d:0.24s" href="#" data-x><div class="p"><img src="img/marco.jpg" alt="Marco de madera natural" loading="lazy"></div><h3>Nombre del producto</h3><p class="g">Desde $ 000.000</p><span class="est1">Personalizable</span></a><a class="card r" style="--d:0.36s" href="#" data-x><div class="p"><img src="img/aromas.jpg" alt="Velas blancas" loading="lazy"></div><h3>Nombre del producto</h3><p class="g">Desde $ 000.000</p><p class="k" style="margin-top:10px">Disponible</p></a></div></div></section>
+<section id="cuadro"><div class="ww cua">
+  <div class="r"><p class="k">Wall Collection</p><h2>Crea tu cuadro</h2>
+    <fieldset><legend>1. Elige el formato</legend><div class="ch" data-q="fo"><button class="c" aria-pressed="false">20 × 25 cm</button><button class="c" aria-pressed="true">30 × 40 cm</button><button class="c" aria-pressed="false">50 × 70 cm</button></div></fieldset>
+    <fieldset><legend>2. Elige el acabado</legend><div class="ch" data-q="ac"><button class="c" aria-pressed="true">Madera natural</button><button class="c" aria-pressed="false">Negro</button><button class="c" aria-pressed="false">Blanco</button></div></fieldset>
+    <fieldset><legend>3. Elige la fotografía</legend><div class="minis" id="minis"><button aria-pressed="true" aria-label="Mamá e hijo abrazados"><img src="img/c1.jpg" alt=""></button><button aria-pressed="false" aria-label="Familia en un camino"><img src="img/tiempo2.jpg" alt=""></button><button aria-pressed="false" aria-label="Recién nacido"><img src="img/primeros2.jpg" alt=""></button><label>Subir la mía<input type="file" id="mia" accept="image/*"></label></div></fieldset>
+    <div class="res"><div aria-live="polite"><b id="sel"></b><span class="g">$ 000.000</span></div><a class="b f" href="#" data-x>Lo quiero</a></div>
+  </div>
+  <div class="pared r"><div class="marc" id="marc"><img src="img/c1.jpg" alt="Vista previa del cuadro en la pared" loading="lazy"></div></div>
+</div></section>
+<section><div class="ww dos bajo">
+  <div class="r"><p class="k">El arte de regalar</p><h2>Regalar una experiencia</h2><p class="g">Para baby showers, cumpleaños, Día de la Madre, Navidad o regalos empresariales.</p><div class="bs"><a class="b f" href="#" data-x>Regalar</a></div></div>
+  <div class="p r" style="--d:.12s"><img src="img/regalo.jpg" alt="Regalo envuelto en papel kraft con flores secas" style="object-position:50% 45%" loading="lazy"></div>
+</div></section>
+<section><div class="ww"><h2 class="r" style="text-align:center;margin-bottom:56px">Elaborado especialmente para ti</h2><ul class="tres" style="list-style:none"><li class="r"><div class="p"><img src="img/impresas.jpg" alt="Hojas con fotografías impresas" loading="lazy"></div><h3 style="margin:20px 0 6px">Diseño y personalización</h3><p class="g">Elegimos contigo las fotos, el papel y la portada.</p></li><li class="r" style="--d:0.12s"><div class="p"><img src="img/cuadernos.jpg" alt="Hilo y herramientas de encuadernación" loading="lazy"></div><h3 style="margin:20px 0 6px">Elaboración artesanal</h3><p class="g">Cada pieza se cose y se arma a mano.</p></li><li class="r" style="--d:0.24s"><div class="p"><img src="img/empaque.jpg" alt="Manos atando un paquete" loading="lazy"></div><h3 style="margin:20px 0 6px">Control de calidad y empaque</h3><p class="g">La revisamos una por una antes de enviarla.</p></li></ul></div></section>
+<div style="height:var(--aire)"></div>
+</main>
+
+<dialog id="gd" aria-label="Galería de fotos"><div class="gal" id="gl"></div>
 <button id="gx" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button><button id="ga" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="gs" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></dialog>
 
 <footer><div class="w">
@@ -585,9 +780,9 @@ output{display:block;min-height:24px;font-size:13px}
       <p>Instagram · Facebook · Pinterest · WhatsApp</p>
     </div>
     <div class="cs">
-      <details><summary>Experiences</summary><ul><li>Maternidad</li><li>Recién nacidos</li><li>Primer año</li><li>Seguimiento</li><li>Infancia</li><li>Familia</li><li>Regalar una experiencia</li></ul></details>
-      <details><summary>Atelier</summary><ul><li>Guías digitales</li><li>Mentorías</li><li>Asesorías creativas</li><li>Cursos</li><li>Workshops</li></ul></details>
-      <details><summary>Maison</summary><ul><li>Books &amp; Albums</li><li>Wall Collection</li><li>Home Fragrances</li><li>Memory Objects</li><li>The Art of Giving</li></ul></details>
+      <details><summary>Experiences</summary><ul><li><a href="#la-espera">Maternidad</a></li><li><a href="#los-primeros-dias">Recién nacidos</a></li><li><a href="#su-primer-ano">Primer año</a></li><li><a href="#crecer-juntos">Seguimiento</a></li><li><a href="#pequenas-aventuras">Infancia</a></li><li><a href="#nuestro-tiempo">Familia</a></li><li><a href="#regalar">Regalar una experiencia</a></li></ul></details>
+      <details><summary>Atelier</summary><ul><li><a href="#formaciones">Guías digitales</a></li><li><a href="#formaciones">Mentorías</a></li><li><a href="#formaciones">Asesorías creativas</a></li><li><a href="#formaciones">Cursos</a></li><li><a href="#formaciones">Workshops</a></li></ul></details>
+      <details><summary>Maison</summary><ul><li><a href="#colecciones">Books &amp; Albums</a></li><li><a href="#cuadro">Wall Collection</a></li><li><a href="#colecciones">Home Fragrances</a></li><li><a href="#colecciones">Memory Objects</a></li><li><a href="#colecciones">The Art of Giving</a></li></ul></details>
       <details><summary>La Casa</summary><ul><li><a href="#filosofia">Filosofía</a></li><li><a href="#espacios">Espacios</a></li><li><a href="#fundadora">Fundadora</a></li><li><a href="#equipo">Equipo</a></li><li>Journal</li></ul></details>
       <details><summary>Concierge</summary><ul><li>Preguntas frecuentes</li><li>Asesoría</li><li>Planifica tu visita</li><li>Políticas y condiciones</li><li>Privacidad y datos</li></ul></details>
     </div>
@@ -616,14 +811,17 @@ const ic=()=>{const p=v.paused;pp.setAttribute('aria-label',p?'Reproducir video'
 v.onplay=v.onpause=ic;pp.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();if(quiet)v.pause();ic();
 
 /* aparición de fotos y textos */
+let ver=()=>{};
 if('IntersectionObserver'in window&&!quiet){document.documentElement.classList.add('js');
- const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 200px -8% 200px'});$$('.r').forEach(e=>io.observe(e))}
+ const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 200px -8% 200px'});ver=r=>r.querySelectorAll('.r').forEach(e=>io.observe(e));ver(document)}
 
 /* páginas: cada una vive en su propio #nombre */
 const pgs=$$('main');history.scrollRestoration='manual';
-const ir=()=>{const id=location.hash.slice(1),d=id&&document.getElementById(id),pg=d&&d.closest('main')||pgs[0],was=pgs.find(m=>!m.hidden);
- pgs.forEach(m=>m.hidden=m!==pg);document.title=pg.id==='la-casa'?'La Casa · Lina Cuadrado':'Lina Cuadrado · Casa Creativa';
- $$('nav a:not(.b)').forEach(a=>a.getAttribute('href')==='#'+pg.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+let exA='';const TT={'la-casa':'La Casa','experiencias-fotograficas':'Experiencias fotográficas','atelier':'Atelier','maison':'Maison'};
+const ir=()=>{const id=location.hash.slice(1),ex=E[id];if(ex&&exA!==id){exA=id;px.innerHTML=mol(id);px.hidden=true;ver(px)}
+ const d=ex?px:id&&document.getElementById(id),pg=d&&d.closest('main')||pgs[0],was=pgs.find(m=>!m.hidden);
+ pgs.forEach(m=>m.hidden=m!==pg);const tt=ex?ex.t:TT[pg.id];document.title=tt?tt+' · Lina Cuadrado':'Lina Cuadrado · Casa Creativa';
+ $$('nav a:not(.b)').forEach(a=>a.getAttribute('href')==='#'+(pg===px?'experiencias-fotograficas':pg.id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(was!==pg||id){const y=!d||d===pg?0:d.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(d).scrollMarginTop)||0)-96;scrollTo({top:Math.max(0,y),behavior:was===pg&&!quiet?'smooth':'instant'})}
  dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))};
 addEventListener('hashchange',ir);
@@ -633,15 +831,54 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 /* filosofía: las palabras se encienden al bajar */
 const fi=$$('.filo i');const enc=()=>{if(!fi[0].offsetParent)return;const r=fi[0].parentElement.getBoundingClientRect(),p=(innerHeight*.86-r.top)/(innerHeight*.42+r.height*.5);fi.forEach((w,i)=>w.classList.toggle('on',i<p*fi.length))};addEventListener('scroll',enc,{passive:true});
 
-/* galería de espacios */
-const gd=$('#gd'),gl=$('#gl'),eb=$$('.esp button');let gi=0;
-gl.innerHTML=eb.map(b=>{const i=b.querySelector('img');return `<figure><img loading="lazy" src="${i.getAttribute('src')}" alt="${i.alt}"><figcaption>${b.lastElementChild.textContent}</figcaption></figure>`}).join('');
+/* galería a pantalla completa: sirve para cualquier grupo con data-gal */
+const gd=$('#gd'),gl=$('#gl');let gi=0,eb=[];
 const pon=(i,b)=>{gi=(i+eb.length)%eb.length;gl.scrollTo({left:gi*gl.clientWidth,behavior:b&&!quiet?'smooth':'instant'})};
 gl.addEventListener('scroll',()=>{gi=Math.round(gl.scrollLeft/gl.clientWidth)},{passive:true});
-eb.forEach((b,i)=>b.onclick=()=>{gd.showModal();document.body.style.overflow='hidden';pon(i)});
-gd.onclose=()=>{document.body.style.overflow='';eb[gi].focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gal] button');if(!b)return;eb=[...b.closest('[data-gal]').querySelectorAll('button')];
+ gl.replaceChildren(...eb.map(x=>{const i=x.querySelector('img'),f=document.createElement('figure'),g=new Image(),c=document.createElement('figcaption');g.src=i.src;g.alt=i.alt;c.textContent=x.querySelector('span')?.textContent||'';f.append(g,c);return f}));
+ gd.showModal();document.body.style.overflow='hidden';pon(eb.indexOf(b))});
+gd.onclose=()=>{document.body.style.overflow='';eb[gi]&&eb[gi].focus({preventScroll:true})};
 $('#gx').onclick=()=>gd.close();$('#ga').onclick=()=>pon(gi-1,1);$('#gs').onclick=()=>pon(gi+1,1);
 gd.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();pon(gi+k,1)}};
+
+/* una experiencia por dentro: el mismo molde para las seis */
+const E={
+'la-espera':{t:'La espera',c:'Maternidad',f:'Unas horas para ti antes de que todo cambie.',h:'hespera',o:'50% 52%',i:'Fotografía de maternidad en una casa creativa en Boyacá',d:[['Mejor momento','Semanas 28 a 34'],['Duración','Por confirmar'],['Lugar','La casa, Sáchica']],g:['espera2','bogota','mat2','c6'],q:['¿En qué semana es mejor hacer la sesión?','¿Puedo llevar a mi pareja e hijos?'],s:'los-primeros-dias'},
+'los-primeros-dias':{t:'Los primeros días',c:'Recién nacidos',f:'Tan pequeño solo va a ser ahora.',h:'hprimeros',o:'50% 60%',i:'Fotografía de recién nacidos, sin prisa y a su ritmo',d:[['Mejor momento','Por confirmar'],['Duración','Por confirmar'],['Lugar','La casa, Sáchica']],g:['primeros2','rn2','newborn','c4'],q:['¿A los cuántos días conviene ir?','¿Qué pasa si el bebé llora o tiene hambre?'],s:'crecer-juntos'},
+'su-primer-ano':{t:'Su primer año',c:'Primer cumpleaños',f:'Doce meses que caben en una tarde.',h:'ano',o:'70% 40%',i:'El primer cumpleaños, con torta y manos untadas',d:[['Mejor momento','Alrededor del cumpleaños'],['Duración','Por confirmar'],['Lugar','La casa, Sáchica']],g:['ano','crecer2','ano2','c8'],q:['¿La torta está incluida?','¿Pueden venir los abuelos?'],s:'crecer-juntos'},
+'crecer-juntos':{t:'Crecer juntos',c:'Seguimiento de bebés',f:'La misma mirada, cada etapa.',h:'hcrecer',o:'60% 35%',i:'Seguimiento de tu bebé, mes a mes o trimestral',d:[['Ritmo','Mes a mes o trimestral'],['Duración','Por confirmar'],['Lugar','La casa, Sáchica']],g:['crecer','cre2','c1','c2'],q:['¿Cuál es la diferencia entre mes a mes y trimestral?','¿Puedo empezar si mi bebé ya tiene varios meses?'],s:'su-primer-ano'},
+'pequenas-aventuras':{t:'Pequeñas aventuras',c:'Infancia',f:'Correr, ensuciarse, volver con flores.',h:'cierre',o:'50% 45%',i:'Fotografía de infancia al aire libre, jugando de verdad',d:[['Para quién','Niños que ya caminan'],['Duración','Por confirmar'],['Lugar','La casa y sus alrededores']],g:['aventuras2','compartir','ave3','ave2'],q:['¿Qué hacemos si llueve?','¿Pueden venir hermanos o amigos?'],s:'nuestro-tiempo'},
+'nuestro-tiempo':{t:'Nuestro tiempo',c:'Familia',f:'Todos en la misma foto, por fin.',h:'htiempo',o:'50% 72%',i:'Fotografía de familia, con todos los que hacen la casa',d:[['Para quién','Toda la familia'],['Duración','Por confirmar'],['Lugar','La casa, Sáchica']],g:['tiempo2','historia','fam2','video2'],q:['¿Cuántas personas pueden venir?','¿Podemos llevar a nuestra mascota?'],s:'la-espera'}};
+E['nuestro-tiempo'].g[3]='medellin';
+const px=$('#exp'),ph1=(f,o)=>`<img src="img/${f}.jpg" alt="" loading="lazy"${o?` style="object-position:${o}"`:''}>`;
+const mol=k=>{const x=E[k],y=E[x.s],m=x.c.toLowerCase(),fi=['Duración','Participantes','Fotógrafo responsable','Espacios','Cambios de vestuario','Asesoría','Fotografías incluidas','Productos físicos','Anticipo'];
+ const M=[['Esencial','Una experiencia íntima, delicada y cuidadosamente dirigida.','Plan con staff'],['Vínculo','Una experiencia que integra espacios, conexión y momentos compartidos.','Plan con staff'],['Legado','Una historia construida desde la dirección artística y la mirada personal de Lina Cuadrado.','Plan de autor, dirigido por Lina']];
+ const P=[['antes','Antes de llegar','Asesoría personalizada, preparación del vestuario y elección de espacios.'],['bienvenida','Una bienvenida especial','Privacidad, aromas, música, atención y pequeños detalles.'],['compartir','El tiempo para compartir','Dirección fotográfica, conexión, juegos y emociones reales.'],['permanece','Lo que permanece','Fotografías y objetos elaborados para conservar las historias familiares.']];
+ const F=[...x.q.map(q=>[q]),['¿La casa tiene vestuario?'],['¿Cómo funciona el anticipo y el saldo?','Separas tu fecha con un anticipo del 30 % y pagas el saldo antes de la experiencia. Si pagas el valor completo, recibes un 5 % de descuento.'],['¿Qué pasa si debo cambiar la fecha?']];
+ return `<section class="port"><img src="img/${x.h}.jpg" alt="${x.t}, ${m}" style="object-position:${x.o}"><div class="ww"><p class="k">${x.c}</p><h1>${x.t}</h1><p>${x.f}</p><div class="bs"><button class="b f" data-m="modalidades">Ver modalidades</button><a class="b" href="#visita">Consultar disponibilidad</a></div></div></section>
+<section><div class="ww"><div class="intro"><div class="r"><h2>${x.i}</h2><p class="g">Aquí va el texto de Lina sobre esta experiencia: cómo se vive, qué la hace distinta y qué se lleva la familia.</p></div><dl class="r">${x.d.map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></div>
+<div class="gale r" data-gal>${x.g.map((g,i)=>`<button aria-label="Ampliar foto ${i+1} de ${x.t}">${ph1(g)}</button>`).join('')}</div></div></section>
+<section id="modalidades"><div class="ww"><h2 class="r" style="text-align:center">Diferentes maneras de vivir tu historia</h2><div class="mods r">${M.map((v,i)=>`<div${i===2?' class="leg"':''}><p class="k">${v[2]}</p><h3>${v[0]}</h3><p class="d">${v[1]}</p><p class="pr">$ 000.000</p><ul>${fi.map(f=>`<li><span>${f}</span><span>—</span></li>`).join('')}</ul><a class="b" href="#" data-x>Reservar esta modalidad</a></div>`).join('')}</div><p class="g nota">Las modalidades, inclusiones y fotógrafos se configuran por experiencia.</p></div></section>
+<section><div class="ww"><ul class="cuat">${P.map((v,i)=>`<li class="r" style="--d:${i*.12}s"><div class="p">${ph1(v[0])}</div><p class="k">0${i+1}</p><h3>${v[1]}</h3><p class="g">${v[2]}</p></li>`).join('')}</ul></div></section>
+<section><div class="ww"><div class="hd r"><h2>Lo que vivieron otras familias</h2></div><div class="voz">${['medellin','bogota','c1'].map((f,i)=>`<article class="r" style="--d:${i*.12}s"><div class="p">${ph1(f)}</div><div><p class="k">Nombre · Ciudad</p><blockquote>Aquí va su testimonio real, en dos o tres líneas.</blockquote></div></article>`).join('')}</div></div></section>
+<section><div class="ww"><div class="hd r"><h2>Complementa tu experiencia</h2></div><div class="tres"><a class="card r" href="#maison"><div class="p">${ph1('permanece')}</div><p class="k" style="margin-top:20px">Maison</p><h3 style="margin-top:4px">Book personalizado</h3><span class="l">Ver más</span></a><a class="card r" href="#maison"><div class="p">${ph1('difusor')}</div><p class="k" style="margin-top:20px">Maison</p><h3 style="margin-top:4px">Aroma de la Casa</h3><span class="l">Ver más</span></a><a class="card r" href="#${x.s}"><div class="p">${ph1(y.g[0])}</div><p class="k" style="margin-top:20px">Otra experiencia</p><h3 style="margin-top:4px">${y.t}</h3><span class="l">Ver más</span></a></div></div></section>
+<section><div class="ww preg"><div class="r"><h2>Preguntas frecuentes</h2><p class="g" style="margin-top:16px">¿Tienes otra duda?</p><a class="l" href="#concierge">Habla con Concierge</a></div><div class="r">${F.map(f=>`<div class="q"><button aria-expanded="false">${f[0]}<i></i></button><div class="a"><div><p class="g">${f[1]||'Respuesta por confirmar con la casa.'}</p></div></div></div>`).join('')}</div></div></section>
+<section class="full fin">${ph1(x.h,x.o)}<div class="sh"></div><div class="ww tx"><h2>Reserva tu experiencia</h2><p>Consulta fechas disponibles y asegura tu cupo con un anticipo en línea.</p><div class="bs"><a class="b f" href="#visita">Consultar disponibilidad</a><a class="b" href="#concierge">Hablar con Concierge</a></div></div></section>`};
+
+/* Google Maps: si el visor no permite incrustarlo, queda el dibujo con su enlace */
+document.addEventListener('securitypolicyviolation',e=>{if(/google/.test(e.blockedURI))$$('.map iframe').forEach(f=>f.remove())});
+$$('[data-mapa]').forEach(m=>{const f=document.createElement('iframe');f.title='Mapa de Google: Sáchica, Boyacá';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.onload=()=>f.classList.add('ok');f.src='https://www.google.com/maps?q=S%C3%A1chica%2C+Boyac%C3%A1%2C+Colombia&z=12&hl=es&output=embed';m.append(f)});
+
+/* filtro de formaciones */
+$$('.fil .c').forEach(b=>b.onclick=()=>{$$('.fil .c').forEach(z=>z.setAttribute('aria-pressed',z===b));$$('.tapas article').forEach(a=>a.hidden=b.dataset.f&&a.dataset.c!==b.dataset.f)});
+
+/* crea tu cuadro */
+const ma=$('#marc'),FO={'20 × 25 cm':[36,.8],'30 × 40 cm':[50,.75],'50 × 70 cm':[74,.714]},AC={'Madera natural':'#B08A5B','Negro':'#23211D','Blanco':'#F7F4EC'},cu={fo:'30 × 40 cm',ac:'Madera natural'};
+const cuad=()=>{const [a,r]=FO[cu.fo];ma.style.setProperty('--h',`calc(min(78svh,820px,112vw)*${a/100})`);ma.style.setProperty('--ar',r);ma.style.setProperty('--mk',AC[cu.ac]);$('#sel').textContent=cu.fo+', '+cu.ac.toLowerCase()};
+$$('[data-q] .c').forEach(b=>b.onclick=()=>{cu[b.parentElement.dataset.q]=b.textContent;[...b.parentElement.children].forEach(z=>z.setAttribute('aria-pressed',z===b));cuad()});
+const mini=$$('#minis button');mini.forEach(b=>b.onclick=()=>{mini.forEach(z=>z.setAttribute('aria-pressed',z===b));ma.firstElementChild.src=b.firstElementChild.src});
+$('#mia').onchange=e=>{const f=e.target.files[0];if(!f)return;mini.forEach(z=>z.setAttribute('aria-pressed',false));ma.firstElementChild.src=URL.createObjectURL(f);e.target.value=''};cuad();
 
 /* mesa de copias */
 const es=$('.est');
@@ -671,10 +908,10 @@ if(!quiet){mo.classList.add('pin');let q=0;
 if('IntersectionObserver'in window&&!matchMedia('(hover:hover)').matches){const io=new IntersectionObserver(l=>l.forEach(e=>e.target.parentElement.classList.toggle('alt',e.isIntersecting)),{rootMargin:'-42% 0px -42% 0px'});$$('.card .p').forEach(e=>io.observe(e))}
 
 /* páginas que aún no existen */
-let t;$$('[data-x]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const o=$('#to');o.textContent='Esta parte aún no está diseñada';o.classList.add('on');clearTimeout(t);t=setTimeout(()=>o.classList.remove('on'),2200)}));
+let t;document.addEventListener('click',e=>{const a=e.target.closest('[data-x]'),m=e.target.closest('[data-m]');if(m)document.getElementById(m.dataset.m).scrollIntoView();if(!a)return;e.preventDefault();const o=$('#to');o.textContent='Esta parte aún no está diseñada';o.classList.add('on');clearTimeout(t);t=setTimeout(()=>o.classList.remove('on'),2200)});
 
 /* preguntas */
-$$('.q button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';$$('.q').forEach(q=>{q.classList.remove('o');q.firstElementChild.setAttribute('aria-expanded',false)});b.parentElement.classList.toggle('o',o);b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{const b=e.target.closest('.q button');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';$$('.q').forEach(q=>{q.classList.remove('o');q.firstElementChild.setAttribute('aria-expanded',false)});b.parentElement.classList.toggle('o',o);b.setAttribute('aria-expanded',o)});
 
 /* pie */
 const wide=matchMedia('(min-width:1001px)'),dt=$$('.cs details'),sy=()=>dt.forEach(d=>d.open=wide.matches);wide.addEventListener('change',sy);sy();
@@ -704,7 +941,7 @@ function draw(f){clearTimeout(nxt);clearTimeout(hv);const s=el('div','st');let t
    b.onclick=()=>{clearTimeout(hv);clearTimeout(nxt);A[n]=k;c.classList.add('ya');[...c.children].forEach(z=>z.setAttribute('aria-pressed',z===b));show(o[k]);nxt=setTimeout(()=>{n++;draw(1)},quiet?250:950)};c.append(b)});
   s.append(t,c);show(A[n]?o[A[n]]:d);
   if(f){ks.forEach(k=>load(o[k]));if(Q[n+1])load(Q[n+1][2])}}
- else{const [a,b,k]=R[A[0]],x=el('div','nx'),go=el('a','b f','Ver experiencias');go.href='#experiencias';x.append(go);t=el('h3','',a);ph.lastElementChild.textContent=a;
+ else{const [a,b,k]=R[A[0]],x=el('div','nx'),go=el('a','b f','Ver la experiencia');go.href='#'+Object.keys(E).find(z=>E[z].t===a);x.append(go);t=el('h3','',a);ph.lastElementChild.textContent=a;
   s.append(el('p','txt','Tu experiencia es'),t,el('p','txt',b+'. '+(A[2]==='Aún no lo sé'?'Concierge te ayuda a elegir el plan.':A[2]+'.')),x);show(k)}
  qz.replaceChildren(s);strip();t.tabIndex=-1;if(f)t.focus({preventScroll:true})}
 /* las fotos del primer paso se cargan al acercarse al test */
