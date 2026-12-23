@@ -95,29 +95,74 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 .live .full .sh,.live .full .tx{opacity:0}
 .live .full .tx{padding-bottom:9svh}
 
-/* test */
-.test{display:grid;grid-template-columns:1fr 500px;gap:70px;align-items:center}
-.test>.p{aspect-ratio:390/490}
-.test h2{font-size:clamp(44px,4.6vw,76px)}
-.test .sb{font-size:17px;margin-top:12px}
-#quiz{margin-top:46px;min-height:236px;max-width:600px}
-#quiz h3{font-size:30px}
+/* test: cada paso y cada respuesta cambian la foto */
+#test{scroll-margin-top:calc(17px - var(--aire))}
+.test{display:grid;grid-template-columns:1fr 1fr;height:max(560px,100svh - 113px);max-height:1080px;background:#26241F;color:var(--marfil)}
+.izq{display:flex;flex-direction:column;min-width:0;padding:44px clamp(32px,5vw,96px) 40px max(var(--g),(100vw - 1640px)/2)}
+.izq .cab{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid rgba(245,242,234,.22)}
+.izq h2{font-size:26px;letter-spacing:0}
+.izq .cab p{font-size:14px;opacity:.75}
+#quiz{flex:1;display:flex;align-items:center;min-height:0}
+.st{width:100%}
+.st h3{font-size:clamp(44px,4.5vw,84px);line-height:.96;letter-spacing:-.02em;margin-bottom:clamp(20px,4svh,44px);outline:0}
+.st>*{animation:sube .8s var(--ease) both}.st>:nth-child(2){animation-delay:.12s}.st>:nth-child(n+3){animation-delay:.24s}
+@keyframes sube{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.op.una{grid-template-columns:1fr}
+.o{position:relative;text-align:left;font:600 clamp(23px,1.75vw,32px)/1.1 var(--serif);padding:clamp(11px,1.9svh,19px) 0;border-bottom:1px solid rgba(245,242,234,.22);transition:opacity .35s ease,padding-left .5s var(--ease)}
+.o::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--marfil);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.o[aria-pressed=true]{padding-left:16px}.o[aria-pressed=true]::after{transform:none}
+.op.ya .o:not([aria-pressed=true]){opacity:.35}
+@media(hover:hover){.op.mv:hover .o:not(:hover){opacity:.45}.op.mv .o:hover{opacity:1;padding-left:16px}.op.mv .o:hover::after{transform:none}}
+.st .txt{font-size:17px;margin:0 0 32px;opacity:.85}
+.nx{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.test .b{background:var(--marfil);border-color:var(--marfil);color:var(--carbon)}
+@media(hover:hover){.test .b:hover{background:var(--lino);border-color:var(--lino);color:var(--carbon)}}
+/* tira con las respuestas */
+.tira{display:flex;align-items:center;gap:22px;min-height:76px}
+.tira>div{display:flex;gap:5px;padding:9px 6px;background:#100F0C}
+.tira>div button{position:relative;width:78px;height:56px;border-radius:2px;background:#3B372F;overflow:hidden;font-size:13px;color:var(--lino)}
+.tira>div button:disabled{cursor:default}
+.tira>div button.act{box-shadow:inset 0 0 0 1.5px var(--marfil)}
+.tira img{position:absolute;inset:0;animation:revela .8s var(--ease) both}
+.tira .l{font-size:14px;white-space:nowrap}
+/* foto */
+.der{position:relative;overflow:hidden;background:#D9CDBB}
+.ph{position:absolute;inset:0;background:#FDFBF6;transition:inset .9s var(--ease),transform .9s var(--ease),padding .9s var(--ease),box-shadow .9s ease;display:flex;flex-direction:column}
+.ph .p{position:relative;flex:1;min-height:0;background:#26241F}
+.ph img{position:absolute;inset:0;transition:none}
+.ph img.n{animation:revela 1s var(--ease) both,asienta 1.8s var(--ease) both}
+@keyframes revela{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes asienta{from{transform:scale(1.14)}to{transform:none}}
+.ph figcaption{height:0;overflow:hidden;opacity:0;text-align:center;color:var(--carbon);font:600 32px/66px var(--serif);transition:height .9s var(--ease),opacity .6s ease .3s}
+.ph.print{inset:8% 21%;padding:18px 18px 0;transform:rotate(-2.5deg);box-shadow:0 1px 2px rgba(48,46,41,.2),0 30px 70px -18px rgba(48,46,41,.5)}
+.ph.print figcaption{height:76px;opacity:1}
+/* fichas de Concierge */
 .ch{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
 .c{min-height:44px;padding:0 20px;border:1px solid var(--piedra);font-size:14px;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
 .c[aria-pressed=true]{background:var(--oliva);border-color:var(--oliva);color:var(--marfil)}
 @media(hover:hover){.c:hover{border-color:var(--carbon)}}
-.st{animation:in .7s ease both}
-.nx{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.b[disabled]{opacity:.4;pointer-events:none}
 
-/* momentos */
+/* momentos: película que se revela foto por foto */
+.mo{padding-top:calc(var(--aire) - 50px)}
 .mo h2{text-align:center}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px}
-.four .p{aspect-ratio:98/124}
-.four .k{margin-top:20px}
-.four h3{margin:4px 0 8px}
-.four p:last-child{font-size:14px;line-height:1.7}
-.mid{text-align:center;margin-top:60px}
+.four{margin-top:min(5svh,52px);overflow:hidden;--gap:14px;--fw:calc((100vw - 2*var(--g) - 3*var(--gap))/4);--fh:max(200px,min(81svh - 330px,var(--fw)*1.22));--e:clamp(26px,4.4svh,44px)}
+.tk{--hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Crect x='8' y='3' width='14' height='14' rx='3' fill='%23F5F2EA'/%3E%3C/svg%3E");
+ display:flex;gap:var(--gap);width:max-content;min-width:100%;padding:var(--e) var(--g) 0;
+ background:var(--hole) 0 0/calc(var(--e)*1.5) var(--e) repeat-x,var(--hole) 0 calc(var(--e) + var(--fh))/calc(var(--e)*1.5) var(--e) repeat-x,linear-gradient(#26241F,#26241F) 0 0/100% calc(var(--fh) + var(--e)*2) no-repeat}
+.tk article{width:var(--fw)}
+.tk .p{height:var(--fh);border-radius:4px;background:#3B372F}
+.tk .k{margin-top:calc(var(--e) + 20px)}
+.tk h3{margin:4px 0 8px}
+.tk p:last-child{max-width:400px;padding-right:14px;font-size:15px;line-height:1.6}
+.mid{text-align:center;margin-top:52px}
+.pin{height:330svh}
+.pin .stage{position:sticky;top:0;height:100svh;padding-top:113px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pin .tk{transition:transform 1s var(--ease)}
+.pin article .p img{clip-path:inset(0 100% 0 0);transform:scale(1.16);filter:brightness(1.9) saturate(.2);transition:clip-path 1.1s var(--ease),transform 1.8s var(--ease),filter 1.6s ease .1s}
+.pin article>:not(.p){opacity:0;transform:translateY(20px);transition:opacity .7s ease .35s,transform .9s var(--ease) .35s}
+.pin article.on .p img{clip-path:inset(0);transform:none;filter:none}
+.pin article.on>:not(.p){opacity:1;transform:none}
 
 /* experiencias */
 .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
@@ -126,19 +171,32 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 .card{display:block}
 .card .p{aspect-ratio:133/166}
 .card h3{margin:20px 0 2px;font-size:32px}
+.card .p{position:relative}
+.card .p img+img{position:absolute;inset:0;opacity:0;transition:opacity .8s ease,transform 1.8s var(--ease)}
+.card.alt .p img+img{opacity:1}
+@media(hover:hover){.card:hover .p img+img{opacity:1}}
+.card:focus-visible .p img+img{opacity:1}
 .also{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:64px;padding-top:22px;border-top:1px solid var(--linea)}
 
 /* historias */
-.his{display:grid;grid-template-columns:430fr 331fr 331fr;gap:24px;align-items:start}
-.his .big{position:relative;aspect-ratio:430/420}
-.his .big span{position:absolute;inset:auto 0 0;padding:70px 22px 18px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(30,28,24,.72))}
-.his .big:is(.r,.r.on)>span{transform:none}
-.sub .p{aspect-ratio:331/260}
+.gran{position:relative;height:min(92svh,1000px);display:grid;align-items:end;color:var(--marfil);overflow:hidden;background:var(--carbon)}
+.gran>img{position:absolute;inset:0;object-position:50% 38%}
+.gran::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,28,24,0) 35%,rgba(30,28,24,.8))}
+.gran>div{position:relative;z-index:1;padding-bottom:64px}
+.gran blockquote{font:600 clamp(32px,3.7vw,68px)/1.04 var(--serif);letter-spacing:-.015em;max-width:15em;text-wrap:balance;margin-bottom:22px}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .gran{animation:abre linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+ .gran>img{animation:entra linear both;animation-timeline:view()}
+}}
+@keyframes abre{from{clip-path:inset(9% 13%)}to{clip-path:inset(0)}}
+@keyframes entra{from{transform:scale(1.14)}to{transform:none}}
+.his{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.sub .p{aspect-ratio:3/2}
 .sub .k{margin:16px 0 6px}
 .sub blockquote{font:500 25px/1.25 var(--serif)}
 
 /* concierge */
-.con{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.con{display:grid;grid-template-columns:1fr 1fr;gap:clamp(60px,9vw,180px);align-items:start}
 .con h2{margin:14px 0 26px;max-width:9.5em}
 .con .ch{margin:16px 0 28px}
 .fq h3{padding-bottom:18px;border-bottom:1px solid var(--linea);font-size:27px}
@@ -154,8 +212,8 @@ nav .b{min-height:40px;padding:0 20px;margin-left:8px;font-size:13px}
 .fq .l{margin-top:16px}
 
 /* visita */
-.vis{display:grid;grid-template-columns:1fr 465px;gap:60px;align-items:center}
-.vis .t{padding:60px 0 60px 80px}
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.vis .t{padding:60px 0}
 .vis h2{margin:14px 0 20px}
 .vis .t>p:nth-of-type(2){max-width:460px}
 .vis .bs{margin:32px 0 44px}
@@ -200,9 +258,18 @@ output{display:block;min-height:24px;font-size:13px}
  nav .b{margin:28px 0 0;min-height:50px;font-size:14px}
  .hero{height:calc(100svh - 67px)}
  .hero h1{font-size:clamp(40px,11vw,60px)}
- .test,.con,.vis,.fg{grid-template-columns:1fr;gap:40px}
- .test>.p{aspect-ratio:4/5;margin-inline:calc(var(--g)*-1)}
- .test{gap:52px}
+ .con,.vis,.fg{grid-template-columns:1fr;gap:40px}
+ #test{scroll-margin-top:calc(-29px - var(--aire))}
+ .test{grid-template-columns:1fr;grid-template-rows:38svh auto;height:auto;max-height:none}
+ .der{order:-1}
+ .izq{padding:20px var(--g) 28px;min-height:calc(62svh - 67px)}
+ .izq .cab{padding-bottom:12px}.izq h2{font-size:21px}.izq .cab p{font-size:13px}
+ #quiz{align-items:flex-start;padding:22px 0 20px}
+ .st h3{font-size:37px;margin-bottom:12px}
+ .op{gap:0 22px}.op.una{grid-template-columns:1fr}
+ .o{font-size:22px;padding:12px 0}
+ .st .txt{margin-bottom:22px}
+ .tira{min-height:0;gap:12px}.tira>div button{width:62px;height:44px}
  .full .tx{grid-template-columns:1fr;padding-block:90px 48px}
  .full .tx p{font-size:16px}
  .live .stage{--u:2.35vw}
@@ -211,12 +278,18 @@ output{display:block;min-height:24px;font-size:13px}
  .lead h2{font-size:min(10.6vw,72px)}
  .full>img{object-position:33% 50%}
  .live .lead{top:52%}
- .four{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:40px calc(var(--g)*-1) 0;padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
- .four article{flex:0 0 min(74vw,320px);scroll-snap-align:start}
+.four{--gap:10px;--fw:78vw;--fh:min(46svh,100vw);margin-top:32px}
+ .four:not(.pin *){overflow-x:auto}
+ .pin .tk{padding-right:calc(100vw - var(--fw) - var(--g))}
+ .tk h3{font-size:27px}
+ .pin .stage{padding-top:67px}
+ .mo{padding-top:30px}
  .hd{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:34px}
  .six{grid-template-columns:1fr 1fr;gap:40px 14px}
  .card h3{font-size:23px;margin-top:14px}
- .his{grid-template-columns:1fr 1fr;gap:32px 14px}.his .big{grid-column:1/-1}
+ .his{gap:32px 14px}
+ .gran{height:min(82svh,760px)}.gran>div{padding-bottom:36px}.gran>img{object-position:46% 50%}
+ .ph.print{inset:16px 28%;padding:9px 9px 0}.ph.print figcaption{height:42px;font-size:20px;line-height:40px}
  .con{gap:72px}
  .vis{gap:0;width:100%}
  .vis .t{padding:0 var(--g) 56px}
@@ -289,49 +362,50 @@ output{display:block;min-height:24px;font-size:13px}
   </div>
 </div></section>
 
-<section id="test"><div class="w test">
-  <div class="r">
-    <h2>Descubre tu experiencia</h2>
-    <p class="sb g">Test interactivo</p>
-    <div id="quiz" aria-live="polite"></div>
+<section id="test"><div class="test r">
+  <div class="izq">
+    <div class="cab"><h2>Descubre tu experiencia</h2><p>Test interactivo</p></div>
+    <div id="quiz"></div>
+    <div class="tira"><div id="tira"></div><button class="l" id="atras">Atrás</button></div>
   </div>
-  <div class="p r" style="--d:.15s"><img src="img/test.jpg" alt="Madre abrazando a su bebé junto a una ventana" loading="lazy"></div>
+  <div class="der"><figure class="ph" id="ph"><div class="p"><img loading="lazy" src="img/test.jpg" alt="Madre abrazando a su bebé junto a una ventana"></div><figcaption></figcaption></figure></div>
 </div></section>
 
-<section class="mo"><div class="ww">
+<section class="mo"><div class="stage">
   <h2 class="r">Así se vive una experiencia</h2>
-  <div class="four" tabindex="0" role="group" aria-label="Los cuatro momentos">
-    <article class="r"><div class="p"><img src="img/antes.jpg" alt="Camisa de lino crudo en un gancho de madera" loading="lazy"></div><p class="k">01</p><h3>Antes de llegar</h3><p class="g">Asesoría personalizada, preparación del vestuario y elección de espacios.</p></article>
-    <article class="r" style="--d:.12s"><div class="p"><img src="img/bienvenida.jpg" alt="Patio con fuente de piedra y muros blancos en Villa de Leyva" loading="lazy"></div><p class="k">02</p><h3>Una bienvenida especial</h3><p class="g">Privacidad, aromas, música, atención y pequeños detalles.</p></article>
-    <article class="r" style="--d:.24s"><div class="p"><img src="img/compartir.jpg" alt="Niña abrazando a su mamá en un camino de campo" loading="lazy"></div><p class="k">03</p><h3>El tiempo para compartir</h3><p class="g">Dirección fotográfica, conexión, juegos y emociones reales.</p></article>
-    <article class="r" style="--d:.36s"><div class="p"><img src="img/permanece.jpg" alt="Manos sosteniendo un álbum de fotos familiar" loading="lazy"></div><p class="k">04</p><h3>Lo que permanece</h3><p class="g">Fotografías y objetos cuidadosamente elaborados para conservar las historias familiares.</p></article>
-  </div>
-  <div class="mid"><a class="b" href="#test">Encuentra tu experiencia</a></div>
+  <div class="four" role="group" aria-label="Los cuatro momentos"><div class="tk">
+    <article><div class="p"><img src="img/antes.jpg" alt="Camisa de lino crudo en un gancho de madera" loading="lazy"></div><p class="k">01</p><h3>Antes de llegar</h3><p class="g">Asesoría personalizada, preparación del vestuario y elección de espacios.</p></article>
+    <article><div class="p"><img src="img/bienvenida.jpg" alt="Patio con fuente de piedra y muros blancos en Villa de Leyva" loading="lazy"></div><p class="k">02</p><h3>Una bienvenida especial</h3><p class="g">Privacidad, aromas, música, atención y pequeños detalles.</p></article>
+    <article><div class="p"><img src="img/compartir.jpg" alt="Niña abrazando a su mamá en un camino de campo" loading="lazy"></div><p class="k">03</p><h3>El tiempo para compartir</h3><p class="g">Dirección fotográfica, conexión, juegos y emociones reales.</p></article>
+    <article><div class="p"><img src="img/permanece.jpg" alt="Manos sosteniendo un álbum de fotos familiar" loading="lazy"></div><p class="k">04</p><h3>Lo que permanece</h3><p class="g">Fotografías y objetos cuidadosamente elaborados para conservar las historias familiares.</p></article>
+  </div></div>
 </div></section>
+<div class="mid r"><a class="b" href="#test">Encuentra tu experiencia</a></div>
 
 <section id="experiencias"><div class="ww">
   <div class="hd r"><h2>Descubre nuestras experiencias</h2><a class="l" href="#" data-x>Ver todas</a></div>
   <div class="six">
-    <a class="card r" href="#" data-x><div class="p"><img src="img/espera.jpg" alt="Mujer embarazada con vestido blanco en un campo de pasto alto" loading="lazy"></div><h3>La espera</h3><p class="k">Maternidad</p><span class="l">Descubrir</span></a>
-    <a class="card r" style="--d:.12s" href="#" data-x><div class="p"><img src="img/primeros.jpg" alt="Madre con su bebé recién nacida dormida en brazos" loading="lazy"></div><h3>Los primeros días</h3><p class="k">Recién nacidos</p><span class="l">Descubrir</span></a>
-    <a class="card r" style="--d:.24s" href="#" data-x><div class="p"><img src="img/ano.jpg" style="object-position:72% 50%" alt="Bebé de un año junto a su torta de cumpleaños" loading="lazy"></div><h3>Su primer año</h3><p class="k">Primer cumpleaños</p><span class="l">Descubrir</span></a>
-    <a class="card r" href="#" data-x><div class="p"><img src="img/crecer.jpg" alt="Madre levantando a su bebé en un sofá" loading="lazy"></div><h3>Crecer juntos</h3><p class="k">Seguimiento de bebés</p><span class="l">Descubrir</span></a>
-    <a class="card r" style="--d:.12s" href="#" data-x><div class="p"><img src="img/aventuras.jpg" style="object-position:48% 50%" alt="Niña con vestido blanco en un campo a contraluz" loading="lazy"></div><h3>Pequeñas aventuras</h3><p class="k">Infancia</p><span class="l">Descubrir</span></a>
-    <a class="card r" style="--d:.24s" href="#" data-x><div class="p"><img src="img/tiempo.jpg" style="object-position:50% 70%" alt="Familia caminando abrazada por un campo" loading="lazy"></div><h3>Nuestro tiempo</h3><p class="k">Familia</p><span class="l">Descubrir</span></a>
+    <a class="card r" href="#" data-x><div class="p"><img src="img/espera.jpg" alt="Mujer embarazada con vestido blanco en un campo de pasto alto" loading="lazy"><img src="img/espera2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>La espera</h3><p class="k">Maternidad</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:.12s" href="#" data-x><div class="p"><img src="img/primeros.jpg" alt="Madre con su bebé recién nacida dormida en brazos" loading="lazy"><img src="img/primeros2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Los primeros días</h3><p class="k">Recién nacidos</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:.24s" href="#" data-x><div class="p"><img src="img/ano.jpg" style="object-position:72% 50%" alt="Bebé de un año junto a su torta de cumpleaños" loading="lazy"><img src="img/ano2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Su primer año</h3><p class="k">Primer cumpleaños</p><span class="l">Descubrir</span></a>
+    <a class="card r" href="#" data-x><div class="p"><img src="img/crecer.jpg" alt="Madre levantando a su bebé en un sofá" loading="lazy"><img src="img/crecer2.jpg" style="object-position:58% 50%" alt="" loading="lazy"></div><h3>Crecer juntos</h3><p class="k">Seguimiento de bebés</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:.12s" href="#" data-x><div class="p"><img src="img/aventuras.jpg" style="object-position:48% 50%" alt="Niña con vestido blanco en un campo a contraluz" loading="lazy"><img src="img/aventuras2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Pequeñas aventuras</h3><p class="k">Infancia</p><span class="l">Descubrir</span></a>
+    <a class="card r" style="--d:.24s" href="#" data-x><div class="p"><img src="img/tiempo.jpg" style="object-position:50% 70%" alt="Familia caminando abrazada por un campo" loading="lazy"><img src="img/tiempo2.jpg" style="object-position:50% 50%" alt="" loading="lazy"></div><h3>Nuestro tiempo</h3><p class="k">Familia</p><span class="l">Descubrir</span></a>
   </div>
   <div class="also"><p>También celebramos: bautizos · primeras comuniones · campañas de temporada</p><a class="l" href="#" data-x>Ver celebraciones</a></div>
 </div></section>
 
 <section><div class="ww">
   <div class="hd r"><h2>Historias de quienes nos visitan</h2><a class="l" href="#" data-x>Ver más historias</a></div>
-  <div class="his">
-    <div class="p big r"><img src="img/video.jpg" style="object-position:60% 50%" alt="Papá y sus hijos descansando abrazados en la cama" loading="lazy"><span>Video testimonio, por grabar</span></div>
+</div>
+  <div class="gran"><img src="img/historia.jpg" alt="Papá y mamá abrazando a su hijo pequeño" loading="lazy"><div class="ww"><blockquote>Aquí va la frase más bonita de la familia, en una o dos líneas.</blockquote><p>Video testimonio, por grabar</p></div></div>
+  <div class="ww"><div class="his">
     <article class="sub r" style="--d:.12s"><div class="p"><img src="img/medellin.jpg" style="object-position:50% 62%" alt="Pareja caminando con su bebé por el campo" loading="lazy"></div><p class="k">Familia · Viajaron desde Medellín</p><blockquote>Aquí va el testimonio real de la familia, en dos o tres líneas.</blockquote></article>
     <article class="sub r" style="--d:.24s"><div class="p"><img src="img/bogota.jpg" style="object-position:50% 48%" alt="Pareja esperando a su bebé en un campo soleado" loading="lazy"></div><p class="k">Familia · Viajaron desde Bogotá</p><blockquote>Aquí va el testimonio real de la familia, en dos o tres líneas.</blockquote></article>
   </div>
 </div></section>
 
-<section id="concierge"><div class="w con">
+<section id="concierge"><div class="ww con">
   <div class="r">
     <p class="k">Concierge · Casa creativa</p>
     <h2>Cada familia tiene una historia diferente.</h2>
@@ -349,7 +423,7 @@ output{display:block;min-height:24px;font-size:13px}
   </div>
 </div></section>
 
-<section id="visita"><div class="w vis">
+<section id="visita"><div class="ww vis">
   <div class="t r">
     <p class="k">Reserva y planifica tu visita</p>
     <h2>Te esperamos en la casa.</h2>
@@ -382,7 +456,7 @@ output{display:block;min-height:24px;font-size:13px}
       <details><summary>Concierge</summary><ul><li>Preguntas frecuentes</li><li>Asesoría</li><li>Planifica tu visita</li><li>Políticas y condiciones</li><li>Privacidad y datos</li></ul></details>
     </div>
   </div>
-  <div class="lg"><span>Lina Cuadrado · Casa Creativa. Sáchica, Boyacá, Colombia</span><span>Pagos seguros con Wompi · Tarjetas · PSE · Nequi</span></div>
+  <div class="lg"><span>Diseñado por Kato · Desarrollado por John Dev</span><span>Lina Cuadrado · Casa Creativa. Sáchica, Boyacá, Colombia</span><span>Pagos seguros con Wompi · Tarjetas · PSE · Nequi</span></div>
 </div></footer>
 <div class="toast" id="to" role="status"></div>
 
@@ -424,6 +498,18 @@ if(!quiet){es.classList.add('live');
  const ask=()=>{if(!q)q=requestAnimationFrame(run)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);run();
 }
 
+/* película: cada foto y su texto se revelan al bajar */
+const mo=$('.mo'),tk=$('.tk'),ar=$$('.tk article');
+if(!quiet){mo.classList.add('pin');let q=0;
+ const mv=()=>{q=0;const r=mo.getBoundingClientRect(),H=innerHeight,p=-r.top/(r.height-H);
+  const k=p<-.12?0:Math.min(4,1+Math.floor(Math.max(0,p)/.23));ar.forEach((a,i)=>a.classList.toggle('on',i<k));
+  tk.style.transform=innerWidth<=1000&&k>1?`translateX(${-(ar[k-1].offsetLeft-ar[0].offsetLeft)}px)`:''};
+ const ask=()=>{if(!q)q=requestAnimationFrame(mv)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);mv();
+}
+
+/* experiencias: en pantallas táctiles la segunda foto aparece al pasar por el centro */
+if('IntersectionObserver'in window&&!matchMedia('(hover:hover)').matches){const io=new IntersectionObserver(l=>l.forEach(e=>e.target.parentElement.classList.toggle('alt',e.isIntersecting)),{rootMargin:'-42% 0px -42% 0px'});$$('.card .p').forEach(e=>io.observe(e))}
+
 /* páginas que aún no existen */
 let t;$$('[data-x]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const o=$('#to');o.textContent='Esta parte aún no está diseñada';o.classList.add('on');clearTimeout(t);t=setTimeout(()=>o.classList.remove('on'),2200)}));
 
@@ -436,17 +522,33 @@ dt.forEach(d=>d.firstElementChild.addEventListener('click',e=>{if(wide.matches)e
 $('#nf').onsubmit=e=>{e.preventDefault();$('#no').textContent='Prototipo: el formulario todavía no envía.'};
 
 /* test */
-const Q=[['¿Qué momento deseas conservar?',['Embarazo','Recién nacido','Primer año','Crecimiento','Infancia','Familia']],['¿Quiénes vienen?',['Solo yo','En pareja','Con hijos','Toda la familia']],['¿Cómo te gustaría vivirlo?',['Plan de autor','Plan con staff','Aún no lo sé']]];
-const R={'Embarazo':['La espera','Maternidad'],'Recién nacido':['Los primeros días','Recién nacidos'],'Primer año':['Su primer año','Primer cumpleaños'],'Crecimiento':['Crecer juntos','Seguimiento de bebés'],'Infancia':['Pequeñas aventuras','Infancia'],'Familia':['Nuestro tiempo','Familia']};
-let n=0,A=[];const qz=$('#quiz');
+const I={test:'Madre abrazando a su bebé junto a una ventana',sola:'Mujer con una cámara entre las plantas',espera:'Mujer embarazada en un campo de pasto alto',espera2:'Manos sobre el vientre de una mujer embarazada',primeros:'Madre con su bebé recién nacida en brazos',primeros2:'Recién nacido envuelto en una manta',ano:'Bebé de un año junto a su torta',ano2:'Bebé sentado en una cama blanca',crecer:'Madre levantando a su bebé',crecer2:'Bebé sonriendo en la cama',aventuras:'Niña en un campo a contraluz',aventuras2:'Niña corriendo por el campo',tiempo:'Familia caminando por un campo',tiempo2:'Familia abrazada en un camino',medellin:'Pareja caminando con su bebé',bogota:'Pareja esperando a su bebé',compartir:'Niña abrazando a su mamá',camara:'Manos sosteniendo una cámara análoga',antes:'Camisa de lino en un gancho',permanece:'Manos pasando un álbum de fotos',bienvenida:'Patio con fuente en Villa de Leyva'};
+const P={ano:'72% 50%',aventuras:'48% 50%',tiempo:'50% 70%',crecer2:'58% 50%'};
+const Q=[['¿Qué momento deseas conservar?',{'Embarazo':'espera2','Recién nacido':'primeros','Primer año':'ano','Crecimiento':'crecer','Infancia':'aventuras','Familia':'tiempo'},'test'],
+ ['¿Quiénes vienen?',{'Solo yo':'sola','En pareja':'bogota','Con hijos':'compartir','Toda la familia':'tiempo2'},'medellin'],
+ ['¿Cómo te gustaría vivirlo?',{'Plan de autor':'camara','Plan con staff':'antes','Aún no lo sé':'permanece'},'bienvenida']];
+const R={'Embarazo':['La espera','Maternidad','espera'],'Recién nacido':['Los primeros días','Recién nacidos','primeros2'],'Primer año':['Su primer año','Primer cumpleaños','ano2'],'Crecimiento':['Crecer juntos','Seguimiento de bebés','crecer2'],'Infancia':['Pequeñas aventuras','Infancia','aventuras2'],'Familia':['Nuestro tiempo','Familia','tiempo2']};
+let n=0,A=[];const qz=$('#quiz'),ph=$('#ph'),box=ph.firstElementChild,tr=$('#tira'),at=$('#atras');
 const el=(g,c,x)=>{const e=document.createElement(g);if(c)e.className=c;if(x)e.textContent=x;return e};
-function draw(f){const s=el('div','st');qz.replaceChildren(s);const x=el('div','nx');
- if(n<3){const [q,o]=Q[n],c=el('div','ch'),go=el('button','b f',n<2?'Siguiente':'Ver mi experiencia');go.disabled=!A[n];
-  o.forEach(k=>{const b=el('button','c',k);b.setAttribute('aria-pressed',A[n]===k);b.onclick=()=>{A[n]=k;[...c.children].forEach(z=>z.setAttribute('aria-pressed',z===b));go.disabled=false};c.append(b)});
-  go.onclick=()=>{n++;draw(1)};x.append(go);if(n){const k=el('button','l','Atrás');k.onclick=()=>{n--;draw(1)};x.append(k)}x.append(el('span','k',(n+1)+' de 3'));
-  s.append(el('h3','',q),c,x);if(f)c.firstChild.focus({preventScroll:true})}
- else{const [a,b]=R[A[0]],t=el('h2','',a);t.tabIndex=-1;t.style.margin='4px 0 10px';const p=el('p','g',b+'. '+(A[2]==='Aún no lo sé'?'Concierge te ayuda a elegir el plan.':A[2]+'.'));p.style.marginBottom='28px';
-  const go=el('a','b f','Ver experiencias'),k=el('button','l','Empezar de nuevo');go.href='#experiencias';k.onclick=()=>{n=0;A=[];draw(1)};x.append(go,k);s.append(el('p','k','Tu experiencia'),t,p,x);if(f)t.focus({preventScroll:true})}}
+let cur='test',hv,nxt;
+const load=k=>{const i=new Image();i.src=`img/${k}.jpg`;i.style.objectPosition=P[k]||'';return i};
+const show=k=>{if(k===cur)return;cur=k;const i=load(k);i.alt=I[k];const go=()=>{if(cur!==k)return;i.className='n';box.append(i);setTimeout(()=>{while(i.previousElementSibling)i.previousElementSibling.remove()},1050)};i.decode().then(go,go)};
+const strip=()=>{tr.replaceChildren(...Q.map(([q,o],i)=>{const b=el('button',i===n?'act':'',String(i+1));b.disabled=i>=n;b.setAttribute('aria-label',i<n?`Volver a la pregunta ${i+1}: ${A[i]}`:`Pregunta ${i+1} de 3`);if(i<n&&o[A[i]]){const m=load(o[A[i]]);m.alt='';if(i<n-1)m.style.animation='none';b.append(m)}b.onclick=()=>{n=i;draw(1)};return b}));at.textContent=n<3?'Atrás':'Empezar de nuevo';at.style.visibility=n?'visible':'hidden'};
+at.onclick=()=>{if(n<3)n--;else{n=0;A=[]}draw(1)};
+function draw(f){clearTimeout(nxt);clearTimeout(hv);const s=el('div','st');let t,hk;
+ ph.classList.toggle('print',n===3);
+ if(n<3){const [q,o,d]=Q[n],ks=Object.keys(o),c=el('div','op'+(ks.length<4?' una':''));t=el('h3','',q);t.id='qt';c.setAttribute('role','group');c.setAttribute('aria-labelledby','qt');
+  if(A[n])c.classList.add('ya');
+  ks.forEach(k=>{const b=el('button','o',k);b.setAttribute('aria-pressed',A[n]===k);
+   b.onpointermove=e=>{if(e.pointerType==='mouse'&&(e.movementX||e.movementY)&&hk!==k){hk=k;c.classList.add('mv');clearTimeout(hv);hv=setTimeout(()=>show(o[k]),110)}};
+   b.onclick=()=>{clearTimeout(hv);clearTimeout(nxt);A[n]=k;c.classList.add('ya');[...c.children].forEach(z=>z.setAttribute('aria-pressed',z===b));show(o[k]);nxt=setTimeout(()=>{n++;draw(1)},quiet?250:950)};c.append(b)});
+  s.append(t,c);show(A[n]?o[A[n]]:d);
+  if(f){ks.forEach(k=>load(o[k]));if(Q[n+1])load(Q[n+1][2])}}
+ else{const [a,b,k]=R[A[0]],x=el('div','nx'),go=el('a','b f','Ver experiencias');go.href='#experiencias';x.append(go);t=el('h3','',a);ph.lastElementChild.textContent=a;
+  s.append(el('p','txt','Tu experiencia es'),t,el('p','txt',b+'. '+(A[2]==='Aún no lo sé'?'Concierge te ayuda a elegir el plan.':A[2]+'.')),x);show(k)}
+ qz.replaceChildren(s);strip();t.tabIndex=-1;if(f)t.focus({preventScroll:true})}
+/* las fotos del primer paso se cargan al acercarse al test */
+if('IntersectionObserver'in window){const io=new IntersectionObserver(l=>{if(l[0].isIntersecting){io.disconnect();Object.values(Q[0][1]).forEach(load);load(Q[1][2])}},{rootMargin:'600px'});io.observe($('#test'))}
 
 /* concierge: lleva la elección al test */
 let pick='Embarazo';$$('#cc .c').forEach(b=>b.onclick=()=>{pick=b.textContent;$$('#cc .c').forEach(z=>z.setAttribute('aria-pressed',z===b))});

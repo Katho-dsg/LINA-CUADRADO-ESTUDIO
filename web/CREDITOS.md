@@ -11,9 +11,13 @@ Ficha de cada foto: https://www.pexels.com/photo/<id>/
 | espera | 2917339 | primeros | 3398675 |
 | ano | 40910846 | crecer | 5444909 |
 | aventuras | 2253896 | tiempo | 33769501 |
-| video | 4545163 | medellin | 28107022 |
+| historia | 39820783 | medellin | 28107022 |
 | bogota | 33963998 | hero (video) | 7461187 |
 | c1 | 20877343 | c2 | 38258544 |
 | c3 | 17705750 | c4 | 35245337 |
 | c6 | 36228410 | c7 | 3179921 |
 | c8 | 6910420 | | |
+| espera2 | 5853667 | primeros2 | 28680600 |
+| ano2 | 26385472 | crecer2 | 1108193 |
+| aventuras2 | 32498568 | tiempo2 | 33769427 |
+| camara | 17705750 | sola | 3179921 |
