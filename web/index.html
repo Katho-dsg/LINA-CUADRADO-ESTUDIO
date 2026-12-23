@@ -247,14 +247,38 @@ nav a[aria-current]:not(.b){box-shadow:0 1px 0 currentColor}
 .hist h2{margin:14px 0 26px;font-size:clamp(44px,5vw,96px);line-height:.94}
 .hist .g{max-width:460px;font-size:17px}
 .hist .p{aspect-ratio:4/5}
-.esp{display:grid;grid-template-columns:repeat(12,1fr);gap:34px 24px}
-.esp button{display:flex;flex-direction:column;text-align:left}
-.esp .p{width:100%;flex:1;min-height:0}
-.esp button>span{padding-top:14px;font:600 25px/1.2 var(--serif)}
-.esp :nth-child(1){grid-column:span 7;grid-row:span 2}
-.esp>:nth-child(2),.esp>:nth-child(3){grid-column:span 5;height:min(27vw,480px)}
-.esp>:nth-child(4),.esp>:nth-child(5){grid-column:span 6;height:min(34vw,600px)}
-@media(hover:hover){.js .esp button.r.on:hover .p>*,.esp button:hover .p>*{transform:scale(1.035)}}
+.esp{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;height:clamp(600px,100svh - 113px,960px)}
+.esp button{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--carbon);color:var(--marfil);text-align:center}
+.esp button:first-child{grid-row:span 2}
+.esp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
+.esp button::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,28,24,0) 45%,rgba(30,28,24,.78))}
+.esp button>div{position:absolute;z-index:1;left:0;right:0;bottom:0;display:grid;justify-items:center;padding:0 24px 28px}
+.esp span{font:600 14px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid currentColor;transition:transform .8s var(--ease)}
+.esp b{font:600 clamp(23px,1.8vw,32px)/1.14 var(--serif);margin-top:14px;text-wrap:balance}
+.esp button:focus-visible{outline:2px solid var(--marfil);outline-offset:-8px}
+@media(hover:hover){
+ .esp img{transition:transform 1.8s var(--ease),filter .6s ease}
+ .esp b{position:absolute;bottom:28px;padding:0 24px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .8s var(--ease)}
+ .esp button:is(:hover,:focus-visible) img{transform:scale(1.045);filter:brightness(.62)}
+ .esp button:is(:hover,:focus-visible) span{transform:translateY(-58px)}
+ .esp button:is(:hover,:focus-visible) b{transform:none;opacity:1}
+}
+/* La Casa: secciones más bajas */
+#la-casa{--aire:clamp(64px,5.2vw,100px)}
+#la-casa .hist{grid-template-columns:1fr 1fr;gap:0;align-items:stretch;height:clamp(520px,100svh - 113px,780px)}
+#la-casa .hist>div:first-child{align-self:center;padding:32px clamp(32px,5vw,96px) 32px max(var(--g),(100vw - 1640px)/2)}
+#la-casa .hist .g{font-size:clamp(17px,1.05vw,20px);max-width:500px}
+#la-casa .hist .p{aspect-ratio:auto;height:100%}
+#la-casa .hd{margin-bottom:32px}
+#la-casa .rec{margin-top:0;padding-block:var(--aire);background:var(--lino);color:var(--carbon)}
+#la-casa .rec ul{margin-top:36px}#la-casa .rec .p{aspect-ratio:5/4;background:var(--piedra)}
+#la-casa .rec h3{font-size:26px;margin:16px 0 4px}#la-casa .rec li>p{opacity:1;color:#4A453D}
+#la-casa .fund{grid-template-columns:minmax(0,420px) minmax(0,640px);justify-content:center;gap:clamp(48px,7vw,130px)}
+#la-casa .fund h2{font-size:clamp(50px,5.2vw,96px);line-height:.92;margin:12px 0 18px}
+#la-casa .copia{padding:14px 14px 0}#la-casa .copia figcaption{padding:12px 0 14px;font-size:13px}
+#la-casa .fund .g{margin:14px 0 22px}
+#la-casa .eq .p{aspect-ratio:4/3}
+#la-casa .eq h3{font:500 15px/1.4 var(--sans);margin:12px 0 0}#la-casa .eq .k{margin:0;font-size:14px}
 .rec{margin-top:var(--aire);padding-block:clamp(72px,8vw,140px);background:#26241F;color:var(--marfil)}
 .rec h2{text-align:center}
 .rec ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
@@ -568,9 +592,13 @@ output{display:block;min-height:24px;font-size:13px}
  .map{height:290px}.map .b{left:16px;bottom:auto;top:16px;min-height:44px;padding:0 20px}
  .port{height:calc(100svh - 67px)}.port .ww{padding-bottom:40px}.port h1{font-size:25vw}.port p{font-size:16px}
  .hist,.fund,.ubi{grid-template-columns:1fr;gap:44px}
- .esp{gap:28px 12px}.esp button>span{font-size:21px;padding-top:10px}
- .esp :nth-child(1){grid-column:1/-1}.esp>:nth-child(1){height:112vw}
- .esp>:nth-child(n+2){grid-column:span 6;height:62vw}
+ .esp{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
+ .esp button{height:58vw}.esp button:first-child{grid-column:1/-1;grid-row:auto;height:92vw}
+ .esp button>div{padding:0 10px 18px}.esp span{font-size:12px;letter-spacing:.07em;line-height:1.35}.esp button:not(:first-child) b{display:none}
+ #la-casa .hist{grid-template-columns:1fr;height:auto}#la-casa .hist>div:first-child{padding:0 var(--g) 36px}#la-casa .hist .p{height:96vw}
+ #la-casa .hd{margin-bottom:24px}#la-casa .rec ul{gap:26px 12px;margin-top:26px}#la-casa .rec h3{font-size:22px}
+ #la-casa .fund{grid-template-columns:1fr;gap:36px}#la-casa .copia{max-width:290px;margin-inline:auto}
+ #la-casa .eq{gap:22px 12px}
  .rec ul{display:grid;grid-template-columns:1fr 1fr;gap:34px 12px;margin-top:40px}.rec h3{font-size:24px;margin-top:14px}
  .copia{padding:12px 12px 0}
  .eq{grid-template-columns:1fr 1fr;gap:30px 12px}.eq h3{font-size:24px}
@@ -755,21 +783,20 @@ output{display:block;min-height:24px;font-size:13px}
 
 <section class="filo" id="filosofia"><div class="ww"><p class="k">Nuestra filosofía</p><p><i>Un</i> <i>lugar</i> <i>para</i> <i>salir</i> <i>de</i> <i>la</i> <i>rutina,</i> <i>compartir</i> <i>en</i> <i>familia</i> <i>y</i> <i>vivir</i> <i>una</i> <i>experiencia</i> <i>que</i> <i>va</i> <i>mucho</i> <i>más</i> <i>allá</i> <i>de</i> <i>una</i> <i>fotografía.</i></p></div></section>
 
-<section id="historia"><div class="ww hist">
+<section id="historia"><div class="hist">
   <div class="r"><p class="k">Nuestra historia</p><h2>Cómo nació la casa</h2><p class="g">Aquí va la historia contada por Lina: qué la trajo a Sáchica, cómo encontró la casa y por qué quiso abrirla a otras familias. Dos párrafos cortos.</p></div>
   <div class="p r" style="--d:.12s"><img src="img/corredor.jpg" alt="Corredor colonial con vigas de madera y piso de barro" loading="lazy"></div>
 </div></section>
 
-<section id="espacios"><div class="ww">
-  <div class="hd r"><h2>Los espacios</h2></div>
+<section id="espacios"><div class="ww"><div class="hd r"><h2>Los espacios</h2></div></div>
   <div class="esp" data-gal>
-    <button class="r" aria-label="Ampliar: Jardín y exteriores"><div class="p"><img src="img/jardin.jpg" style="object-position:50% 88%" alt="Entrada al jardín cubierta de enredaderas" loading="lazy"></div><span>Jardín y exteriores</span></button>
-    <button class="r" aria-label="Ampliar: Sala principal"><div class="p"><img src="img/sala.jpg" style="object-position:50% 62%" alt="Sala con vigas de madera y luz de ventana" loading="lazy"></div><span>Sala principal</span></button>
-    <button class="r" aria-label="Ampliar: Espacio de maternidad"><div class="p"><img src="img/ventanal.jpg" style="object-position:50% 72%" alt="Silla de madera junto a una cortina blanca" loading="lazy"></div><span>Espacio de maternidad</span></button>
-    <button class="r" aria-label="Ampliar: Habitación newborn"><div class="p"><img src="img/newborn.jpg" style="object-position:50% 35%" alt="Recién nacido dormido en una cuna de mimbre" loading="lazy"></div><span>Habitación newborn</span></button>
-    <button class="r" aria-label="Ampliar: Patio y luz natural"><div class="p"><img src="img/bienvenida.jpg" style="object-position:50% 62%" alt="Patio con fuente y muros blancos en Villa de Leyva" loading="lazy"></div><span>Patio y luz natural</span></button>
+    <button aria-label="Ampliar: Jardín y exteriores"><img src="img/jardin.jpg" style="object-position:50% 88%" alt="Entrada al jardín cubierta de enredaderas" loading="lazy"><div><span>Jardín y exteriores</span><b>Aire libre para correr, jugar y abrazarse.</b></div></button>
+    <button aria-label="Ampliar: Sala principal"><img src="img/sala.jpg" style="object-position:50% 62%" alt="Sala con vigas de madera y luz de ventana" loading="lazy"><div><span>Sala principal</span><b>Donde empieza la visita, sin afán.</b></div></button>
+    <button aria-label="Ampliar: Espacio de maternidad"><img src="img/ventanal.jpg" style="object-position:50% 78%" alt="Silla de madera junto a una cortina blanca" loading="lazy"><div><span>Espacio de maternidad</span><b>Luz suave para esperar juntos.</b></div></button>
+    <button aria-label="Ampliar: Habitación newborn"><img src="img/newborn.jpg" style="object-position:50% 24%" alt="Recién nacido dormido en una cuna de mimbre" loading="lazy"><div><span>Habitación newborn</span><b>Calma y silencio para los primeros días.</b></div></button>
+    <button aria-label="Ampliar: Patio y luz natural"><img src="img/bienvenida.jpg" style="object-position:50% 66%" alt="Patio con fuente y muros blancos en Villa de Leyva" loading="lazy"><div><span>Patio y luz natural</span><b>La luz del día hace el resto.</b></div></button>
   </div>
-</div></section>
+</section>
 
 <section class="rec"><div class="ww">
   <h2 class="r">Así te recibimos</h2>
